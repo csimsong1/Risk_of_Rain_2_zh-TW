@@ -1,0 +1,208 @@
+{
+  "mod": "Zerneas-MadaraMod",
+  "version": "0.8.0",
+  "loader": "r2api",
+  "notes": [
+    "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
+    "ACHIEVEMENT_ 開頭的是解鎖造型的成就。",
+    "SUSANOO_、RINNEGAN_ 開頭的是須佐能乎形態（X）的技能；PERFECT_ 開頭的是熟練度20級起化身完全體須佐能乎時的技能。",
+    "DEFAULT_SKIN（Reanimated）有註冊，但模組的預設造型用的是遊戲本體的 DEFAULT_SKIN，畫面上顯示的是「預設」。",
+    "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
+  ],
+  "strings": {
+    "ZERNEAS_MADARA_NAME": {
+      "en": "Madara",
+      "zh-TW": "宇智波斑"
+    },
+    "ZERNEAS_MADARA_DESCRIPTION": {
+      "en": "Madara fights crowds alone: the more enemies he hits, the bigger the sky he brings down on them.<color=#CCD3E0>\r\n\r\n< ! > Every enemy you hit is Dance: wade into the crowd with the gunbai before calling down Tengai Shinsei.\r\n\r\n< ! > Majestic Destroyer Flame is cast on the move: hold it to sweep the field with walls of fire.\r\n\r\n< ! > Uchiha Gaeshi stops what comes from the front and throws shots back, stronger.\r\n\r\n< ! > With 20 Dance or more, a second meteor falls behind the first.\r\n\r\n< ! > Chakra control: hold Jump against a wall to run on it.\r\n\r\n",
+      "zh-TW": "宇智波斑獨自對抗成群的敵人：他擊中的敵人越多，降在敵人頭上的天空就越大。<color=#CCD3E0>\r\n\r\n< ! >每擊中一個敵人就是一層舞步：先拿著軍配殺進敵群，再召來天礙震星。\r\n\r\n< ! >豪火滅卻可邊移動邊施放：按住就能以一道道火牆橫掃戰場。\r\n\r\n< ! >宇智波返能擋下來自正面的攻擊，並把射擊加強後反彈回去。\r\n\r\n< ! >舞步達20層以上時，第二顆隕石會接在第一顆之後落下。\r\n\r\n< ! >查克拉控制：貼著牆按住跳躍鍵就能在牆上奔跑。\r\n\r\n"
+    },
+    "ZERNEAS_MADARA_SUBTITLE": {
+      "en": "The Ghost of the Uchiha",
+      "zh-TW": "宇智波的亡靈"
+    },
+    "ZERNEAS_MADARA_LORE": {
+      "en": "Founder of the Leaf alongside Hashirama, and then its enemy. Brought back from the dead by the Edo Tensei in the middle of a war, he walked alone into an army of thousands and asked them for a dance.",
+      "zh-TW": "與千手柱間一同創立木葉，後來卻成了木葉的敵人。在戰爭之中被穢土轉生從死亡中喚回後，他獨自走進數千人的大軍，邀他們跳一支舞。"
+    },
+    "ZERNEAS_MADARA_OUTRO_FLAVOR": {
+      "en": "..and so Madara left, the battlefield silent behind him.",
+      "zh-TW": "……於是宇智波斑離開了，身後的戰場一片死寂。"
+    },
+    "ZERNEAS_MADARA_OUTRO_FAILURE": {
+      "en": "..and so Madara fell, a dream left unfinished.",
+      "zh-TW": "……於是宇智波斑倒下了，留下一場未竟的夢。"
+    },
+    "ZERNEAS_MADARA_PASSIVE_NAME": {
+      "en": "Dance With Me",
+      "zh-TW": "與我共舞"
+    },
+    "ZERNEAS_MADARA_PASSIVE_DESCRIPTION": {
+      "en": "Every hit of your attacks, and every blow or shot <style=cIsUtility>Uchiha Gaeshi</style> stops, gives you <style=cIsDamage>Dance</style> (up to 60). It stays while you keep fighting; 3s without a hit and it ebbs away. <style=cIsDamage>Tengai Shinsei</style> grows with it and, with 20 or more, spends it all on a second meteor.",
+      "zh-TW": "你的攻擊每命中一次，以及<style=cIsUtility>宇智波返</style>每擋下一次攻擊或射擊，都會給你一層<style=cIsDamage>舞步</style>（最多60層）。持續戰鬥時舞步會保留；3秒沒有命中就會逐漸消退。<style=cIsDamage>天礙震星</style>會隨舞步變強，舞步達20層以上時，會將其全數消耗，落下第二顆隕石。"
+    },
+    "ZERNEAS_MADARA_PRIMARY_NAME": {
+      "en": "Gunbai and Chain",
+      "zh-TW": "軍配與鎖鏈"
+    },
+    "ZERNEAS_MADARA_PRIMARY_DESCRIPTION": {
+      "en": "Swing the gunbai on its chain: flung along the ground for <style=cIsDamage>230%</style>, whirled round you for <style=cIsDamage>200%</style>, swung wide twice for <style=cIsDamage>2x160%</style>, and brought down for <style=cIsDamage>330%</style> with <style=cIsUtility>Uchiha Gaeshi's wind</style>: <style=cIsDamage>200%</style> to everything up to 11m ahead, <style=cIsUtility>knocking it back</style>. Looking down in the air: <style=cIsDamage>dive</style> and bring it down for <style=cIsDamage>650%</style> in 7m.",
+      "zh-TW": "甩動繫著鎖鏈的軍配：沿地面甩出造成<style=cIsDamage>230%</style>傷害，在身邊迴旋造成<style=cIsDamage>200%</style>傷害，大範圍揮掃兩次造成<style=cIsDamage>2x160%</style>傷害，最後帶著<style=cIsUtility>宇智波返的風</style>砸下，造成<style=cIsDamage>330%</style>傷害：對前方11米內的一切造成<style=cIsDamage>200%</style>傷害並<style=cIsUtility>擊退</style>。在空中朝下看時改為<style=cIsDamage>俯衝</style>並砸下軍配：在半徑7米內造成<style=cIsDamage>650%</style>傷害。"
+    },
+    "ZERNEAS_MADARA_SECONDARY_NAME": {
+      "en": "Fire Release: Majestic Destroyer Flame",
+      "zh-TW": "火遁·豪火滅卻"
+    },
+    "ZERNEAS_MADARA_SECONDARY_DESCRIPTION": {
+      "en": "<style=cIsDamage>Ignite</style>. Blow a <style=cIsDamage>wall of fire 14m wide</style> that races 32m ahead, burning everything it passes for <style=cIsDamage>550%</style>. <style=cIsUtility>Hold</style> to keep blowing: up to 6 more walls where you aim, <style=cIsDamage>130%</style> each. Aimed up or blown in the air, it opens into a <style=cIsDamage>screen of fire 20m across</style> instead. Cast on the move; it recharges once you stop blowing.",
+      "zh-TW": "<style=cIsDamage>點燃</style>。吐出一道<style=cIsDamage>寬14米的火牆</style>，向前疾馳32米，燒灼經過的一切，造成<style=cIsDamage>550%</style>傷害。<style=cIsUtility>按住</style>可持續吐火：朝瞄準處再吐出最多6道火牆，每道造成<style=cIsDamage>130%</style>傷害。朝上瞄準或在空中吐出時，會改為展開成<style=cIsDamage>寬20米的火幕</style>。可邊移動邊施放；停止吐火後才會開始充能。"
+    },
+    "ZERNEAS_MADARA_UTILITY_NAME": {
+      "en": "Uchiha Gaeshi",
+      "zh-TW": "宇智波返"
+    },
+    "ZERNEAS_MADARA_UTILITY_DESCRIPTION": {
+      "en": "Raise the gunbai for up to 2s: <style=cIsUtility>every attack from the front is stopped</style>, and shots are <style=cIsDamage>turned back at 2x their damage</style>. Lowering it throws a gust: <style=cIsDamage>400%</style>, <style=cIsUtility>knocking back</style> everything up to 13m ahead. <style=cIsDamage>Everything it stopped makes the wave stronger, wider and further-reaching</style> (stunning when it took a lot). Then the wind carries you: <style=cIsUtility>+30% movement speed</style> for 3s.",
+      "zh-TW": "舉起軍配最多2秒：<style=cIsUtility>來自正面的所有攻擊都會被擋下</style>，射擊則會以<style=cIsDamage>2倍傷害反彈回去</style>。放下軍配時會揮出一陣強風：造成<style=cIsDamage>400%</style>傷害，並<style=cIsUtility>擊退</style>前方13米內的一切。<style=cIsDamage>擋下的攻擊越多，這波強風就越強、越寬、越遠</style>（擋下大量攻擊時還會眩暈敵人）。之後強風會推送著你：<style=cIsUtility>+30%移動速度</style>，持續3秒。"
+    },
+    "ZERNEAS_MADARA_SPECIAL_NAME": {
+      "en": "Tengai Shinsei",
+      "zh-TW": "天礙震星"
+    },
+    "ZERNEAS_MADARA_SPECIAL_DESCRIPTION": {
+      "en": "Mark where it falls (a circle on the ground; <style=cIsUtility>Special or Primary</style> drops it, Utility cancels), and a <style=cIsDamage>meteor</style> crashes there: <style=cIsDamage>1100%</style> in 11m, <style=cIsDamage>+2%</style> damage and a bigger crash for each <style=cIsDamage>Dance</style>, which you <style=cIsUtility>keep</style>; it recharges in 10s. With <style=cIsDamage>20 Dance</style> or more, a <style=cIsDamage>second meteor twice its size</style> crashes onto the first, spending all your Dance.",
+      "zh-TW": "標記落點（地面上的圓圈；按<style=cIsUtility>特殊技能或主要技能</style>落下，按輔助技能取消），一顆<style=cIsDamage>隕石</style>便會砸向該處：在半徑11米內造成<style=cIsDamage>1100%</style>傷害，每層<style=cIsDamage>舞步</style>使傷害<style=cIsDamage>+2%</style>並擴大撞擊範圍，舞步會<style=cIsUtility>保留</style>；10秒後重新充能。舞步達<style=cIsDamage>20層</style>以上時，<style=cIsDamage>第二顆兩倍大的隕石</style>會砸在第一顆上，並消耗你所有的舞步。"
+    },
+    "ZERNEAS_MADARA_DEFAULT_SKIN": {
+      "en": "Reanimated",
+      "zh-TW": "穢土轉生"
+    },
+    "ZERNEAS_MADARA_ROBE_SKIN_NAME": {
+      "en": "Black Robe",
+      "zh-TW": "黑袍"
+    },
+    "ZERNEAS_MADARA_BARE_SKIN_NAME": {
+      "en": "Hashirama's Cells",
+      "zh-TW": "柱間細胞"
+    },
+    "ZERNEAS_MADARA_SUSANOO_NAME": {
+      "en": "Susanoo",
+      "zh-TW": "須佐能乎"
+    },
+    "ZERNEAS_MADARA_SUSANOO_DESCRIPTION": {
+      "en": "Every <style=cIsDamage>Dance</style> fills its gauge. From 20%: awaken the <style=cIsUtility>Rinnegan</style> (+60 armor) with its own skills: Wood Release bursting out of the ground, the Susanoo's hand and the Wood Dragon. From <style=cIsUtility>mastery level 20</style> it is the <style=cIsDamage>Perfect Susanoo</style>: you become it (+80 armor), riding inside it. Letting it go early turns what's left into Dance; run it dry and <style=cIsHealth>the dance is over: all your Dance is lost</style>.",
+      "zh-TW": "每層<style=cIsDamage>舞步</style>都會累積量表。達20%即可開啟<style=cIsUtility>輪迴眼</style>（+60護甲），換上專屬技能：從地面竄出的木遁、須佐能乎之手與木龍。<style=cIsUtility>熟練度達20級</style>起改為<style=cIsDamage>完全體須佐能乎</style>：你會化身為它（+80護甲），乘坐在它體內。提早解除時，剩餘的量會轉為舞步；若任其耗盡，<style=cIsHealth>這支舞就結束了：你會失去所有舞步</style>。"
+    },
+    "ZERNEAS_MADARA_SUSANOO_PRIMARY_NAME": {
+      "en": "Susanoo: Bone Arms",
+      "zh-TW": "須佐能乎·骨臂"
+    },
+    "ZERNEAS_MADARA_SUSANOO_PRIMARY_DESCRIPTION": {
+      "en": "Four blows: the Susanoo's arms swing its sword beside you, up to 8m: <style=cIsDamage>380%</style>, <style=cIsDamage>380%</style>, <style=cIsDamage>440%</style> and <style=cIsDamage>640%</style>.",
+      "zh-TW": "四連擊：須佐能乎的手臂在你身旁揮刀，最遠8米：<style=cIsDamage>380%</style>、<style=cIsDamage>380%</style>、<style=cIsDamage>440%</style>與<style=cIsDamage>640%</style>。"
+    },
+    "ZERNEAS_MADARA_SUSANOO_SECONDARY_NAME": {
+      "en": "Susanoo: Half Body",
+      "zh-TW": "須佐能乎·半身"
+    },
+    "ZERNEAS_MADARA_SUSANOO_SECONDARY_DESCRIPTION": {
+      "en": "The Susanoo's half body rises and its sword reaches 16m ahead: <style=cIsDamage>900%</style>. Its blade flies on 34m more, cutting all in its way: <style=cIsDamage>500%</style>.",
+      "zh-TW": "須佐能乎的半身升起，刀刃伸向前方16米：造成<style=cIsDamage>900%</style>傷害。刀刃接著再飛出34米，斬開路徑上的一切：造成<style=cIsDamage>500%</style>傷害。"
+    },
+    "ZERNEAS_MADARA_SUSANOO_UTILITY_NAME": {
+      "en": "Susanoo: Grasp",
+      "zh-TW": "須佐能乎·擒抓"
+    },
+    "ZERNEAS_MADARA_SUSANOO_UTILITY_DESCRIPTION": {
+      "en": "<style=cIsDamage>Stunning</style>. The Susanoo's arm sweeps a whole turn round you: everything within 14m takes <style=cIsDamage>550%</style> and is <style=cIsUtility>pulled in close to you</style>.",
+      "zh-TW": "<style=cIsDamage>眩暈</style>。須佐能乎的手臂繞著你橫掃一整圈：14米內的一切都會受到<style=cIsDamage>550%</style>傷害，並被<style=cIsUtility>拉到你身邊</style>。"
+    },
+    "ZERNEAS_MADARA_SUSANOO_SPECIAL_NAME": {
+      "en": "Yasaka Magatama",
+      "zh-TW": "八坂勾玉"
+    },
+    "ZERNEAS_MADARA_SUSANOO_SPECIAL_DESCRIPTION": {
+      "en": "The half Susanoo throws 5 <style=cIsDamage>magatama</style> at the enemies ahead: <style=cIsDamage>600%</style> each in 6m. Your <style=cIsDamage>Dance</style> is kept for Tengai Shinsei.",
+      "zh-TW": "半身須佐能乎朝前方的敵人擲出5顆<style=cIsDamage>勾玉</style>：每顆在半徑6米內造成<style=cIsDamage>600%</style>傷害。你的<style=cIsDamage>舞步</style>會保留給天礙震星。"
+    },
+    "ZERNEAS_MADARA_RINNEGAN_PRIMARY_NAME": {
+      "en": "Rinnegan: Wood Release",
+      "zh-TW": "輪迴眼·木遁"
+    },
+    "ZERNEAS_MADARA_RINNEGAN_PRIMARY_DESCRIPTION": {
+      "en": "Four blows, the wood bursting out of the ground: a root lashing 24m ahead <style=cIsDamage>300%</style>, two roots <style=cIsDamage>300%</style>, a spike under the enemy you aim at that throws it up <style=cIsDamage>400%</style>, and a thicket that <style=cIsUtility>roots</style> what it catches <style=cIsDamage>550%</style>. In the air, a root along your aim.",
+      "zh-TW": "四連擊，木頭從地面竄出：一條向前抽打24米的樹根<style=cIsDamage>300%</style>，兩條樹根<style=cIsDamage>300%</style>，一根從瞄準的敵人腳下刺出、將其拋起的尖刺<style=cIsDamage>400%</style>，以及一片會<style=cIsUtility>定身</style>困住目標的樹叢<style=cIsDamage>550%</style>。在空中時，沿瞄準方向射出一條樹根。"
+    },
+    "ZERNEAS_MADARA_RINNEGAN_SECONDARY_NAME": {
+      "en": "Fire Release: Great Dragon Fire",
+      "zh-TW": "火遁·豪龍火之術"
+    },
+    "ZERNEAS_MADARA_RINNEGAN_SECONDARY_DESCRIPTION": {
+      "en": "Blow a great ball of fire at the enemy you aim at (up to 70m): <style=cIsDamage>450%</style> in 9m, <style=cIsDamage>igniting</style>. It scatters 3 flames that roar up as pillars of fire: <style=cIsDamage>160%</style> each. Also in the air.",
+      "zh-TW": "朝瞄準的敵人（最遠70米）吐出一顆巨大的火球：在半徑9米內造成<style=cIsDamage>450%</style>傷害並<style=cIsDamage>點燃</style>。火球會散出3團火焰，化為沖天的火柱：每道造成<style=cIsDamage>160%</style>傷害。在空中也能施放。"
+    },
+    "ZERNEAS_MADARA_RINNEGAN_SPECIAL_NAME": {
+      "en": "Wood Release: Wood Dragon",
+      "zh-TW": "木遁·木龍之術"
+    },
+    "ZERNEAS_MADARA_RINNEGAN_SPECIAL_DESCRIPTION": {
+      "en": "The Wood Dragon bursts out behind you and coils round the enemy you aim at (up to 70m): bite <style=cIsDamage>600%</style>, squeeze <style=cIsDamage>900%</style>. It drinks their chakra: <style=cIsHealing>heal 4%</style> for each enemy squeezed.",
+      "zh-TW": "木龍從你身後竄出，纏繞住你瞄準的敵人（最遠70米）：撕咬<style=cIsDamage>600%</style>，絞緊<style=cIsDamage>900%</style>。木龍會吸取敵人的查克拉：每絞住一個敵人，<style=cIsHealing>治療4%</style>。"
+    },
+    "ZERNEAS_MADARA_PERFECT_PRIMARY_NAME": {
+      "en": "Perfect Susanoo: Blades",
+      "zh-TW": "完全體須佐能乎·刀刃"
+    },
+    "ZERNEAS_MADARA_PERFECT_PRIMARY_DESCRIPTION": {
+      "en": "Four sweeps of its wing-blades, up to 13m round you: <style=cIsDamage>480%</style>, <style=cIsDamage>480%</style>, <style=cIsDamage>540%</style> and <style=cIsDamage>780%</style>.",
+      "zh-TW": "以翼刃橫掃四次，範圍達你周圍13米：<style=cIsDamage>480%</style>、<style=cIsDamage>480%</style>、<style=cIsDamage>540%</style>與<style=cIsDamage>780%</style>。"
+    },
+    "ZERNEAS_MADARA_PERFECT_SECONDARY_NAME": {
+      "en": "Perfect Susanoo: Giant Magatama",
+      "zh-TW": "完全體須佐能乎·巨大勾玉"
+    },
+    "ZERNEAS_MADARA_PERFECT_SECONDARY_DESCRIPTION": {
+      "en": "It throws 3 huge <style=cIsDamage>magatama</style>: <style=cIsDamage>750%</style> each in 9m. Also in the air.",
+      "zh-TW": "擲出3顆巨大的<style=cIsDamage>勾玉</style>：每顆在半徑9米內造成<style=cIsDamage>750%</style>傷害。在空中也能施放。"
+    },
+    "ZERNEAS_MADARA_PERFECT_UTILITY_NAME": {
+      "en": "Perfect Susanoo: Flight",
+      "zh-TW": "完全體須佐能乎·飛行"
+    },
+    "ZERNEAS_MADARA_PERFECT_UTILITY_DESCRIPTION": {
+      "en": "It <style=cIsUtility>leaps forward already flying</style>, throwing back everything round it for <style=cIsDamage>500%</style>, and <style=cIsUtility>flies</style> for 5s where you aim (Jump climbs). Use it again to land.",
+      "zh-TW": "<style=cIsUtility>向前躍起並直接進入飛行</style>，震退周圍的一切，造成<style=cIsDamage>500%</style>傷害，並朝瞄準方向<style=cIsUtility>飛行</style>5秒（按跳躍鍵上升）。再次使用即可降落。"
+    },
+    "ZERNEAS_MADARA_PERFECT_SPECIAL_NAME": {
+      "en": "Mountain-Splitting Cut",
+      "zh-TW": "劈山斬"
+    },
+    "ZERNEAS_MADARA_PERFECT_SPECIAL_DESCRIPTION": {
+      "en": "Its chakra rises into a blade of light, then a cut runs along the ground in a straight line, slicing it open for 140m: <style=cIsDamage>2800%</style> to everything in its way, the ground erupting behind it. Aimed up or swung in the air, its <style=cIsDamage>crescent flies along your aim</style> instead, cutting through what it passes. Your <style=cIsDamage>Dance</style> is kept for Tengai Shinsei.",
+      "zh-TW": "查克拉升起化為一道光之刀刃，接著一道斬擊沿著地面直線前進，將大地劈開140米：對路徑上的一切造成<style=cIsDamage>2800%</style>傷害，地面在它身後隨之噴發。朝上瞄準或在空中揮出時，會改為讓<style=cIsDamage>新月形的劍氣沿瞄準方向飛出</style>，斬開經過的一切。你的<style=cIsDamage>舞步</style>會保留給天礙震星。"
+    },
+    "ACHIEVEMENT_ZERNEASMADARACLEARGAMEMONSOON_NAME": {
+      "en": "Madara: Mastery",
+      "zh-TW": "宇智波斑：精通"
+    },
+    "ACHIEVEMENT_ZERNEASMADARACLEARGAMEMONSOON_DESCRIPTION": {
+      "en": "As Madara, beat the game or obliterate on Monsoon.",
+      "zh-TW": "作為宇智波斑，在季風難度下通關遊戲或抹除自己。"
+    },
+    "ACHIEVEMENT_ZERNEASMADARACLEARMERIDIANEVENT_NAME": {
+      "en": "Madara: Hashirama's Cells",
+      "zh-TW": "宇智波斑：柱間細胞"
+    },
+    "ACHIEVEMENT_ZERNEASMADARACLEARMERIDIANEVENT_DESCRIPTION": {
+      "en": "As Madara, defeat the False Son.",
+      "zh-TW": "作為宇智波斑，打敗虛假子嗣。"
+    }
+  },
+  "assembly": "MadaraMod",
+  "literals": {
+    "FormMastery": {
+      "<style=cIsUtility>Mastery {0}/{1}</style>: <style=cIsDamage>+{2}% damage</style> in your whole kit, transformed or not, and the gauge fills {3}% faster. It grows with the damage you deal this run.": "<style=cIsUtility>熟練度{0}/{1}</style>：整套技能<style=cIsDamage>+{2}%傷害</style>（不論是否變身），量表累積速度加快{3}%。會隨著你本局造成的傷害成長。"
+    }
+  }
+}

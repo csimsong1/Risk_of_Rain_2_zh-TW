@@ -1,10 +1,12 @@
 {
   "mod": "Zerneas-NarutoSixPathsMod",
-  "version": "0.22.2",
+  "version": "0.24.2",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型或技能的成就。",
+    "KURAMA_ 是取代奧義的九喇嘛模式與它專屬的四個技能（用成就「鳴人（六道）：九喇嘛」解鎖）。",
+    "ITEM_ 是模組新增的物品；BOSS_ 是鳴人與九喇嘛以頭目身分出現時（Kizuna 羈絆模組的宿敵戰）的名稱與副標題。",
     "literals 是寫死在程式裡、語言檔翻不到的奧義（Ogi）熟練度的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -41,8 +43,8 @@
       "zh-TW": "求道玉"
     },
     "ZERNEAS_NARUTOSIXPATHS_PASSIVE_DESCRIPTION": {
-      "en": "Every 3 hits of your skills, 1 to 3 <style=cIsDamage>orbs</style> home on nearby enemies: <style=cIsDamage>120%</style> in 3.5m. Each one that lands is a point of <style=cIsDamage>Biju chakra</style> (40s, no limit): <style=cIsDamage>+3%</style> to the orbs and your special. <style=cIsUtility>Flight</style>: hold Jump to fly.",
-      "zh-TW": "技能每命中3次，就有1到3顆<style=cIsDamage>求道玉</style>追蹤附近的敵人：在半徑3.5米內造成<style=cIsDamage>120%</style>傷害。每命中一顆就獲得1點<style=cIsDamage>尾獸查克拉</style>（持續40秒，沒有上限）：求道玉與你的特殊技能<style=cIsDamage>+3%</style>。<style=cIsUtility>飛行</style>：按住跳躍鍵即可飛行。"
+      "en": "Every 3 hits of your skills, 1 to 3 <style=cIsDamage>orbs</style> home on nearby enemies: <style=cIsDamage>120%</style> in 3.5m. Each one that lands is a point of <style=cIsDamage>Biju chakra</style> (40s, no limit): <style=cIsDamage>+3%</style> to the orbs and your special (up to +300%). <style=cIsUtility>Flight</style>: hold Jump to fly.",
+      "zh-TW": "技能每命中3次，就有1到3顆<style=cIsDamage>求道玉</style>追蹤附近的敵人：在半徑3.5米內造成<style=cIsDamage>120%</style>傷害。每命中一顆就獲得1點<style=cIsDamage>尾獸查克拉</style>（持續40秒，沒有上限）：求道玉與你的特殊技能<style=cIsDamage>+3%</style>（最高+300%）。<style=cIsUtility>飛行</style>：按住跳躍鍵即可飛行。"
     },
     "ZERNEAS_NARUTOSIXPATHS_PRIMARY_TAIJUTSU_NAME": {
       "en": "Six Paths Taijutsu",
@@ -92,6 +94,70 @@
       "en": "From <style=cIsUtility>50%</style>, spends the whole gauge. <style=cIsDamage>Kurama's avatar</style> forms two giant Rasen-Shuriken (1.2s, <style=cIsUtility>+100 armor</style>) and throws them where you aim: <style=cIsDamage>600-2200%</style> each in 14-22m, <style=cIsDamage>stunning</style>. The fuller the gauge, the harder.",
       "zh-TW": "量表達<style=cIsUtility>50%</style>即可施放，會消耗整條量表。<style=cIsDamage>九喇嘛的化身</style>凝聚出兩顆巨大的螺旋手裡劍（1.2秒，期間<style=cIsUtility>+100護甲</style>），再擲向瞄準處：每顆在半徑14-22米內造成<style=cIsDamage>600-2200%</style>傷害並<style=cIsDamage>眩暈</style>。量表越滿，威力越強。"
     },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_NAME": {
+      "en": "Kurama Mode",
+      "zh-TW": "九喇嘛模式"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_DESCRIPTION": {
+      "en": "Instead of the Ōgi. From <style=cIsUtility>25%</style> of the gauge, <style=cIsDamage>Kurama</style> rises round you (Storm's own) with you inside, and <style=cIsDamage>roars</style>: <style=cIsDamage>400%</style> in 16 m, stunning. Its own four skills, <style=cIsHealing>+60 armor</style> and <style=cIsUtility>+25% speed</style>; it climbs walls. The gauge drains <style=cIsUtility>5%</style> a second. <style=cIsUtility>Nine Tails</style>: its hits light its tails (up to 9), and its special spends them all, <style=cIsDamage>+20% damage</style> each. Turn back early: what's left becomes <style=cIsDamage>tailed beasts' chakra</style>. Run dry: Kurama is spent and your <style=cIsDamage>Truth-Seeking Orbs</style> rest 8 s.",
+      "zh-TW": "取代奧義。量表達<style=cIsUtility>25%</style>即可發動：<style=cIsDamage>九喇嘛</style>在你周圍現身（《終極風暴》中的模樣），將你包在其中，並發出<style=cIsDamage>咆哮</style>：在半徑16米內造成<style=cIsDamage>400%</style>傷害並眩暈。改用它專屬的四個技能，<style=cIsHealing>+60護甲</style>，<style=cIsUtility>+25%移動速度</style>；能攀爬牆壁。量表每秒減少<style=cIsUtility>5%</style>。<style=cIsUtility>九尾</style>：它的攻擊會點亮它的尾巴（最多9條），它的特殊技能會將尾巴全數消耗，每條<style=cIsDamage>+20%傷害</style>。提早解除：剩餘的量會轉為<style=cIsDamage>尾獸查克拉</style>。若量表耗盡：九喇嘛會精疲力竭，你的<style=cIsDamage>求道玉</style>也會休息8秒。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_PRIMARY_NAME": {
+      "en": "Kyūbi's Claws",
+      "zh-TW": "九尾之爪"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_PRIMARY_DESCRIPTION": {
+      "en": "Storm's own chain: a swipe <style=cIsDamage>300%</style>, a double swipe and the slam of its chakra hand <style=cIsDamage>220%+220%+360%</style>, a sweep and a spin all round <style=cIsDamage>280%+320%</style>; then it <style=cIsUtility>leaps</style> and fires a <style=cIsDamage>Bijūdama</style> down ahead: <style=cIsDamage>900%</style> in 11 m, stunning.",
+      "zh-TW": "《終極風暴》中的連段：一記爪擊<style=cIsDamage>300%</style>，一記雙爪揮擊接查克拉之手的重擊<style=cIsDamage>220%+220%+360%</style>，一記橫掃與一記原地迴旋<style=cIsDamage>280%+320%</style>；接著<style=cIsUtility>躍起</style>，朝前方地面發射<style=cIsDamage>尾獸玉</style>：在半徑11米內造成<style=cIsDamage>900%</style>傷害並眩暈。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_SECONDARY_NAME": {
+      "en": "Tailed Beast Rasen-Shuriken",
+      "zh-TW": "尾獸螺旋手裡劍"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_SECONDARY_DESCRIPTION": {
+      "en": "Kurama raises a paw, a great Rasen-Shuriken forms over it and it hurls it at the crosshair. Where it touches it grinds <style=cIsDamage>7×100%</style>, dragging everything within 12 m into it, then bursts: <style=cIsDamage>1000%</style> in 15 m, <style=cIsDamage>igniting</style>.",
+      "zh-TW": "九喇嘛舉起一隻前爪，在爪上凝聚出巨大的螺旋手裡劍，擲向準星處。命中處會持續絞切<style=cIsDamage>7×100%</style>，把12米內的一切拖進去，接著爆發：在半徑15米內造成<style=cIsDamage>1000%</style>傷害並<style=cIsDamage>點燃</style>。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_UTILITY_NAME": {
+      "en": "Tailed Beast Charge",
+      "zh-TW": "尾獸衝撞"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_UTILITY_DESCRIPTION": {
+      "en": "Kurama charges on all fours where you aim (you steer it) for 1.2 s: every enemy it runs into takes <style=cIsDamage>350%</style>, tossed up and <style=cIsUtility>stunned</style>. It ends (or press again) slamming its paw down: <style=cIsDamage>600%</style> in 10 m, stunning.",
+      "zh-TW": "九喇嘛四肢著地朝瞄準方向衝鋒1.2秒（由你操控方向）：撞上的每個敵人受到<style=cIsDamage>350%</style>傷害，被拋起並<style=cIsUtility>眩暈</style>。衝鋒結束時（或再按一次）以前爪重重拍地：在半徑10米內造成<style=cIsDamage>600%</style>傷害並眩暈。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_SPECIAL_NAME": {
+      "en": "Bijūdama",
+      "zh-TW": "尾獸玉"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_SPECIAL_DESCRIPTION": {
+      "en": "Hold: the ball gathers at Kurama's jaws, growing for up to 2.2 s (it moves slowly meanwhile). Release: it flies straight along your aim and bursts where it touches anything: <style=cIsDamage>1600%</style> to <style=cIsDamage>3200%</style> in 13 to 20 m, stunning. It spends every lit tail: <style=cIsDamage>+20% damage</style> each. In the air it <style=cIsUtility>springs up</style> and fires it down at the crosshair at once.",
+      "zh-TW": "按住：尾獸玉在九喇嘛口中聚集，最多變大2.2秒（期間九喇嘛移動緩慢）。放開：尾獸玉沿瞄準方向直線飛出，碰到任何東西即爆發：在半徑13至20米內造成<style=cIsDamage>1600%</style>至<style=cIsDamage>3200%</style>傷害並眩暈。會消耗所有點亮的尾巴：每條<style=cIsDamage>+20%傷害</style>。在空中時，九喇嘛會<style=cIsUtility>向上躍起</style>，立刻朝準星處向下發射。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_BARRAGE_NAME": {
+      "en": "Bijūdama Barrage / Rasen-Shuriken",
+      "zh-TW": "尾獸玉連發／螺旋手裡劍"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_BARRAGE_DESCRIPTION": {
+      "en": "Tap: <style=cIsDamage>3</style> small Bijūdama from its jaws in a row at the crosshair, <style=cIsDamage>300%</style> each in 6 m, <style=cIsUtility>stunning</style>. Hold: a great <style=cIsDamage>Tailed Beast Rasen-Shuriken</style> forms over its paw and is hurled: it grinds <style=cIsDamage>7×100%</style>, dragging everything within 12 m in, then bursts for <style=cIsDamage>1000%</style> in 15 m.",
+      "zh-TW": "輕按：從口中朝準星處連續射出<style=cIsDamage>3</style>顆小型尾獸玉，每顆在半徑6米內造成<style=cIsDamage>300%</style>傷害並<style=cIsUtility>眩暈</style>。按住：在前爪上凝聚出巨大的<style=cIsDamage>尾獸螺旋手裡劍</style>並擲出：持續絞切<style=cIsDamage>7×100%</style>，把12米內的一切拖進去，接著爆發，在半徑15米內造成<style=cIsDamage>1000%</style>傷害。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_POUNCE_NAME": {
+      "en": "Fox Pounce",
+      "zh-TW": "妖狐飛撲"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_POUNCE_DESCRIPTION": {
+      "en": "The Road to Boruto Kurama's lunge: it springs where you aim clawing twice, <style=cIsDamage>400%</style> and <style=cIsDamage>600%</style> in 8 m, the second throwing up and <style=cIsUtility>stunning</style>. <style=cIsUtility>2 charges</style>.",
+      "zh-TW": "《慕留人傳》中九喇嘛的撲擊：朝瞄準方向撲去並揮爪兩次，在半徑8米內分別造成<style=cIsDamage>400%</style>與<style=cIsDamage>600%</style>傷害，第二擊會把敵人拋起並<style=cIsUtility>眩暈</style>。<style=cIsUtility>2次充能</style>。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_CLONES_NAME": {
+      "en": "Three Kurama Bijūdama",
+      "zh-TW": "九喇嘛三重尾獸玉"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_KURAMA_CLONES_DESCRIPTION": {
+      "en": "The Road to Boruto Kurama's finisher: two <style=cIsUtility>shadow clones</style> of Kurama appear beside it and the three fire <style=cIsDamage>Bijūdama beams</style> at the crosshair (they follow it): <style=cIsDamage>8×110%</style> each beam, then a burst <style=cIsDamage>600%</style> in 12 m, stunning. It spends every lit tail: <style=cIsDamage>+20% damage</style> each.",
+      "zh-TW": "《慕留人傳》中九喇嘛的終結技：九喇嘛身旁出現兩隻<style=cIsUtility>影分身</style>，三隻一同朝準星處發射<style=cIsDamage>尾獸玉光束</style>（會跟著準星移動）：每道光束<style=cIsDamage>8×110%</style>，接著爆發，在半徑12米內造成<style=cIsDamage>600%</style>傷害並眩暈。會消耗所有點亮的尾巴：每條<style=cIsDamage>+20%傷害</style>。"
+    },
     "ACHIEVEMENT_ZERNEASNARUTOSIXPATHSCLEARGAMEMONSOON_NAME": {
       "en": "Naruto (Six Paths): Mastery",
       "zh-TW": "鳴人（六道）：精通"
@@ -99,6 +165,70 @@
     "ACHIEVEMENT_ZERNEASNARUTOSIXPATHSCLEARGAMEMONSOON_DESCRIPTION": {
       "en": "As Naruto (Six Paths), beat the game or obliterate on Monsoon.",
       "zh-TW": "作為鳴人（六道），在季風難度下通關遊戲或抹除自己。"
+    },
+    "ACHIEVEMENT_ZERNEASNARUTOSIXPATHSKURAMA_NAME": {
+      "en": "Naruto (Six Paths): Kurama",
+      "zh-TW": "鳴人（六道）：九喇嘛"
+    },
+    "ACHIEVEMENT_ZERNEASNARUTOSIXPATHSKURAMA_DESCRIPTION": {
+      "en": "As Naruto (Six Paths), defeat Mithrix in a run where you only cast your Ōgi with the gauge completely full. During the Mithrix fight itself, don't cast it at all.",
+      "zh-TW": "作為鳴人（六道），在只於量表全滿時才施放奧義的一輪遊戲中擊敗米斯歷克斯。與米斯歷克斯交戰期間則完全不能施放。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_GUDODAMA_NAME": {
+      "en": "Truth-Seeking Orbs",
+      "zh-TW": "求道玉"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_GUDODAMA_PICKUP": {
+      "en": "Black orbs float at your back. Hitting an enemy throws one at it.",
+      "zh-TW": "黑色的球體漂浮在你背後。擊中敵人時會朝它擲出一顆。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_GUDODAMA_DESC": {
+      "en": "<style=cIsDamage>3 black orbs</style> float at your back. Hitting an enemy throws one at it (once a second at most): <style=cIsDamage>400%</style> base damage in <style=cIsDamage>4m</style>; it comes back in <style=cIsUtility>3s</style>.\n<style=cStack>Level II:</style> <style=cIsDamage>5 orbs</style>, <style=cIsDamage>550%</style>.\n<style=cStack>Level III:</style> <style=cIsDamage>9 orbs</style>, and every <style=cIsDamage>9th</style> one thrown is a great one: <style=cIsDamage>2500%</style> in <style=cIsDamage>8m</style>.",
+      "zh-TW": "<style=cIsDamage>3顆黑色球體</style>漂浮在你背後。擊中敵人時會朝它擲出一顆（每秒最多一顆）：在半徑<style=cIsDamage>4米</style>內造成<style=cIsDamage>400%</style>基礎傷害；球體會在<style=cIsUtility>3秒</style>後回來。\n<style=cStack>等級II：</style><style=cIsDamage>5顆</style>，<style=cIsDamage>550%</style>。\n<style=cStack>等級III：</style><style=cIsDamage>9顆</style>，且每擲出的<style=cIsDamage>第9顆</style>是一顆巨大的求道玉：在半徑<style=cIsDamage>8米</style>內造成<style=cIsDamage>2500%</style>傷害。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_GUDODAMA_LORE": {
+      "en": "Nine black spheres of every nature at once, Yin and Yang made one. They float at the Sage's back and take any shape he asks: a staff, a shield, a rain of fire. Whoever carries these has a few of them, and they still answer the hand that strikes.",
+      "zh-TW": "九顆同時兼具所有性質變化的黑色球體，是陰與陽合而為一的產物。它們漂浮在仙人背後，能化為他所要求的任何形態：棍杖、盾牌、火雨。帶著這東西的人擁有其中幾顆，而它們仍會回應出擊的那隻手。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_KURAMATAILS_NAME": {
+      "en": "Kurama's Tails",
+      "zh-TW": "九喇嘛之尾"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_KURAMATAILS_PICKUP": {
+      "en": "Your hits light the fox's tails. Your Special pours them into a Tailed Beast Ball.",
+      "zh-TW": "你的攻擊會點亮狐狸的尾巴。特殊技能會把它們灌注成尾獸玉。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_KURAMATAILS_DESC": {
+      "en": "Every <style=cIsDamage>4 hits</style> lights one of <style=cIsDamage>Kurama's tails</style> (9 at most). Using your <style=cIsUtility>Special skill</style> with <style=cIsDamage>3 or more</style> also fires a <style=cIsDamage>Tailed Beast Ball</style> where you aim: <style=cIsDamage>400%</style> per tail in <style=cIsDamage>4m</style> +<style=cIsDamage>1m</style> per tail, spending them.\n<style=cStack>Level II:</style> <style=cIsDamage>550%</style> per tail.\n<style=cStack>Level III:</style> with all <style=cIsDamage>9</style>, it <style=cIsUtility>stuns for 2s</style> and leaves the ground <style=cIsDamage>burning</style> (<style=cIsDamage>300%</style> per second).",
+      "zh-TW": "每<style=cIsDamage>4次命中</style>會點亮<style=cIsDamage>九喇嘛的一條尾巴</style>（最多9條）。點亮<style=cIsDamage>3條以上</style>時使用<style=cIsUtility>特殊技能</style>，還會朝瞄準處發射一顆<style=cIsDamage>尾獸玉</style>並消耗所有尾巴：每條尾巴造成<style=cIsDamage>400%</style>傷害，範圍<style=cIsDamage>4米</style>，每條尾巴<style=cIsDamage>+1米</style>。\n<style=cStack>等級II：</style>每條尾巴<style=cIsDamage>550%</style>。\n<style=cStack>等級III：</style>點亮全部<style=cIsDamage>9</style>條時，會<style=cIsUtility>眩暈2秒</style>，並讓地面<style=cIsDamage>燃燒</style>（每秒<style=cIsDamage>300%</style>）。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_ITEM_KURAMATAILS_LORE": {
+      "en": "Nine tails of chakra, lit one by one as the fight goes on, the fox's patience running out with each. When they're all burning there's only one thing Kurama ever wants to do with them.",
+      "zh-TW": "九條查克拉尾巴隨著戰鬥進行一條條點亮，每亮一條，狐狸的耐心就少一分。當九條全都燃燒起來時，九喇嘛想做的事從來只有一件。"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_BOSS_NAME": {
+      "en": "Naruto Uzumaki",
+      "zh-TW": "漩渦鳴人"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_BOSS_SUBTITLE": {
+      "en": "Six Paths Sage Mode",
+      "zh-TW": "六道仙人模式"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_BOSS_KURAMA_NAME": {
+      "en": "Kurama",
+      "zh-TW": "九喇嘛"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_BOSS_KURAMA_SUBTITLE": {
+      "en": "The Nine-Tailed Fox",
+      "zh-TW": "九尾妖狐"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_BOSS_ORB_NAME": {
+      "en": "Truth-Seeking Orb",
+      "zh-TW": "求道玉"
+    },
+    "ZERNEAS_NARUTOSIXPATHS_BOSS_CLONE_NAME": {
+      "en": "Shadow Kurama",
+      "zh-TW": "九喇嘛影分身"
     }
   },
   "assembly": "NarutoSixPathsMod",

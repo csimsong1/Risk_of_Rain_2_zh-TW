@@ -1,6 +1,6 @@
 {
   "mod": "EnforcerGang-Enforcer",
-  "version": "3.11.10",
+  "version": "3.11.11",
   "loader": "r2api",
   "notes": [
     "模組自帶 Language 資料夾（english、zh-CN 等），依遊戲的語言名稱載入同名資料夾；沒有 zh-TW，選繁體中文時會顯示英文。english 資料夾名稱和遊戲的 en 對不上，實際的英文是程式用 R2API 註冊的，這裡的 en 取自程式。",

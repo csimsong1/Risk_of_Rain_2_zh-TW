@@ -1,11 +1,13 @@
 {
   "mod": "Zerneas-SasukeMangekyouMod",
-  "version": "0.30.2",
+  "version": "0.35.1",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型或技能的成就。",
     "ENTON 與 NAGASHI 是用成就（一團火焰、碰不到我）解鎖的隱藏技能。",
+    "SUSANOO_ 開頭的是用成就（武裝須佐能乎）解鎖、可以取代萬花筒開眼的變身，EMS_ 開頭的是熟練度20起取代它的永恆萬花筒須佐能乎。",
+    "ITEM_ 開頭的是模組新增的物品，BOSS_ 開頭的是 Kizuna 宿敵戰首領的名稱與副標題。",
     "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -106,8 +108,8 @@
       "zh-TW": "萬花筒開眼"
     },
     "ZERNEAS_SASUKEMANGEKYOU_MANGEKYOU_DESCRIPTION": {
-      "en": "From 25% of the gauge. You <style=cIsDamage>mark whatever you look at</style>, your <style=cIsUtility>precognition</style> dodges a hit every 3s, and you're 15% faster. The gauge drains 4% a second, faster as you use the eye. Turn back with X: what's left <style=cIsDamage>stokes your black flames</style>. Burn it out and your <style=cIsHealth>sight blurs for 6s</style>.",
-      "zh-TW": "量表達25%即可發動。你會<style=cIsDamage>標記所注視的一切</style>，<style=cIsUtility>預知</style>能力每3秒可閃避一次攻擊，移動速度+15%。量表每秒減少4%，使用瞳術時減少得更快。按X鍵解除：剩餘的量會<style=cIsDamage>助長你的黑炎</style>。若量表燃盡，你的<style=cIsHealth>視線會模糊6秒</style>。"
+      "en": "From 25% of the gauge. You <style=cIsDamage>mark whatever you look at</style>, your <style=cIsUtility>precognition</style> dodges a hit every 3s, and you're 15% faster. The gauge drains 5% a second. Turn back with X: what's left <style=cIsDamage>stokes your black flames</style>. Burn it out and your <style=cIsHealth>sight blurs for 6s</style>.",
+      "zh-TW": "量表達25%即可發動。你會<style=cIsDamage>標記所注視的一切</style>，<style=cIsUtility>預知</style>能力每3秒可閃避一次攻擊，移動速度+15%。量表每秒減少5%。按X鍵解除：剩餘的量會<style=cIsDamage>助長你的黑炎</style>。若量表燃盡，你的<style=cIsHealth>視線會模糊6秒</style>。"
     },
     "ZERNEAS_SASUKEMANGEKYOU_MANGEKYOU_PRIMARY_NAME": {
       "en": "Mangekyo Kusanagi",
@@ -122,8 +124,8 @@
       "zh-TW": "幻術·寫輪眼"
     },
     "ZERNEAS_SASUKEMANGEKYOU_MANGEKYOU_SECONDARY_DESCRIPTION": {
-      "en": "The enemy at your crosshair and the marked ones in sight (up to 6) are <style=cIsUtility>paralyzed for 3s</style> (bosses: slowed) and take <style=cIsDamage>+30%</style> from you. Costs 10% of the gauge.",
-      "zh-TW": "準星對準的敵人與視線內被標記的敵人（最多6名）會<style=cIsUtility>麻痺3秒</style>（首領則改為減速），且受到你的傷害<style=cIsDamage>+30%</style>。消耗10%量表。"
+      "en": "The enemy at your crosshair and the marked ones in sight (up to 6) are <style=cIsUtility>paralyzed for 3s</style> (bosses: slowed) and take <style=cIsDamage>+30%</style> from you.",
+      "zh-TW": "準星對準的敵人與視線內被標記的敵人（最多6名）會<style=cIsUtility>麻痺3秒</style>（首領則改為減速），且受到你的傷害<style=cIsDamage>+30%</style>。"
     },
     "ZERNEAS_SASUKEMANGEKYOU_MANGEKYOU_UTILITY_NAME": {
       "en": "Shunshin: Execution",
@@ -138,8 +140,76 @@
       "zh-TW": "天照·無界凝視"
     },
     "ZERNEAS_SASUKEMANGEKYOU_MANGEKYOU_SPECIAL_DESCRIPTION": {
-      "en": "<style=cIsDamage>Ignite.</style> Tap: Amaterasu. <style=cIsUtility>Hold</style> (up to 3s): whatever you look at burns, for 10% of the gauge a second. Up to 12 flames while awakened.",
-      "zh-TW": "<style=cIsDamage>點燃</style>。輕按：施放天照。<style=cIsUtility>按住</style>（最多3秒）：注視的一切都會燃燒，每秒消耗10%量表。開眼期間最多同時存在12團火焰。"
+      "en": "<style=cIsDamage>Ignite.</style> Tap: Amaterasu. <style=cIsUtility>Hold</style> (up to 3s): whatever you look at burns. Up to 12 flames while awakened.",
+      "zh-TW": "<style=cIsDamage>點燃</style>。輕按：施放天照。<style=cIsUtility>按住</style>（最多3秒）：注視的一切都會燃燒。開眼期間最多同時存在12團火焰。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_SHIELD_NAME": {
+      "en": "Susanoo's Shield",
+      "zh-TW": "須佐能乎之盾"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_SHIELD_PICKUP": {
+      "en": "Now and then, a blow from the front is stopped and struck back as Amaterasu.",
+      "zh-TW": "不時擋下一次來自正面的攻擊，並化為天照反擊。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_SHIELD_DESC": {
+      "en": "Every <style=cIsUtility>6s</style>, the next blow that comes from <style=cIsUtility>in front of you</style> is <style=cIsHealing>stopped</style> and given back to whoever struck as an <style=cIsDamage>Amaterasu</style> burst: <style=cIsDamage>1200%</style> damage plus the blow's own (up to <style=cIsDamage>200%</style> more) in <style=cIsDamage>6m</style>, <style=cIsDamage>igniting</style>.\n<style=cStack>Level II:</style> every <style=cIsUtility>4.5s</style>.\n<style=cStack>Level III:</style> every <style=cIsUtility>4s</style>, and also a <style=cIsDamage>Kagutsuchi</style> pillar under them: <style=cIsDamage>1500%</style> in <style=cIsDamage>4m</style>.",
+      "zh-TW": "每<style=cIsUtility>6秒</style>，下一次來自<style=cIsUtility>正面</style>的攻擊會被<style=cIsHealing>擋下</style>，並以<style=cIsDamage>天照</style>爆發還給攻擊者：在半徑<style=cIsDamage>6米</style>內造成<style=cIsDamage>1200%</style>傷害，再加上那一擊本身的傷害（最多再加<style=cIsDamage>200%</style>），並<style=cIsDamage>點燃</style>。\n<style=cStack>等級II：</style>每<style=cIsUtility>4.5秒</style>。\n<style=cStack>等級III：</style>每<style=cIsUtility>4秒</style>，還會在對方腳下升起一道<style=cIsDamage>加具土命</style>火柱：在半徑<style=cIsDamage>4米</style>內造成<style=cIsDamage>1500%</style>傷害。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_SHIELD_LORE": {
+      "en": "The Eternal Mangekyō's Susanoo carried a shield that drank what struck it and gave it back in black fire. A shard of it still turns aside the first blow that dares come straight on.",
+      "zh-TW": "永恆萬花筒的須佐能乎曾持有一面盾牌，能吞下擊中它的一切，再以黑炎奉還。它的一塊碎片至今仍會擋開第一個膽敢正面襲來的攻擊。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_FLAME_NAME": {
+      "en": "Amaterasu's Flame",
+      "zh-TW": "天照之炎"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_FLAME_PICKUP": {
+      "en": "Your hits may set enemies alight with black flames that never go out. More copies make them eternal.",
+      "zh-TW": "你的攻擊可能以永不熄滅的黑炎點燃敵人。持有更多時會化為永恆之火。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_FLAME_DESC": {
+      "en": "<style=cIsDamage>20%</style> chance on hit to set an enemy alight: <style=cIsDamage>150%</style> base damage, then <style=cIsDamage>200%</style> per second until it dies. Up to <style=cIsUtility>4</style> burn at once; a burning enemy's death passes them on to the nearest.\n<style=cStack>Level II:</style> Burns for <style=cIsDamage>350%</style> per second, up to <style=cIsUtility>8</style> at once, and a death's flames <style=cIsUtility>leap to 2</style>.\n<style=cStack>Level III:</style> <style=cIsUtility>Eternal flame</style>: <style=cIsDamage>500%</style> per second; whoever burns takes <style=cIsDamage>+15% damage</style> from everyone, and every <style=cIsUtility>2s</style> the fire spreads by itself.",
+      "zh-TW": "命中時有<style=cIsDamage>20%</style>機率點燃敵人：造成<style=cIsDamage>150%</style>基礎傷害，之後每秒造成<style=cIsDamage>200%</style>傷害，直到它死亡。最多同時燃燒<style=cIsUtility>4</style>名敵人；燃燒中的敵人死亡時，火焰會傳給最近的敵人。\n<style=cStack>等級II：</style>每秒燃燒<style=cIsDamage>350%</style>，最多同時<style=cIsUtility>8</style>名，死亡時火焰會<style=cIsUtility>跳到2名敵人</style>身上。\n<style=cStack>等級III：</style><style=cIsUtility>永恆之火</style>：每秒<style=cIsDamage>500%</style>；燃燒中的敵人受到所有人的傷害<style=cIsDamage>+15%</style>，且火焰每<style=cIsUtility>2秒</style>會自行擴散。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_FLAME_LORE": {
+      "en": "\"The black flames of Amaterasu burn whatever the eye looks at, and they burn until there's nothing left to burn.\" It was never meant to be held. It was meant to be looked at, once.",
+      "zh-TW": "「天照的黑炎會燒盡眼睛所注視的一切，一直燒到沒有任何東西可燒為止。」它從來不是讓人握在手裡的，而是讓人看上一眼，僅此一次。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_RIBCAGE_NAME": {
+      "en": "Susanoo's Ribcage",
+      "zh-TW": "須佐能乎肋骨"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_RIBCAGE_PICKUP": {
+      "en": "A blow that would leave you low is blocked, and you can't be hurt for a moment. More copies strike back.",
+      "zh-TW": "擋下會讓你生命值過低的攻擊，並在短時間內不受傷害。持有更多時會反擊。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_RIBCAGE_DESC": {
+      "en": "A hit that would leave you under <style=cIsHealing>30%</style> health is <style=cIsUtility>blocked</style>, and you take no damage for <style=cIsUtility>3s</style>. Recharges in <style=cIsUtility>25s</style>.\n<style=cStack>Level II:</style> <style=cIsUtility>Recharges in 20s</style>, and its <style=cIsUtility>arm</style> sweeps round you for <style=cIsDamage>1200%</style> in <style=cIsDamage>12m</style>.\n<style=cStack>Level III:</style> <style=cIsUtility>Susanoo</style>: the blow deals <style=cIsDamage>3000%</style> in <style=cIsDamage>16m</style> and you gain a <style=cIsHealing>barrier of 50%</style> of your health.",
+      "zh-TW": "會讓你降到<style=cIsHealing>30%</style>生命值以下的攻擊會被<style=cIsUtility>擋下</style>，且<style=cIsUtility>3秒</style>內不受任何傷害。<style=cIsUtility>25秒</style>後重新充能。\n<style=cStack>等級II：</style><style=cIsUtility>20秒後重新充能</style>，且它的<style=cIsUtility>手臂</style>會在你周圍橫掃，在半徑<style=cIsDamage>12米</style>內造成<style=cIsDamage>1200%</style>傷害。\n<style=cStack>等級III：</style><style=cIsUtility>須佐能乎</style>：這一擊在半徑<style=cIsDamage>16米</style>內造成<style=cIsDamage>3000%</style>傷害，並給你相當於生命值<style=cIsHealing>50%的屏障</style>。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_ITEM_RIBCAGE_LORE": {
+      "en": "The first thing the Susanoo raises is its bones: a cage of chakra round the one who calls it, before the flesh, before the armor, before the sword. Some of it never went back into the eye.",
+      "zh-TW": "須佐能乎最先現出的是骨骼：一座圍繞施術者的查克拉之籠，先於血肉，先於鎧甲，先於刀劍。其中有一部分，從未回到眼睛裡。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_BOSS_NAME": {
+      "en": "Sasuke Uchiha",
+      "zh-TW": "宇智波佐助"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_BOSS_SUBTITLE": {
+      "en": "Taka",
+      "zh-TW": "鷹"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_BOSS_MANGEKYOU_SUBTITLE": {
+      "en": "Mangekyo Sharingan",
+      "zh-TW": "萬花筒寫輪眼"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_BOSS_SUSANOO_SUBTITLE": {
+      "en": "Armed Susanoo",
+      "zh-TW": "武裝須佐能乎"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_BOSS_EMS_SUBTITLE": {
+      "en": "Eternal Mangekyo Susanoo",
+      "zh-TW": "永恆萬花筒須佐能乎"
     },
     "ACHIEVEMENT_ZERNEASSASUKEMANGEKYOUFLAME_NAME": {
       "en": "Sasuke (Taka): A Single Flame",
@@ -156,6 +226,98 @@
     "ACHIEVEMENT_ZERNEASSASUKEMANGEKYOUDODGES_DESCRIPTION": {
       "en": "As Sasuke (Taka), make 15 perfect dodges with the Shunshin in a single run.",
       "zh-TW": "作為佐助（鷹），一輪遊戲中用瞬身完成15次完美閃避。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_NAME": {
+      "en": "Eternal Mangekyo Susanoo",
+      "zh-TW": "永恆萬花筒須佐能乎"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_DESCRIPTION": {
+      "en": "From <style=cIsUtility>mastery 20</style> the armed Susanoo becomes this: armored, with sword and shield. <style=cIsHealing>+100 armor</style>, <style=cIsUtility>never staggered</style>, a bigger body. Its sword burns with <style=cIsDamage>Amaterasu</style>.",
+      "zh-TW": "<style=cIsUtility>熟練度20</style>起，武裝須佐能乎會變成這副模樣：披上鎧甲，手持劍與盾。<style=cIsHealing>+100護甲</style>，<style=cIsUtility>不會陷入硬直</style>，體型更大。它的劍燃燒著<style=cIsDamage>天照</style>。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_PRIMARY_NAME": {
+      "en": "EMS Sword",
+      "zh-TW": "永恆須佐能乎之劍"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_PRIMARY_DESCRIPTION": {
+      "en": "4 wide cuts of <style=cIsDamage>240%</style> that <style=cIsDamage>set enemies alight</style>. The last sends a wave of Amaterasu: 4 bursts of <style=cIsDamage>200%</style>.",
+      "zh-TW": "4記大範圍斬擊，每記造成<style=cIsDamage>240%</style>傷害並<style=cIsDamage>點燃敵人</style>。最後一記會放出一波天照：4次爆炸，每次造成<style=cIsDamage>200%</style>傷害。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_SECONDARY_NAME": {
+      "en": "Shield",
+      "zh-TW": "盾牌"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_SECONDARY_DESCRIPTION": {
+      "en": "Hold to raise it as long as you like: <style=cIsUtility>blocks every hit from the front</style> while you walk slowly. Release: a bash for <style=cIsDamage>300%</style> plus <style=cIsDamage>all the damage blocked</style>, as Amaterasu.",
+      "zh-TW": "按住即可一直舉著盾牌：緩步移動時<style=cIsUtility>擋下所有來自正面的攻擊</style>。放開時以盾牌猛擊，造成<style=cIsDamage>300%</style>傷害，再加上<style=cIsDamage>所有擋下的傷害</style>，化為天照。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_UTILITY_NAME": {
+      "en": "Shield Charge",
+      "zh-TW": "盾牌衝鋒"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_UTILITY_DESCRIPTION": {
+      "en": "<style=cIsUtility>Untouchable</style> 20m charge: enemies in the way are swept along (<style=cIsDamage>200%</style>), then knocked down for <style=cIsDamage>400%</style>, <style=cIsDamage>stunned</style>. From the <style=cIsUtility>Shield</style> (or 2s after its bash): 30m, <style=cIsDamage>x1.75 damage</style>, Amaterasu left behind and its end carries <style=cIsDamage>the damage blocked</style>.",
+      "zh-TW": "衝鋒20米，期間<style=cIsUtility>不會受到攻擊</style>：沿途的敵人會被一起推著走（<style=cIsDamage>200%</style>），最後被撞倒，受到<style=cIsDamage>400%</style>傷害並<style=cIsDamage>眩暈</style>。從<style=cIsUtility>盾牌</style>接著施放時（或盾牌猛擊後2秒內）：衝鋒30米，<style=cIsDamage>傷害x1.75</style>，沿途留下天照，結尾還會附加<style=cIsDamage>擋下的傷害</style>。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_SPECIAL_NAME": {
+      "en": "Kagutsuchi no Tsurugi",
+      "zh-TW": "加具土命之劍"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_EMS_SPECIAL_DESCRIPTION": {
+      "en": "Plant the burning sword: 10 pillars of Amaterasu run ahead and two rings rise around you: <style=cIsDamage>350%</style> each, <style=cIsDamage>setting enemies alight</style>. They keep burning, then <style=cIsDamage>all explode</style> for <style=cIsDamage>400%</style>.",
+      "zh-TW": "將燃燒的劍插進地面：10道天照火柱向前延伸，兩圈火環在你周圍升起：每道造成<style=cIsDamage>350%</style>傷害並<style=cIsDamage>點燃敵人</style>。它們會持續燃燒，最後<style=cIsDamage>全數爆炸</style>，造成<style=cIsDamage>400%</style>傷害。"
+    },
+    "ACHIEVEMENT_ZERNEASSASUKEMANGEKYOUSUSANOO_NAME": {
+      "en": "Sasuke (Taka): Armed Susanoo",
+      "zh-TW": "佐助（鷹）：武裝須佐能乎"
+    },
+    "ACHIEVEMENT_ZERNEASSASUKEMANGEKYOUSUSANOO_DESCRIPTION": {
+      "en": "As Sasuke (Taka), defeat Mithrix in a run where your transformation gauge never hits 0. You can transform as much as you want: just turn it off yourself before it empties.",
+      "zh-TW": "作為佐助（鷹），在變身量表從未歸零的一輪遊戲中擊敗米斯歷克斯。你想變身幾次都可以：只要在量表耗盡前自己解除就好。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_NAME": {
+      "en": "Armed Susanoo",
+      "zh-TW": "武裝須佐能乎"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_DESCRIPTION": {
+      "en": "From 25%, filled by your hits on <style=cIsDamage>burning enemies</style> and by their deaths. The fortress: <style=cIsHealing>+60 armor</style>, <style=cIsUtility>never staggered</style>, 15% slower, a bigger body. Turn back with X: what's left recharges your ribcage. Run it dry and <style=cIsHealth>it breaks: slower for 6s, no ribcage for 20s</style>.",
+      "zh-TW": "量表達25%即可發動，攻擊<style=cIsDamage>燃燒中的敵人</style>以及它們的死亡都會累積量表。化為堡壘：<style=cIsHealing>+60護甲</style>，<style=cIsUtility>不會陷入硬直</style>，移動速度-15%，體型更大。按X鍵解除：剩餘的量會為你的肋骨充能。若量表耗盡，<style=cIsHealth>須佐能乎會破碎：6秒內移動變慢，20秒內沒有肋骨</style>。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_PRIMARY_NAME": {
+      "en": "Susanoo's Sword",
+      "zh-TW": "須佐能乎之劍"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_PRIMARY_DESCRIPTION": {
+      "en": "Its claws, then its sword: 4 wide blows of <style=cIsDamage>200%</style>. The last, wrapped in Amaterasu, adds <style=cIsDamage>150%</style> in 6m and <style=cIsDamage>sets everything it hits alight</style>.",
+      "zh-TW": "先用利爪，再用劍：4記大範圍攻擊，每記造成<style=cIsDamage>200%</style>傷害。最後一記裹著天照，額外在半徑6米內造成<style=cIsDamage>150%</style>傷害，並<style=cIsDamage>點燃命中的一切</style>。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_SECONDARY_NAME": {
+      "en": "Susanoo's Arrow",
+      "zh-TW": "須佐能乎之箭"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_SECONDARY_DESCRIPTION": {
+      "en": "<style=cIsDamage>Piercing.</style> Shoot arrows at will: <style=cIsDamage>160%</style> through every enemy in 80m. <style=cIsUtility>Hold</style> until it catches black fire: a charged arrow of <style=cIsDamage>1200%</style> that <style=cIsDamage>sets all it pierces alight</style> and spends a charge; without charges, no arrows.",
+      "zh-TW": "<style=cIsDamage>穿透</style>。可以隨意射箭：貫穿80米內的所有敵人，造成<style=cIsDamage>160%</style>傷害。<style=cIsUtility>按住</style>直到箭燃起黑炎：射出一支<style=cIsDamage>1200%</style>的蓄力箭，<style=cIsDamage>點燃所有被貫穿的目標</style>，並消耗一次充能；沒有充能時就射不出箭。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_UTILITY_NAME": {
+      "en": "Susanoo's Hand",
+      "zh-TW": "須佐能乎之手"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_UTILITY_DESCRIPTION": {
+      "en": "Its hand catches the enemy nearest your crosshair (15m), swings it over its head and slams it down: <style=cIsDamage>400%</style> and <style=cIsUtility>stuns</style>; the ground bursts for <style=cIsDamage>200%</style> in 5m. A boss is struck where it stands.",
+      "zh-TW": "它的手抓住離準星最近的敵人（15米內），舉過頭頂後砸向地面：造成<style=cIsDamage>400%</style>傷害並<style=cIsUtility>眩暈</style>；地面隨之爆裂，在半徑5米內造成<style=cIsDamage>200%</style>傷害。首領則會在原地直接受到攻擊。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_SPECIAL_NAME": {
+      "en": "Susanoo's Volley",
+      "zh-TW": "須佐能乎齊射"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_SPECIAL_DESCRIPTION": {
+      "en": "<style=cIsDamage>Ignite.</style> Loose a black arrow into the sky: 10 arrows rain on the enemies in sight (up to 6, the burning and marked first) for <style=cIsDamage>120%</style> and stay stuck, then all burst in <style=cIsDamage>Amaterasu</style>: <style=cIsDamage>160%</style> in 4m, setting everything alight.",
+      "zh-TW": "<style=cIsDamage>點燃</style>。朝天空射出一支黑箭：10支箭如雨般落在視線內的敵人身上（最多6名，優先燃燒中與被標記的敵人），造成<style=cIsDamage>120%</style>傷害並插在它們身上，接著全部爆發成<style=cIsDamage>天照</style>：在半徑4米內造成<style=cIsDamage>160%</style>傷害，點燃一切。"
+    },
+    "ZERNEAS_SASUKEMANGEKYOU_SUSANOO_BROKEN": {
+      "en": "Susanoo broken",
+      "zh-TW": "須佐能乎破碎"
     },
     "ACHIEVEMENT_ZERNEASSASUKEMANGEKYOUCLEARGAMEMONSOON_NAME": {
       "en": "Sasuke (Taka): Mastery",

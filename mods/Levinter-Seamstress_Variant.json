@@ -1,0 +1,117 @@
+{
+  "mod": "Levinter-Seamstress_Variant",
+  "version": "1.3.0",
+  "loader": "r2api",
+  "notes": [
+    "Seamstress Variant 是獨立的倖存者，在選角畫面隱藏，透過 Survariants 放進 tsuyoikenko 裁縫師（Seamstress）的 Variants 分頁。",
+    "角色、技能、關鍵字與成就的文字用 R2API 註冊，英文取自程式；說明裡的數字寫死在程式裡，不受設定影響。背景故事是模組的佔位文字「sample lore」。",
+    "Variants 分頁裡的變體名稱與說明直接用英文當 token，鍵就是英文原文。",
+    "KEYWORD_HEART_HEMORRHAGE、KEYWORD_SYMBIOTIC、KEYWORD_HEMORRHAGE、KEYWORD_DEFIANCE、KEYWORD_UNSTOPPABLE 是沒有模組前綴的 token；別的模組註冊同名 token 的話，也會顯示這裡的譯文。"
+  ],
+  "strings": {
+    "LEVINTER_SEAMSTRESS_NAME": {
+      "en": "Seamstress Variant",
+      "zh-TW": "裁縫師變體"
+    },
+    "LEVINTER_SEAMSTRESS_DESCRIPTION": {
+      "en": "Seamstress Variant is a hyper scaler that uses her health as a resource to fuel her damage and defiance.<color=#CCD3E0>\r\n\r\n< ! > Her claw attack is pretty weak, managing her scissors for increased damage is key.\r\n\r\n< ! > Stacking health is your priority, the more health, the more bleed chance, the more bleed chance the more healing.\r\n\r\n< ! > Blink as minimal cooldown, but it costs health\r\n\r\n< ! > With enough resources you can maintain Defiant Heart for extenced periods of time, allowing you to tank almost everything.\r\n\r\n",
+      "zh-TW": "裁縫師變體是一名成長性極高的倖存者，以自己的生命值為資源，換取傷害與不屈的力量。<color=#CCD3E0>\r\n\r\n< ! >她的爪擊相當弱，善用剪刀提高傷害是關鍵。\r\n\r\n< ! >堆疊生命值是首要任務：生命值越多，流血機率越高；流血機率越高，恢復的生命值就越多。\r\n\r\n< ! >閃現的冷卻時間極短，但會消耗生命值。\r\n\r\n< ! >資源充足時，你可以長時間維持不屈之心，幾乎扛下一切攻擊。\r\n\r\n"
+    },
+    "LEVINTER_SEAMSTRESS_SUBTITLE": {
+      "en": "The Tattered Maiden",
+      "zh-TW": "殘破的少女"
+    },
+    "LEVINTER_SEAMSTRESS_LORE": {
+      "en": "sample lore",
+      "zh-TW": "範例背景故事"
+    },
+    "LEVINTER_SEAMSTRESS_OUTRO_FLAVOR": {
+      "en": "..and so she left, her heart still beating.",
+      "zh-TW": "……於是她走了，心臟依然跳動著。"
+    },
+    "LEVINTER_SEAMSTRESS_OUTRO_FAILURE": {
+      "en": "..and so she vanished, a silent heart, finally at rest.",
+      "zh-TW": "……於是她消逝了，那顆沉寂的心終於得以安息。"
+    },
+    "LEVINTER_SEAMSTRESS_MASTERY_SKIN_NAME": {
+      "en": "Alternate",
+      "zh-TW": "替代"
+    },
+    "LEVINTER_SEAMSTRESS_PASSIVE_NAME": {
+      "en": "Bleeding Heart",
+      "zh-TW": "淌血之心"
+    },
+    "LEVINTER_SEAMSTRESS_PASSIVE_DESCRIPTION": {
+      "en": "Nearby <color=#9B3737>Bleeding</color> heals you for <style=cIsHealing>1 health</style> per tick, per stack. All healing is stored in your <color=#9B3737>Heart</color>.",
+      "zh-TW": "附近的<color=#9B3737>流血</color>每次造成傷害時，每層都會為你恢復<style=cIsHealing>1點生命值</style>。所有恢復量都會儲存在你的<color=#9B3737>心臟</color>中。"
+    },
+    "KEYWORD_HEART_HEMORRHAGE": {
+      "en": "<style=cKeywordName>Heart</style><style=cSub>Capacity is equal to your <style=cIsHealing>maximum health</style>. Grants <style=cIsDamage>1% hemorrhage chance</style> per <style=cIsHealing>40 health</style> stored in the Heart (Can overcap).</style><style=cStack>\n\n</style><style=cKeywordName>Hemorrhage</style><style=cSub>Deals <style=cIsDamage>2000% base damage</style> over <style=cIsDamage>15 seconds</style>.</style>",
+      "zh-TW": "<style=cKeywordName>心臟</style><style=cSub>容量等同你的<style=cIsHealing>最大生命值</style>。心臟中每儲存<style=cIsHealing>40點生命值</style>，就獲得<style=cIsDamage>1%出血機率</style>（可以超出容量）。</style><style=cStack>\n\n</style><style=cKeywordName>出血</style><style=cSub>在<style=cIsDamage>15秒</style>內造成<style=cIsDamage>2000%基礎傷害</style>。</style>"
+    },
+    "LEVINTER_SEAMSTRESS_PRIMARY_SLASH_NAME": {
+      "en": "Claw Slash",
+      "zh-TW": "爪擊"
+    },
+    "LEVINTER_SEAMSTRESS_PRIMARY_SLASH_DESCRIPTION": {
+      "en": "<style=cIsUtility>Agile.</style> Strike with your claws for <style=cIsDamage>100% damage</style>.",
+      "zh-TW": "<style=cIsUtility>靈巧。</style>用爪子攻擊，造成<style=cIsDamage>100%傷害</style>。"
+    },
+    "LEVINTER_SEAMSTRESS_SECONDARY_SCISSORS_NAME": {
+      "en": "Symbiotic Scissors",
+      "zh-TW": "共生剪刀"
+    },
+    "LEVINTER_SEAMSTRESS_SECONDARY_SCISSORS_DESCRIPTION": {
+      "en": "Command your scissors to seek out a nearby enemy and strike them, exploding for <style=cIsDamage>200% damage</style> with a guaranteed critical strike and applying <color=#9B3737>Hemorrhage</color>.",
+      "zh-TW": "命令剪刀找出附近的敵人並發動攻擊，爆炸造成<style=cIsDamage>200%傷害</style>，必定暴擊並施加<color=#9B3737>出血</color>。"
+    },
+    "KEYWORD_SYMBIOTIC": {
+      "en": "<style=cKeywordName>Symbiotic</style><style=cSub><style=cIsUtility>While off cooldown</style>, your scissors follow you and cause claw attacks to hit an additional time with increased range for <style=cIsDamage>150% damage</style>.</style>",
+      "zh-TW": "<style=cKeywordName>共生</style><style=cSub><style=cIsUtility>技能不在冷卻時</style>，剪刀會跟隨你，使爪擊以更大的範圍額外命中一次，造成<style=cIsDamage>150%傷害</style>。</style>"
+    },
+    "KEYWORD_HEMORRHAGE": {
+      "en": "<style=cKeywordName>Hemorrhage</style><style=cSub>Deals <style=cIsDamage>2000% base damage</style> over <style=cIsDamage>15 seconds</style>.</style>",
+      "zh-TW": "<style=cKeywordName>出血</style><style=cSub>在<style=cIsDamage>15秒</style>內造成<style=cIsDamage>2000%基礎傷害</style>。</style>"
+    },
+    "LEVINTER_SEAMSTRESS_UTILITY_BLINK_NAME": {
+      "en": "Blink",
+      "zh-TW": "閃現"
+    },
+    "LEVINTER_SEAMSTRESS_UTILITY_BLINK_DESCRIPTION": {
+      "en": "<style=cIsUtility>Invulnerable.</style> Blink a short distance. <style=cIsHealth>Costs 30 health on use</style>.",
+      "zh-TW": "<style=cIsUtility>無敵。</style>閃現一小段距離。<style=cIsHealth>每次使用消耗30點生命值</style>。"
+    },
+    "LEVINTER_SEAMSTRESS_SPECIAL_HEALING_HEART_NAME": {
+      "en": "Healing Heart",
+      "zh-TW": "治癒之心"
+    },
+    "LEVINTER_SEAMSTRESS_SPECIAL_HEALING_HEART_DESCRIPTION": {
+      "en": "Transfer all current <color=#9B3737>Heart</color> to <style=cIsHealing>Health</style> and exit <style=cIsUtility>Defiant Heart</style> if active. Receiving lethal damage will trigger <style=cIsUtility>Defiant Heart</style> if this skill is ready.",
+      "zh-TW": "將<color=#9B3737>心臟</color>目前的全部存量轉為<style=cIsHealing>生命值</style>，<style=cIsUtility>不屈之心</style>生效中的話會將其結束。此技能就緒時，受到致命傷害會觸發<style=cIsUtility>不屈之心</style>。"
+    },
+    "KEYWORD_DEFIANCE": {
+      "en": "<style=cKeywordName>Defiant Heart</style><style=cSub>While active, incoming damage <style=cIsUtility>cannot reduce you below 1 health</style> and you are <style=cIsUtility>Unstoppable</style>, but <color=#9B3737>your heart will bleed out until Death</color>.</style>",
+      "zh-TW": "<style=cKeywordName>不屈之心</style><style=cSub>生效期間，受到的傷害<style=cIsUtility>無法讓你的生命值低於1</style>，且你處於<style=cIsUtility>勢不可擋</style>狀態，但<color=#9B3737>你的心臟會不斷失血，直到死亡</color>。</style>"
+    },
+    "KEYWORD_UNSTOPPABLE": {
+      "en": "<style=cKeywordName>Unstoppable</style><style=cSub>You are immune to <style=cIsUtility>slows</style>, <style=cIsUtility>freeze</style>, <style=cIsUtility>knockback</style>, <style=cIsUtility>roots</style>, <style=cIsUtility>stuns</style>, and <style=cIsUtility>all debuffs</style>.</style>",
+      "zh-TW": "<style=cKeywordName>勢不可擋</style><style=cSub>免疫<style=cIsUtility>減速</style>、<style=cIsUtility>冰凍</style>、<style=cIsUtility>擊退</style>、<style=cIsUtility>定身</style>、<style=cIsUtility>眩暈</style>以及<style=cIsUtility>所有減益效果</style>。</style>"
+    },
+    "ACHIEVEMENT_LEVINTER_SEAMSTRESS_MASTERYACHIEVEMENT_NAME": {
+      "en": "Seamstress: Mastery",
+      "zh-TW": "裁縫師：精通"
+    },
+    "ACHIEVEMENT_LEVINTER_SEAMSTRESS_MASTERYACHIEVEMENT_DESCRIPTION": {
+      "en": "As Seamstress, beat the game or obliterate on Monsoon.",
+      "zh-TW": "作為裁縫師，在季風難度下通關遊戲或抹除自己。"
+    },
+    "Seamstress Variant": {
+      "en": "Seamstress Variant",
+      "zh-TW": "裁縫師變體"
+    },
+    "And so they will witness your defiance.": {
+      "en": "And so they will witness your defiance.",
+      "zh-TW": "於是他們將見證你的不屈。"
+    }
+  }
+}

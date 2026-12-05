@@ -1,12 +1,12 @@
 {
   "mod": "rob-HUNK",
-  "version": "1.5.3",
+  "version": "1.6.1",
   "loader": "r2api",
   "notes": [
-    "有五條文字會依模組設定而不同（Sidearm Shotgun、Disable Nemesis），這裡收錄的是預設設定的版本。",
+    "有幾條文字會依模組設定而不同（Commander Mode 與 Lore Friendly 會換掉角色名稱、副標題與說明開頭的名字；Sidearm Shotgun、Disable Nemesis），這裡收錄的是預設設定的版本。",
     "ROB_HUNK_WEAPON_*_NAME/_DESC 是每把武器的名稱與說明。",
     "鍵是英文句子的條目：模組直接把那段英文當語言 token 使用，沒有另外註冊，所以用英文原文當鍵來翻譯；原文改一個字就會對不上。技能欄位標籤、專長、任務目標、補給箱屬於這一類。",
-    "彈藥名稱、畫面中央的提示訊息（背包已滿、需要鑰匙卡等）、無線電對話與突變提示寫死在程式裡，放在 literals，由專案的外掛在遊戲裡替換。彈藥名稱在模組啟動時就存進武器資料，所以列在 walk，外掛直接改 HunkWeaponCatalog 底下的資料。"
+    "彈藥名稱、畫面中央的提示訊息（背包已滿、需要鑰匙卡等）、自訂 HUD 任務欄的提示（病毒爆發、帶樣本到撤離點、尋找武器箱）、無線電對話與突變提示寫死在程式裡，放在 literals，由專案的外掛在遊戲裡替換。彈藥名稱在模組啟動時就存進武器資料，所以列在 walk，外掛直接改 HunkWeaponCatalog 底下的資料。"
   ],
   "strings": {
     "ROB_HUNK_WEAPON_ADDON_SPARKSHOT_NAME": {
@@ -234,16 +234,16 @@
       "zh-TW": "攻擊直升機"
     },
     "ROB_HUNK_BODY_NAME": {
-      "en": "Specialist",
-      "zh-TW": "特戰專家"
+      "en": "HUNK",
+      "zh-TW": "HUNK"
     },
     "ROB_HUNK_BODY_DESCRIPTION": {
-      "en": "Specialist is an elite infiltrator who carries a large arsenal of weapons claimed via OSP (on-site procurement).<color=#CCD3E0>\r\n\r\n< ! > Use your Combat Knife against weaker foes to conserve ammo.\r\n\r\n< ! > Securing the G-Virus Sample will net you a keycard, allowing you to access weapon cases on each stage.\r\n\r\n< ! > Quickstep near an attacking enemy or projectile to Perfect Dodge, then perform a Counterattack with Primary.\r\n\r\n< ! > Ammo is scarce, but can be found in opened chests. Secondary stocks and cooldown reduction also affect ammo.\r\n\r\n< ! > This is war. Survival is your responsibility.\r\n\r\n",
-      "zh-TW": "特戰專家是一名精英滲透者，攜帶著透過OSP（就地取材）取得的大量武器。<color=#CCD3E0>\r\n\r\n< ! >對付較弱的敵人時請使用戰鬥小刀，以節省彈藥。\r\n\r\n< ! >取得G病毒樣本可獲得一張鑰匙卡，讓你能打開每個關卡中的武器箱。\r\n\r\n< ! >在發動攻擊的敵人或投射物附近使用疾步可觸發完美閃避，接著用主要技能發動反擊。\r\n\r\n< ! >彈藥相當稀少，但可以在已打開的寶箱中找到。次要技能的充能次數與冷卻時間縮減也會影響彈藥。\r\n\r\n< ! >這是戰爭，活下去是你自己的責任。\r\n\r\n"
+      "en": "HUNK is an elite infiltrator who carries a large arsenal of weapons claimed via OSP (on-site procurement).<color=#CCD3E0>\r\n\r\n< ! > Use your Combat Knife against weaker foes to conserve ammo.\r\n\r\n< ! > Securing the G-Virus Sample will net you a keycard, allowing you to access weapon cases on each stage.\r\n\r\n< ! > Quickstep near an attacking enemy or projectile to Perfect Dodge, then perform a Counterattack with Primary.\r\n\r\n< ! > Ammo is scarce, but can be found in opened chests. Secondary stocks and cooldown reduction also affect ammo.\r\n\r\n< ! > This is war. Survival is your responsibility.\r\n\r\n",
+      "zh-TW": "HUNK是一名精英滲透者，攜帶著透過OSP（就地取材）取得的大量武器。<color=#CCD3E0>\r\n\r\n< ! >對付較弱的敵人時請使用戰鬥小刀，以節省彈藥。\r\n\r\n< ! >取得G病毒樣本可獲得一張鑰匙卡，讓你能打開每個關卡中的武器箱。\r\n\r\n< ! >在發動攻擊的敵人或投射物附近使用疾步可觸發完美閃避，接著用主要技能發動反擊。\r\n\r\n< ! >彈藥相當稀少，但可以在已打開的寶箱中找到。次要技能的充能次數與冷卻時間縮減也會影響彈藥。\r\n\r\n< ! >這是戰爭，活下去是你自己的責任。\r\n\r\n"
     },
     "ROB_HUNK_BODY_SUBTITLE": {
-      "en": "Elite Agent",
-      "zh-TW": "精英特工"
+      "en": "Grim Reaper",
+      "zh-TW": "死神"
     },
     "ROB_HUNK_BODY_LORE": {
       "en": "**INT. ABANDONED UMBRELLA FACILITY - NIGHT**\r\n\r\n\r\n(HUNK, the silent and deadly operative, is locked in a fierce battle with a towering B.O.W. (Bio-Organic Weapon). He deftly dodges a swipe of the creature's massive claw, rolling to his feet and aiming his submachine gun. The B.O.W. roars, charging at HUNK with reckless abandon.)\r\n\r\nHUNK: (grunts) Just another day at the office.\r\n\r\n(HUNK pulls out a flashbang, tossing it expertly into the B.O.W.'s face. The creature recoils, blinded by the intense light. Taking advantage of the moment, HUNK rushes in, climbing up the B.O.W.'s leg with surprising agility. As he reaches the creature's midsection, he draws his combat knife.)\r\n\r\n(Camera cuts to a closeup of the B.O.W.'s horrified face as a loud 'slice!' is heard.)\r\n\r\nB.O.W.: RAAAAGHHHHH!!\r\n\r\n(A comical slide whistle plays as the B.O.W. crumples to the ground, clutching its crotch. The screen shakes with the impact, and we hear a series of exaggerated sound effects: a car horn honking, a cat yowling, and glass breaking.)\r\n\r\nSPECTRE (Voice over comm): (Wincing) I think I felt that one.\r\n\r\n(Camera cuts to HUNK, who looks directly into the camera with his signature cold stare.)\r\n\r\nHUNK: (deadpan) And they said I'd never make the cut.\r\n\r\n(The B.O.W. whimpers, rolling on the ground in agony. A classic 'boing' sound effect is heard.)\r\n\r\nB.O.W.: MY... MY REGENERATOR MODULES!!!\r\n\r\n(Cut to COMMANDER watching from the command center, his expression one of mixed amusement and exasperation.)\r\n\r\nCOMMANDER: (sighing) No matter the mission, HUNK always knows how to hit where it hurts.",
@@ -262,8 +262,8 @@
       "zh-TW": "追跡者神器"
     },
     "ROB_ARTIFACT_PURSUER_DESC": {
-      "en": "Players start the run with a S.T.A.R.S. Badge.",
-      "zh-TW": "玩家開局時持有一枚S.T.A.R.S.徽章。"
+      "en": "<color=#C80202>You can't run forever.</color>",
+      "zh-TW": "<color=#C80202>你無法永遠逃下去。</color>"
     },
     "ROB_ARTIFACT_CONTAMINATION_NAME": {
       "en": "Artifact of Contamination",
@@ -274,8 +274,8 @@
       "zh-TW": "每個關卡中，每位玩家都會遭遇一次隨機的病毒事件。"
     },
     "ROB_ARTIFACT_STRIKETEAM_NAME": {
-      "en": "Artifact of the Poopfart",
-      "zh-TW": "屎屁神器"
+      "en": "Artifact of Assault",
+      "zh-TW": "突擊神器"
     },
     "ROB_ARTIFACT_STRIKETEAM_DESC": {
       "en": "Players will occasionally have Strike Teams sent in to neutralize them.",
@@ -992,8 +992,8 @@
       "zh-TW": "原爆點"
     },
     "ROB_HUNK_CONTAMINATION_ACHIEVEMENT_DESC": {
-      "en": "Turn in a virus sample to Umbrella Corporation.",
-      "zh-TW": "向保護傘公司繳交一份病毒樣本。"
+      "en": "Turn in a virus sample to <color=#C80202>Umbrella Corporation</color>.",
+      "zh-TW": "向<color=#C80202>保護傘公司</color>繳交一份病毒樣本。"
     },
     "ROB_HUNK_PURSUER_UNLOCKABLE_NAME": {
       "en": "Nemesis Down",
@@ -1004,8 +1004,8 @@
       "zh-TW": "追跡者倒地"
     },
     "ROB_HUNK_PURSUER_ACHIEVEMENT_DESC": {
-      "en": "Knock down the Nemesis T-Type.",
-      "zh-TW": "擊倒追跡者T型。"
+      "en": "Knock down the <color=#C80202>Nemesis T-Type</color>.",
+      "zh-TW": "擊倒<color=#C80202>追跡者T型</color>。"
     },
     "ROB_HUNK_NEMESIS_UNLOCKABLE_NAME": {
       "en": "A Dream Of Armageddon",
@@ -1016,8 +1016,8 @@
       "zh-TW": "末日之夢"
     },
     "ROB_HUNK_NEMESIS_ACHIEVEMENT_DESC": {
-      "en": "Kill the Nemesis T-Type.",
-      "zh-TW": "擊敗追跡者T型。"
+      "en": "Kill the <color=#C80202>Nemesis T-Type</color>.",
+      "zh-TW": "擊敗<color=#C80202>追跡者T型</color>。"
     },
     "ROB_NEMESIS_BODY_PASSIVE_NAME": {
       "en": "Ultimate Lifeform",
@@ -2084,7 +2084,11 @@
     },
     "Hunk": {
       "You already have a ": "你已經有",
-      "Inventory full!\nDrop a weapon to pick this up": "背包已滿！\n丟掉一把武器才能撿起來"
+      "Inventory full!\nDrop a weapon to pick this up": "背包已滿！\n丟掉一把武器才能撿起來",
+      "Take the <color=#C678B4>G-Virus Sample</color> to the extraction point": "將<color=#C678B4>G病毒樣本</color>帶到撤離點",
+      "Take the <color=#0066FF>T-Virus Sample</color> to the extraction point": "將<color=#0066FF>T病毒樣本</color>帶到撤離點",
+      "Take the <color=#FF0033>C-Virus Sample</color> to the extraction point": "將<color=#FF0033>C病毒樣本</color>帶到撤離點",
+      "Take the <color=#140E0E>Uroboros Sample</color> to the extraction point": "將<color=#140E0E>銜尾蛇樣本</color>帶到撤離點"
     },
     "ItemCostTypeHelperClub": {
       "You need a U.C. Keycard (Club) to open this": "需要U.C.鑰匙卡（梅花）才能打開"
@@ -2142,6 +2146,25 @@
       "???: Request deployment of strike package Alpha. Do you copy?": "???：請求部署Alpha打擊部隊。收到嗎？",
       "???: Strike package Bravo is away. Repeat, Bravo is away.": "???：Bravo打擊部隊已出發。重複，Bravo已出發。",
       "???: Package request confirmed. Sending Delta team to your twenty, over.": "???：部隊請求已確認，Delta小隊正前往你的位置，完畢。"
+    },
+    "HunkWeaponTracker": {
+      "Take the <color=#C678B4>G-Virus Sample</color> to the extraction point": "將<color=#C678B4>G病毒樣本</color>帶到撤離點",
+      "Take the <color=#0066FF>T-Virus Sample</color> to the extraction point": "將<color=#0066FF>T病毒樣本</color>帶到撤離點",
+      "Take the <color=#FF0033>C-Virus Sample</color> to the extraction point": "將<color=#FF0033>C病毒樣本</color>帶到撤離點",
+      "Take the <color=#140E0E>Uroboros Sample</color> to the extraction point": "將<color=#140E0E>銜尾蛇樣本</color>帶到撤離點",
+      "Find the hidden <style=cIsDamage>weapon cases</style>": "找出隱藏的<style=cIsDamage>武器箱</style>",
+      "Find the <color=#FFFF00>secret weapon case</color>": "找出<color=#FFFF00>秘密武器箱</color>",
+      "Find the <color=#FF0033>special weapon case</color> deep in the void": "在虛空深處找出<color=#FF0033>特殊武器箱</color>",
+      "Neutralize the <color=#C678B4>G-Virus</color>": "消滅<color=#C678B4>G病毒</color>",
+      "Stop the <color=#0066FF>T-Virus</color> outbreak": "阻止<color=#0066FF>T病毒</color>爆發",
+      "Eradicate the <color=#FF0033>C-Virus</color>": "根除<color=#FF0033>C病毒</color>",
+      "Suppress the <color=#140E0E>Uroboros</color> carrier": "鎮壓<color=#140E0E>銜尾蛇</color>帶原者"
+    },
+    "VirusEventMasterHandler": {
+      "Neutralize the <color=#C678B4>G-Virus</color>": "消滅<color=#C678B4>G病毒</color>",
+      "Stop the <color=#0066FF>T-Virus</color> outbreak": "阻止<color=#0066FF>T病毒</color>爆發",
+      "Eradicate the <color=#FF0033>C-Virus</color>": "根除<color=#FF0033>C病毒</color>",
+      "Suppress the <color=#140E0E>Uroboros</color> carrier": "鎮壓<color=#140E0E>銜尾蛇</color>帶原者"
     }
   }
 }

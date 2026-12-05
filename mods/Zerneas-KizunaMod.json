@@ -1,11 +1,11 @@
 {
   "mod": "Zerneas-KizunaMod",
-  "version": "0.29.2",
+  "version": "0.40.1",
   "loader": "r2api",
   "notes": [
-    "英文是模組程式裡寫死的字串：選角畫面 Variants 分頁（Survariants）裡，火影各角色變體的一句話說明。模組用 Language.SetStringByToken 直接寫入英文（或西班牙文）；R2API 語言檔的譯文會優先於它。",
+    "strings 是模組用 Language.SetStringByToken 直接寫入的英文（或西班牙文）：選角畫面 Variants 分頁（Survariants）裡火影各角色變體的一句話說明，以及羈絆擴充內容（關卡中的對立之印、終結之谷與那裡的宿敵、一樂拉麵與羈絆碎片）的名稱、說明、互動提示和聊天訊息。R2API 語言檔的譯文會優先於它。",
     "變體的名稱用的是各角色模組自己的名稱 token，翻在各角色的檔案裡。",
-    "literals 是寫死在程式裡、語言檔翻不到的文字：選角畫面的羈絆面板與各組羈絆說明、第一次遊玩時展開的教學卷軸、標題畫面的語音與終結之谷開關，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。鍵是英文原文，依所在的類別分組，只在那個類別裡替換（同樣的英文在別處可能是物件名稱，例如 KizunaValley 裡的 Naruto）。原文改了的條目會變回英文，BepInEx 的記錄檔會列出找不到的條數。Risk of Options 裡的設定說明仍是英文。"
+    "literals 是寫死在程式裡、語言檔翻不到的文字：選角畫面的羈絆面板（各組羈絆說明、各角色送給盟友的贈禮、組合技說明）、第一次遊玩時展開的教學卷軸、遊戲中組合技的提示、標題畫面的語音與終結之谷開關，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。鍵是英文原文，依所在的類別分組，只在那個類別裡替換（同樣的英文在別處可能是物件名稱，例如 KizunaValley 裡的 Naruto）。原文改了的條目會變回英文，BepInEx 的記錄檔會列出找不到的條數。Risk of Options 裡的設定說明、主控台指令和記錄檔的訊息仍是英文。"
   ],
   "strings": {
     "ZERNEAS_KIZUNA_VARIANT_NARUTOSHIPPUDEN": {
@@ -31,6 +31,210 @@
     "ZERNEAS_KIZUNA_VARIANT_SASUKERINNEGAN": {
       "en": "Rinnegan: the Susanoo, Amenotejikara, Chibaku Tensei and Indra's Arrow.",
       "zh-TW": "輪迴眼：須佐能乎、天手力、地爆天星與因陀羅之矢。"
+    },
+    "ZERNEAS_KIZUNA_RIVAL_REWARD_2P": {
+      "en": "<style=cIsUtility>You beat your rival!</style> Your mastery rises <style=cIsDamage>{1} levels</style>.",
+      "zh-TW": "<style=cIsUtility>你擊敗了宿敵！</style>你的熟練度提升<style=cIsDamage>{1}級</style>。"
+    },
+    "ZERNEAS_KIZUNA_RIVAL_REWARD": {
+      "en": "<style=cIsUtility>{0} beat their rival!</style> Their mastery rises <style=cIsDamage>{1} levels</style>.",
+      "zh-TW": "<style=cIsUtility>{0}擊敗了宿敵！</style>熟練度提升<style=cIsDamage>{1}級</style>。"
+    },
+    "ZERNEAS_FINALVALLEY_NAME": {
+      "en": "The Final Valley",
+      "zh-TW": "終結之谷"
+    },
+    "ZERNEAS_FINALVALLEY_SUBTITLE": {
+      "en": "Where Paths Divide",
+      "zh-TW": "道路分歧之處"
+    },
+    "ZERNEAS_FINALVALLEY_SEER": {
+      "en": "<style=cWorldEvent>You dream of two statues facing each other over a waterfall.</style>",
+      "zh-TW": "<style=cWorldEvent>你夢到了隔著瀑布相對而立的兩座石像。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_LORE": {
+      "en": "Two stone statues face each other across the river, above the waterfall their battle carved.",
+      "zh-TW": "兩座石像隔著河流相對而立，腳下的瀑布是他們的戰鬥所劈開的。"
+    },
+    "ZERNEAS_FINALVALLEY_NIGHT_NAME": {
+      "en": "The Final Valley (Night)",
+      "zh-TW": "終結之谷（夜）"
+    },
+    "ZERNEAS_FINALVALLEY_NIGHT_SUBTITLE": {
+      "en": "Where Paths Cross",
+      "zh-TW": "道路交會之處"
+    },
+    "ZERNEAS_FINALVALLEY_NIGHT_LORE": {
+      "en": "Under the moon the Valley's water runs black and silver. The statues still face each other, as if waiting for someone to finish what they began.",
+      "zh-TW": "月光下，山谷的河水流淌著黑與銀。石像依然相對而立，彷彿在等待某人完成他們當年未竟之事。"
+    },
+    "ZERNEAS_KIZUNA_EXPANSION_NAME": {
+      "en": "Kizuna",
+      "zh-TW": "羈絆"
+    },
+    "ZERNEAS_KIZUNA_EXPANSION_DESCRIPTION": {
+      "en": "Enables Kizuna's content: the <style=cShrine>Seal of Confrontation</style> on the stages, the <style=cWorldEvent>Final Valley</style>, its rivals and the items they drop.",
+      "zh-TW": "啟用羈絆的內容：關卡中的<style=cShrine>對立之印</style>、<style=cWorldEvent>終結之谷</style>、那裡的宿敵，以及宿敵掉落的物品。"
+    },
+    "ZERNEAS_KIZUNA_EXPANSION_BETA_TITLE": {
+      "en": "Final Valley: BETA",
+      "zh-TW": "終結之谷：BETA"
+    },
+    "ZERNEAS_KIZUNA_EXPANSION_BETA_BODY": {
+      "en": "The <style=cWorldEvent>Final Valley</style>, its rivals and their items are in <style=cIsDamage>BETA</style>.\n\nIf you notice any problem, switch Kizuna off on this expansions row and keep playing as usual.",
+      "zh-TW": "<style=cWorldEvent>終結之谷</style>、那裡的宿敵與他們的物品仍在<style=cIsDamage>BETA</style>階段。\n\n如果發現任何問題，在這一列擴充內容中關閉羈絆，就能照常繼續遊玩。"
+    },
+    "ZERNEAS_KIZUNA_EXPANSION_BETA_OK": {
+      "en": "Got it",
+      "zh-TW": "知道了"
+    },
+    "ZERNEAS_FINALVALLEY_REWARD_NAME": {
+      "en": "The Rival's Reward",
+      "zh-TW": "宿敵的獎賞"
+    },
+    "ZERNEAS_FINALVALLEY_REWARD_CONTEXT": {
+      "en": "Take your reward",
+      "zh-TW": "領取獎賞"
+    },
+    "ZERNEAS_KIZUNA_TIER_SCRAP_NAME": {
+      "en": "Kizuna Scrap",
+      "zh-TW": "羈絆碎片"
+    },
+    "ZERNEAS_KIZUNA_TIER_SCRAP_PICKUP": {
+      "en": "Teuchi takes it before your items.",
+      "zh-TW": "手打會先收下它，再收你的物品。"
+    },
+    "ZERNEAS_KIZUNA_TIER_SCRAP_DESC": {
+      "en": "What a Kizuna item leaves in <style=cIsUtility>Ichiraku</style>'s pot. <style=cIsUtility>Teuchi</style> takes it as payment before any of your items.",
+      "zh-TW": "羈絆物品丟進<style=cIsUtility>一樂</style>的湯鍋後留下的東西。<style=cIsUtility>手打</style>會優先收下它作為報酬，再收你的任何物品。"
+    },
+    "ZERNEAS_KIZUNA_TIER_SCRAP_LORE": {
+      "en": "\"Nothing gets thrown away. It all ends up flavouring the broth.\"",
+      "zh-TW": "「什麼都不浪費。最後全都會變成湯頭的味道。」"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_TEUCHI_NAME": {
+      "en": "Ichiraku Ramen",
+      "zh-TW": "一樂拉麵"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_TEUCHI_CONTEXT": {
+      "en": "Talk to Teuchi",
+      "zh-TW": "和手打說話"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_POT_NAME": {
+      "en": "Ichiraku's Broth Pot",
+      "zh-TW": "一樂的湯鍋"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_POT_CONTEXT": {
+      "en": "Drop a Kizuna item into the broth",
+      "zh-TW": "把羈絆物品丟進湯裡"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_TEUCHI_PANEL": {
+      "en": "What'll it be today?",
+      "zh-TW": "今天要來點什麼？"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_POT_PANEL": {
+      "en": "What goes in the broth?",
+      "zh-TW": "要往湯裡加什麼？"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_ARRIVED": {
+      "en": "<style=cIsUtility>You smell ramen somewhere nearby...</style>",
+      "zh-TW": "<style=cIsUtility>附近好像飄來拉麵的香味……</style>"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_USED": {
+      "en": "<style=cIsUtility>Teuchi:</style> One trade per customer, there's a queue!",
+      "zh-TW": "<style=cIsUtility>手打：</style>每位客人只能換一次，後面還有人在排隊！"
+    },
+    "ZERNEAS_KIZUNA_ICHIRAKU_NOTHING": {
+      "en": "<style=cIsUtility>Teuchi:</style> I've got nothing to offer you for that today.",
+      "zh-TW": "<style=cIsUtility>手打：</style>今天沒有東西能跟你換那個。"
+    },
+    "ZERNEAS_FINALVALLEY_SEAL_NAME": {
+      "en": "Seal of Confrontation",
+      "zh-TW": "對立之印"
+    },
+    "ZERNEAS_FINALVALLEY_SEAL_CONTEXT": {
+      "en": "Form the seal",
+      "zh-TW": "結印"
+    },
+    "ZERNEAS_FINALVALLEY_KOI_PILLAR": {
+      "en": "Ride to the pillar (jump: let go)",
+      "zh-TW": "騎乘前往石柱（跳躍鍵：放手）"
+    },
+    "ZERNEAS_FINALVALLEY_KOI_HASHIRAMA": {
+      "en": "Ride to Hashirama's plateau (jump: let go)",
+      "zh-TW": "騎乘前往千手柱間的高台（跳躍鍵：放手）"
+    },
+    "ZERNEAS_FINALVALLEY_KOI_MADARA": {
+      "en": "Ride to Madara's plateau (jump: let go)",
+      "zh-TW": "騎乘前往宇智波斑的高台（跳躍鍵：放手）"
+    },
+    "ZERNEAS_FINALVALLEY_KOI_LIP": {
+      "en": "Ride to the waterfall's lip (jump: let go)",
+      "zh-TW": "騎乘前往瀑布頂端（跳躍鍵：放手）"
+    },
+    "ZERNEAS_FINALVALLEY_SEAL_INSPECT": {
+      "en": "Form it and, once the teleporter is charged, a portal to <style=cIsUtility>the Final Valley</style> opens.\n\nThere <style=cIsUtility>time stands still</style>. Every player finds <style=cIsDamage>chests</style>, better the further the run has gone (a legendary one from stage 4 on), and <style=cIsHealth>monsters</style> carrying the gold to open them.\n\nYour <style=cIsHealth>rival</style> waits on the pillar: beating them gives every player one of their unique items.",
+      "zh-TW": "結出此印後，等傳送器充能完成，就會開啟一道通往<style=cIsUtility>終結之谷</style>的傳送門。\n\n那裡<style=cIsUtility>時間會停止流動</style>。每位玩家都會找到<style=cIsDamage>寶箱</style>，遊戲進度越深入寶箱越好（從第4關起會有一個傳奇寶箱），還有帶著開箱所需金錢的<style=cIsHealth>怪物</style>。\n\n你的<style=cIsHealth>宿敵</style>在石柱上等著：擊敗他，每位玩家都能獲得一件他的獨特物品。"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_INSPECT": {
+      "en": "Calls the Valley's <style=cIsHealth>rival</style>. Formed, the monsters left flee without their gold: open your chests first.\n\nThe rival fights in two phases and takes the fight elsewhere in the Valley. Beating them gives every player one of their unique items and opens the way out.",
+      "zh-TW": "召喚山谷的<style=cIsHealth>宿敵</style>。結印後，剩下的怪物會不留下金錢就逃走：先打開你的寶箱。\n\n宿敵分兩個階段戰鬥，並會把戰場轉移到山谷的其他地方。擊敗他，每位玩家都能獲得一件他的獨特物品，出口也會隨之開啟。"
+    },
+    "ZERNEAS_FINALVALLEY_SEAL_SUN": {
+      "en": "<style=cShrine>A sun burns over the Final Valley: someone awaits you there.</style>",
+      "zh-TW": "<style=cShrine>終結之谷上空燃起一輪太陽：有人在那裡等著你。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_SEAL_MOON": {
+      "en": "<style=cShrine>The moon rises over the Final Valley: someone awaits you there.</style>",
+      "zh-TW": "<style=cShrine>月亮升上終結之谷：有人在那裡等著你。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_PORTAL_NAME": {
+      "en": "Portal to the Final Valley",
+      "zh-TW": "通往終結之谷的傳送門"
+    },
+    "ZERNEAS_FINALVALLEY_PORTAL_CONTEXT": {
+      "en": "Enter the portal",
+      "zh-TW": "進入傳送門"
+    },
+    "ZERNEAS_FINALVALLEY_PORTAL_OPEN": {
+      "en": "<style=cWorldEvent>A portal to the Final Valley has opened.</style>",
+      "zh-TW": "<style=cWorldEvent>通往終結之谷的傳送門開啟了。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_EXIT_NAME": {
+      "en": "Way out of the Valley",
+      "zh-TW": "山谷的出口"
+    },
+    "ZERNEAS_FINALVALLEY_EXIT_CONTEXT": {
+      "en": "Go on",
+      "zh-TW": "繼續前進"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_NAME": {
+      "en": "Seal of the Valley",
+      "zh-TW": "山谷之印"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_CONTEXT": {
+      "en": "Challenge the rival",
+      "zh-TW": "挑戰宿敵"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_OBJECTIVE": {
+      "en": "Form the <style=cShrine>pillar's seal</style>",
+      "zh-TW": "結出<style=cShrine>石柱之印</style>"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_SUN": {
+      "en": "<style=cShrine>The pillar's seal burns under the sun: the monsters flee the Valley.</style>",
+      "zh-TW": "<style=cShrine>石柱之印在陽光下燃燒：怪物逃離了山谷。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_MOON": {
+      "en": "<style=cShrine>The pillar's seal glows under the moon: the monsters flee the Valley.</style>",
+      "zh-TW": "<style=cShrine>石柱之印在月光下閃耀：怪物逃離了山谷。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_NOONE": {
+      "en": "<style=cWorldEvent>No one answers the seal… yet. The way on is open.</style>",
+      "zh-TW": "<style=cWorldEvent>沒有人回應這道印……至少現在還沒有。前方的路已經開啟。</style>"
+    },
+    "ZERNEAS_FINALVALLEY_DUEL_WON": {
+      "en": "<style=cWorldEvent>The rival has fallen. The way on is open.</style>",
+      "zh-TW": "<style=cWorldEvent>宿敵倒下了。前方的路已經開啟。</style>"
     }
   },
   "assembly": "KizunaMod",
@@ -224,7 +428,123 @@
       "While Zabuza's demon lasts within 40 m, your Susanoo darkens, its outline beats blood red and its blows steal 10% as health.": "再不斬在40米內化身鬼人期間，你的須佐能乎會變暗，輪廓閃動著血紅色，攻擊會吸取10%傷害作為生命值。",
       "Your Decapitation on an enemy held by Chibaku Tensei hits everything the sphere holds.": "你的斬首命中被地爆天星困住的敵人時，會擊中球體困住的所有目標。",
       "Amenotejikara Execution": "天手力處刑",
-      "Zabuza's water clones ring the target and Sasuke's Rinnegan swaps him with one after another: at each his sword falls (6 × 300%); last, Sasuke swaps himself with the clone behind it and comes in with the black Chidori as Zabuza leaps with the Decapitation: 2 × 2500%.": "再不斬的水分身圍住目標，佐助的輪迴眼讓再不斬接連與它們互換位置：每換一次就揮下一刀（6×300%）；最後佐助與目標背後的水分身互換，帶著黑千鳥殺入，再不斬同時以斬首躍下：2×2500%。"
+      "Zabuza's water clones ring the target and Sasuke's Rinnegan swaps him with one after another: at each his sword falls (6 × 300%); last, Sasuke swaps himself with the clone behind it and comes in with the black Chidori as Zabuza leaps with the Decapitation: 2 × 2500%.": "再不斬的水分身圍住目標，佐助的輪迴眼讓再不斬接連與它們互換位置：每換一次就揮下一刀（6×300%）；最後佐助與目標背後的水分身互換，帶著黑千鳥殺入，再不斬同時以斬首躍下：2×2500%。",
+      "Escort clones": "護衛分身",
+      "When he makes shadow clones, each ally within 40 m also gets one of their own that follows them and attacks what they attack (it doesn't count against his).": "他使出影分身時，40米內的每位盟友也會得到一個自己的分身，跟著盟友並攻擊盟友的目標（不計入他的分身數）。",
+      "Toads of Mount Myōboku": "妙木山的蛤蟆",
+      "Each Sage Art drops Gamakichi on the enemy each ally is aiming at: 500% in 6 m, stuns for 1 s. Once per ally every 8 s.": "每次施放仙法，都會讓蛤蟆吉砸在每位盟友瞄準的敵人身上：在6米內造成500%傷害，並眩暈1秒。每位盟友每8秒一次。",
+      "The Alliance's cloak": "忍界聯軍的外衣",
+      "His X cloaks allies within 60 m in Kurama's chakra for 15 s: +40 armor and +20% damage, +1% per point of bijū chakra (up to +50%).": "他的X會讓60米內的盟友披上九喇嘛的查克拉外衣15秒：+40護甲、+20%傷害，他每有1點尾獸查克拉再+1%（最多+50%）。",
+      "Lightning edge": "雷之刃",
+      "His utility charges the weapons of allies within 30 m with lightning for 8 s: each hit arcs to the nearest enemy for 80% of their damage.": "他的輔助技能會讓30米內盟友的武器帶電8秒：每次命中都會有電弧跳向最近的敵人，造成盟友該次傷害的80%。",
+      "Susanoo's ribcage": "須佐能乎的肋骨",
+      "Within 40 m of him, the hit that would leave an ally under 30% is blocked: 2.5 s invincible in the ribcage, which sweeps at the end, 400% in 8 m. Every 40 s per ally.": "在他40米內時，會讓盟友降到30%生命值以下的攻擊會被擋下：盟友在肋骨中無敵2.5秒，肋骨最後會橫掃周圍，在8米內造成400%傷害。每位盟友每40秒一次。",
+      "The Rinnegan's gravity": "輪迴眼的引力",
+      "His Chibaku Tensei also locks in rock the enemy each ally within 60 m is aiming at (or the nearest): helpless for 3 s (bosses: slowed), +30% damage from that ally.": "他的地爆天星也會把60米內每位盟友瞄準的敵人（或最近的敵人）封進岩石：無法行動3秒（首領則是減速），受到該盟友的傷害+30%。",
+      "Rescue flash": "救援閃光",
+      "If a hit would take more than 25% of an ally's health, Minato flashes them to his nearest kunai (or to his side) and it misses. Every 25 s per ally.": "如果一次攻擊會讓盟友失去超過25%的生命值，波風湊會用飛雷神把盟友送到他最近的苦無旁（或他身邊），讓攻擊落空。每位盟友每25秒一次。",
+      "Ice mirrors": "冰鏡",
+      "Allies enter his mirrors with the interact key: unseen and untouchable, they pass to another mirror by aiming at it (interact or utility) and leave by jumping.": "盟友可以按互動鍵進入他的冰鏡：不會被看見也不會受到攻擊，瞄準另一面冰鏡（互動鍵或輔助技能）就能移過去，按跳躍鍵離開。",
+      "Silent killing": "無聲殺人術",
+      "In his mist, allies are hidden from enemies and every hit they land is critical.": "在他的霧中，盟友不會被敵人發現，而且每次命中都是暴擊。",
+      "Edo Tensei": "穢土轉生",
+      "His special brings a dead ally back in one of its coffins: cracked, at 75% of their health and damage, still able to pick up items. Once per stage per ally.": "他的特殊技能會讓死去的盟友從其中一具棺材裡復活：身上帶著裂痕，擁有75%的生命值與傷害，仍可拾取物品。每位盟友每個關卡一次。",
+      "Susanoo armor": "須佐能乎鎧甲",
+      "Transformed, he clothes allies within 40 m in his Susanoo: −40% damage taken, and each hit they land adds a spectral slash, 150% of Madara's. In the Perfect Susanoo, −55% and wider 250% slashes.": "變身時，他會讓40米內的盟友披上他的須佐能乎：受到的傷害−40%，盟友每次命中都會追加一道幻影斬擊，造成宇智波斑傷害的150%。完全體須佐能乎時，受到的傷害−55%，斬擊更寬，造成250%傷害。",
+      "A thousand hands": "千手",
+      "Within 60 m of him, whatever hits an ally is crushed by a giant wooden hand rising from the ground: 300%, binds for 1.5 s. Once per ally every 4 s.": "在他60米內時，攻擊盟友的敵人會被從地面升起的巨大木手壓扁：300%傷害，並束縛1.5秒。每位盟友每4秒一次。",
+      "Kabuto": "藥師兜",
+      "Madara": "宇智波斑",
+      "Hashirama": "千手柱間",
+      "The Price of Life": "生命的代價",
+      "Your Rasengan (or a clone's) on an enemy Kabuto's snakes marked: his medical chakra heals you 8% (once every 2 s).": "你（或分身）的螺旋丸命中被藥師兜的蛇標記的敵人時：他的醫療查克拉會治療你8%生命值（每2秒一次）。",
+      "Each of Naruto's clones dispelled within 30 m of you is a body for the Edo Tensei: +1 Sacrifice.": "鳴人的分身在你30米內每解除一個，就是一具穢土轉生的軀體：+1祭品。",
+      "Myōboku and Ryūchi": "妙木山與龍地洞",
+      "A Sage Art on an enemy Kabuto marked: a white snake bursts from the ground and bites it: 300%, holding it 1.5 s (once per jutsu).": "仙法命中被藥師兜標記的敵人時：一條白蛇會從地面竄出咬住它：300%傷害，並定住1.5秒（每個忍術一次）。",
+      "Each of the Sage's Sage Arts landing within 40 m of you: +4% to your transformation gauge.": "仙人模式鳴人的仙法在你40米內每命中一次：你的變身量表+4%。",
+      "Orochimaru's Disciples": "大蛇丸的弟子",
+      "Your Kirin by Kabuto's hidden snakes (30 m): they all leap at once, charged with lightning, at the nearest enemy: 400%, stunning for 1 s.": "在藥師兜潛伏的蛇附近（30米）施放麒麟時：所有的蛇會帶著雷電同時撲向最近的敵人：400%傷害，並眩暈1秒。",
+      "Sasuke's Kusanagi finisher marks what it hits for your summons, as your snakes do.": "佐助的草薙劍終結技會像你的蛇一樣，為你的召喚物標記命中的目標。",
+      "Izanami": "伊邪那美",
+      "Within 40 m of Kabuto, a blow from an enemy his snakes marked never happens: Izanami sends it back and it's stunned for 1.5 s (once every 8 s).": "在藥師兜40米內時，被他的蛇標記的敵人的攻擊不會發生：伊邪那美會讓它回到原點，並眩暈1.5秒（每8秒一次）。",
+      "What dies burning with Taka's Amaterasu within 30 m of you is 2 Sacrifices, not 1.": "在你30米內被鷹佐助的天照燒死的目標算2個祭品，而不是1個。",
+      "The Fourth, Reanimated": "復活的四代目",
+      "Arriving by Hiraishin beside an enemy Kabuto marked, two snakes follow the flash and bite it: 2 × 150%.": "用飛雷神抵達被藥師兜標記的敵人身旁時，兩條蛇會隨著閃光而來咬住它：2×150%。",
+      "With one of Minato's kunai stuck within 40 m, one coffin of your Edo Tensei rises by the kunai nearest your crosshair.": "40米內有波風湊插在地上的苦無時，你的穢土轉生會有一具棺材從最靠近你準星的苦無旁升起。",
+      "Two Prophecies": "兩個預言",
+      "A Truth-Seeking Orb on an enemy Kabuto marked bursts the mark into white snakes: 150% in 8 m (each enemy once every 4 s).": "求道玉命中被藥師兜標記的敵人時，標記會炸成白蛇：在8米內造成150%傷害（每個敵人每4秒一次）。",
+      "Each volley of Truth-Seeking Orbs within 40 m: the Six Paths' yang heals your summons 20% and gives them 1 s more of life.": "40米內每射出一輪求道玉：六道的陽之力會治療你的召喚物20%生命值，並讓它們多存在1秒。",
+      "The Sannin's Legacy": "三忍的遺產",
+      "Each of Kabuto's reanimated or guards crumbling into paper within 40 m of you: −3 s on your special's cooldown.": "藥師兜的轉生亡者或護衛在你40米內每化為紙屑一個：你的特殊技能冷卻時間−3秒。",
+      "Your summons within 30 m of Sasuke carry his fire: their blows burn for 3 s.": "你在佐助30米內的召喚物會帶著他的火焰：它們的攻擊會使敵人燃燒3秒。",
+      "Reanimated for the War": "為戰爭而轉生",
+      "The first time each stage you would fall within 40 m of Kabuto, a coffin raises you again with 30% health.": "每個關卡第一次在藥師兜40米內倒下時，一具棺材會讓你以30%生命值重新站起來。",
+      "Your Edo Tensei within 40 m of one of Haku's mirrors brings a third reanimated out of the nearest mirror.": "在白的冰鏡40米內施放穢土轉生時，最近的冰鏡會走出第三個轉生亡者。",
+      "The Demon Reanimated": "轉生的鬼人",
+      "Your special on an enemy Kabuto marked: a coffin bursts up under it and throws it into the air: 300%.": "你的特殊技能命中被藥師兜標記的敵人時：一具棺材從它腳下竄出，把它拋向空中：300%傷害。",
+      "Your hidden snakes in Zabuza's mist rearm twice as fast and bite up to 9 m away without needing sight.": "你在再不斬的霧中潛伏的蛇，重新就緒的速度加倍，而且不需要視線就能咬到9米外的目標。",
+      "Kuchiyose: Edo Tensei": "通靈術·穢土轉生",
+      "Each enemy Madara's special hits within 40 m of you is a Sacrifice.": "宇智波斑的特殊技能在你40米內每擊中一個敵人，就算一個祭品。",
+      "Within 40 m of Kabuto your body is an Edo Tensei: dropping under 25%, the ash rebuilds you: +30% health (once every 30 s).": "在藥師兜40米內時，你的身體是穢土轉生之軀：生命值降到25%以下時，塵灰會重塑你的身體：+30%生命值（每30秒一次）。",
+      "The First's Cells": "初代的細胞",
+      "With Hashirama within 30 m, your snake form's bites heal twice as much; what's left over becomes barrier.": "千手柱間在30米內時，你蛇形態的啃咬治療量加倍；溢出的部分會轉為屏障。",
+      "Each bite of one of Kabuto's snakes (his secondary) within 40 m of you makes your wood burst out: 200% in 6 m, binding for 2 s.": "藥師兜的蛇（他的次要技能）在你40米內每咬一次，你的木頭就會竄出：在6米內造成200%傷害，並束縛2秒。",
+      "The Fox and the Sharingan": "狐狸與寫輪眼",
+      "With Madara within 30 m, Kurama's chakra answers his Dance: +5% attack and movement speed for every 10 Dance he has (up to +30%).": "宇智波斑在30米內時，九喇嘛的查克拉會回應他的舞步：他每有10層舞步，你的攻擊速度和移動速度就+5%（最多+30%）。",
+      "Each Rasengan of Naruto's (or a clone's) within 30 m of you: +1 Dance.": "鳴人（或分身）在你30米內每施放一次螺旋丸：+1層舞步。",
+      "A Sage Art on a burning enemy, with Madara within 40 m: a fire whirl: 300% in 8 m, setting ablaze (once per jutsu).": "宇智波斑在40米內時，仙法命中燃燒中的敵人會捲起火焰旋風：在8米內造成300%傷害並點燃敵人（每個忍術一次）。",
+      "Each of the Sage's Sage Arts landing within 40 m renews your Dance: it lasts its whole time again.": "仙人模式鳴人的仙法在40米內每命中一次，就會刷新你的舞步：持續時間重新計算。",
+      "Uchiha Flames": "宇智波之炎",
+      "With Madara within 40 m, your Kusanagi finisher also sends a wall of Gōka Mekkyaku where you aim: 200%, setting ablaze.": "宇智波斑在40米內時，你的草薙劍終結技還會朝瞄準的方向送出一道豪火滅卻的火牆：200%傷害並點燃敵人。",
+      "Each of Sasuke's Kirin within 40 m: +20% to your Susanoo gauge; while it's up, +3 s.": "佐助在40米內每施放一次麒麟：你的須佐能乎量表+20%；須佐能乎已經出現時，持續時間+3秒。",
+      "Eternal Eyes": "永恆之眼",
+      "Madara's walls of fire within 30 m of you carry your Amaterasu: what they reach burns with your black flames.": "宇智波斑在你30米內的火牆會帶著你的天照：被火牆波及的目標會燃起你的黑炎。",
+      "Your walls of fire deal double damage to what burns with Taka's Amaterasu.": "你的火牆對正被鷹佐助的天照燃燒的目標造成雙倍傷害。",
+      "The Night of the Nine-Tails": "九尾之夜",
+      "With Madara within 40 m, each Hiraishin arrival unleashes Uchiha Gaeshi's wind where you appear: 150% in 8 m, pushing away.": "宇智波斑在40米內時，每次用飛雷神抵達，都會在你現身處颳起宇智波返的狂風：在8米內造成150%傷害並擊退敵人。",
+      "Your Tengai Shinsei aimed within 15 m of an enemy carrying Minato's formula falls on it at once.": "你的天礙震星瞄準帶有波風湊術式的敵人15米內時，會立刻落在那個敵人身上。",
+      "The Power of the Six Paths": "六道之力",
+      "With Madara in his Susanoo within 30 m, its ribs cover you: you take 20% less damage.": "宇智波斑在30米內開著須佐能乎時，它的肋骨會護住你：你受到的傷害減少20%。",
+      "Each volley of Truth-Seeking Orbs within 40 m: −1 s on your special's cooldown.": "40米內每射出一輪求道玉：你的特殊技能冷卻時間−1秒。",
+      "Indra's Reincarnations": "因陀羅的轉世",
+      "With Madara in his Susanoo within 30 m, each blow of your Susanoo also throws a cut of his sword: 200% along 20 m.": "宇智波斑在30米內開著須佐能乎時，你的須佐能乎每次攻擊都會一併揮出他的刀氣：沿直線20米造成200%傷害。",
+      "After a Chibaku Tensei within 40 m, for 10 s your Tengai Shinsei always brings the second meteor.": "40米內施放地爆天星後的10秒內，你的天礙震星必定會帶來第二顆隕石。",
+      "Ice and Fire": "冰與火",
+      "Madara's fire on an enemy you've chilled bursts it into steam and shards: 200% in 5 m, stunning for 1 s (each enemy once every 3 s).": "宇智波斑的火焰燒到被你凍得受寒的敵人時，會爆出蒸汽與冰屑：在5米內造成200%傷害，並眩暈1秒（每個敵人每3秒一次）。",
+      "As you swing Uchiha Gaeshi, each of Haku's mirrors within 30 m also throws your gust at the nearest enemy.": "你揮下宇智波返時，30米內白的每面冰鏡也會朝最近的敵人送出你的狂風。",
+      "Mist and Ash": "霧與灰燼",
+      "With Madara within 40 m, your blows on what's burning are always critical.": "宇智波斑在40米內時，你對燃燒中的目標的攻擊必定暴擊。",
+      "While Zabuza's demon lasts within 40 m, your Uchiha Gaeshi stops blows from every direction.": "再不斬在40米內化身鬼人期間，你的宇智波返能擋下來自四面八方的攻擊。",
+      "The Valley of the End": "終結之谷",
+      "With Hashirama within 40 m, your special makes his forest burst out where it hits: what it reaches is bound for 2 s.": "千手柱間在40米內時，你的特殊技能落點會竄出他的森林：被波及的目標會被束縛2秒。",
+      "Each Dance Madara spends on his Tengai Shinsei within 40 m of you is 1 Sap for you.": "宇智波斑在你40米內施放天礙震星時，每消耗1層舞步，你就獲得1點樹液。",
+      "The Hokage's Dream": "火影之夢",
+      "Your Rasengan on an enemy bound by Hashirama's wood (within 40 m) makes it burst: 250% in 6 m.": "你的螺旋丸命中被千手柱間的木頭束縛的敵人（40米內）時，木頭會爆開：在6米內造成250%傷害。",
+      "Each of Naruto's clones dispelled within 30 m heals you 3% (what's left over is Sap).": "鳴人的分身在30米內每解除一個，就治療你3%生命值（溢出的部分轉為樹液）。",
+      "Senjutsu": "仙術",
+      "Meditating within 30 m of Hashirama, his roots guard you: you take 40% less damage and heal 2% per second.": "在千手柱間30米內冥想時，他的樹根會守護你：受到的傷害減少40%，每秒恢復2%生命值。",
+      "Each of the Sage's Sage Arts landing within 40 m: +5% to your Sage Mode gauge.": "仙人模式鳴人的仙法在40米內每命中一次：你的仙人模式量表+5%。",
+      "The Village's Story": "村子的故事",
+      "Your Kirin with Hashirama within 40 m: each bound enemy in its area takes one more bolt: 300%.": "千手柱間在40米內時施放麒麟：範圍內每個被束縛的敵人都會多挨一道落雷：300%傷害。",
+      "Each of Sasuke's finishers within 30 m: −2 s on your special's cooldown.": "佐助在30米內每使出一次終結技：你的特殊技能冷卻時間−2秒。",
+      "Uchiha and Senju": "宇智波與千手",
+      "Each blow Hashirama heals himself with within 30 m of you heals you half as much.": "千手柱間在你30米內每次靠攻擊治療自己，你也會恢復一半的治療量。",
+      "What Taka's Sharingan has marked stays bound by your wood twice as long.": "被鷹佐助的寫輪眼標記的目標，被你的木頭束縛的時間加倍。",
+      "The Hokage": "歷代火影",
+      "Arriving by Hiraishin beside an enemy bound by wood, a torii falls on it: 300%, stunning for 1.5 s.": "用飛雷神抵達被木頭束縛的敵人身旁時，一座鳥居會砸在它身上：300%傷害，並眩暈1.5秒。",
+      "Each of Minato's arrivals beside an enemy within 30 m of you makes a tree burst up under it: 200%, binding for 2 s.": "波風湊每次抵達你30米內的敵人身旁，都會讓那個敵人腳下竄出一棵樹：200%傷害，並束縛2秒。",
+      "Asura's Reincarnations": "阿修羅的轉世",
+      "With Hashirama within 30 m, Asura's chakra gives you life: each enemy a Truth-Seeking Orb strikes heals you 0.5% (up to 3% per second).": "千手柱間在30米內時，阿修羅的查克拉會賦予你生命力：求道玉每擊中一個敵人，就治療你0.5%生命值（每秒最多3%）。",
+      "When Naruto casts his X within 40 m, Asura wakes in you: +15 Sap.": "鳴人在40米內施放X時，阿修羅會在你體內甦醒：+15樹液。",
+      "Indra and Asura": "因陀羅與阿修羅",
+      "Your Chibaku Tensei with Hashirama within 40 m: a tree bursts up under its core, 300%, binding everything within 12 m for 3 s.": "千手柱間在40米內時施放地爆天星：核心下方會竄出一棵樹，造成300%傷害，並束縛12米內的一切3秒。",
+      "With Sasuke within 40 m, your Sap lasts twice as long.": "佐助在40米內時，你的樹液持續時間加倍。",
+      "The Frozen Forest": "冰封之森",
+      "Inside a mirror, with Hashirama within 30 m, his wood heals you 3% per second.": "在冰鏡裡時，若千手柱間在30米內，他的木遁每秒治療你3%生命值。",
+      "What Haku has chilled and your wood binds freezes: stunned for 1.5 s.": "被白凍得受寒、又被你的木頭束縛的目標會凍結：眩暈1.5秒。",
+      "Roots in the Mist": "霧中之根",
+      "Your blows on an enemy bound by Hashirama's wood (within 40 m) split it into stakes: 150% in 4 m (once every 0.5 s).": "你攻擊被千手柱間的木頭束縛的敵人（40米內）時，會把木頭劈成尖樁：在4米內造成150%傷害（每0.5秒一次）。",
+      "Inside Zabuza's mist, your healing per hit doubles.": "在再不斬的霧中，你每次命中的治療量加倍。"
     },
     "KizunaTutorialBook": {
       "Wall running": "跑牆",
@@ -288,21 +608,62 @@
       "Blood Iron": "血鐵",
       "Every cut of the Kubikiribocho drinks it (twice from wet enemies). The Decapitation spends it all.": "斬首大刀每砍一刀都會吸取血鐵（對濕透的敵人吸取兩次）。斬首會將它全數消耗。",
       "Demon": "鬼人",
-      "X awakens the demon: faster, unstoppable, drinking life, and stronger the closer you are to death.": "按X鍵喚醒鬼人：更快、無法阻擋、吸取生命，而且越接近死亡就越強。"
+      "X awakens the demon: faster, unstoppable, drinking life, and stronger the closer you are to death.": "按X鍵喚醒鬼人：更快、無法阻擋、吸取生命，而且越接近死亡就越強。",
+      "Sacrifices": "祭品",
+      "Every enemy that dies near you, whoever kills it, is a Sacrifice. The Edo Tensei spends them all: your reanimated come out stronger.": "每個死在你附近的敵人，不論是誰擊殺的，都算一個祭品。穢土轉生會消耗所有祭品：你的轉生亡者會更強。",
+      "What your M1 snakes bite is marked: your guards and reanimated go for it first and hit it harder.": "被你M1的蛇咬到的目標會被標記：你的護衛和轉生亡者會優先攻擊它，而且打得更重。",
+      "Traps": "陷阱",
+      "Hidden snakes stick to floors, walls and ceilings and bite by themselves: plant them before the fight.": "潛伏的蛇會附在地面、牆壁和天花板上自行咬人：在戰鬥前先布置好。",
+      "Snake form": "蛇形態",
+      "Your jutsu and kills (your summons' too) fill the gauge; from a quarter, X. Every blow gives Ryuchi's energy, which Hakugeki spends.": "忍術與擊敗敵人（包括你召喚物的）會累積量表；累積到四分之一後按X鍵。每次攻擊都會累積龍地洞的能量，由白激消耗。",
+      "Dance": "舞步",
+      "Every hit gives you Dance, kept while you keep fighting. Blocking with Uchiha Gaeshi gives it too. With 20, Tengai Shinsei spends it all on a second meteor. Aim at an enemy and the meteor follows it, even in the air.": "每次命中都會累積舞步，只要持續戰鬥就會保留。用宇智波返擋下攻擊也會累積。累積到20層時，天礙震星會將它全數消耗，召來第二顆隕石。瞄準敵人時，隕石會追著它落下，即使它在空中也一樣。",
+      "Katon": "火遁",
+      "Hold Katon to keep blowing more walls of fire where you aim.": "按住火遁即可朝瞄準的方向不斷吹出更多火牆。",
+      "Uchiha Gaeshi": "宇智波返",
+      "It stops everything from the front and turns shots back multiplied; lowering the fan throws a gust.": "擋下正面的一切攻擊，並把投射物加倍反彈回去；放下團扇時會掀起一陣狂風。",
+      "Rinnegan / Susanoo": "輪迴眼／須佐能乎",
+      "Dance fills its gauge; from a fifth, X awakens the Rinnegan: wood, the Goryuka and the Wood Dragon, which chases its prey. With high mastery you become the Perfect Susanoo, and its utility launches it into flight.": "舞步會累積量表；累積到五分之一後，按X鍵開啟輪迴眼：木遁、豪龍火，以及會追擊獵物的木龍。熟練度高時，你會化為完全體須佐能乎，它的輔助技能能讓它飛上天空。",
+      "Senju vitality": "千手的生命力",
+      "Every hit heals you. Healing past full becomes Sap, and your special spends it all: a bigger, stronger forest.": "每次命中都會治療你。超出生命上限的治療量會轉為樹液，你的特殊技能會將它全數消耗：森林更大、更強。",
+      "Catapult Tree": "彈射樹",
+      "It flings you where you aim and bursts, binding everyone where you land: get into or out of a fight with it.": "把你彈向瞄準的方向，落地時爆開並束縛周圍所有敵人：用它切入或脫離戰鬥。",
+      "Wood": "木遁",
+      "Your blows make roots burst from walls, ceilings and floor, and trees under the enemy at your crosshair, even far away or flying.": "你的攻擊會讓樹根從牆壁、天花板和地面竄出，並在準星對準的敵人腳下長出大樹，即使敵人在遠處或空中也一樣。",
+      "Sage Mode": "仙人模式",
+      "Your hits fill the gauge; from a quarter, X: swords, torii and the wood dome. With high mastery, the Wood Golem.": "你的攻擊會累積量表；累積到四分之一後按X鍵：仙劍、鳥居與木製穹頂。熟練度高時，則是木人。"
     },
     "KizunaLobby": {
       "SHOWS AT RUN START": "開局時顯示",
       "SHOW TUTORIAL": "顯示教學",
       "KIZUNA": "羈絆",
-      "Bonds with other shinobi · play with another person who picks one of them": "與其他忍者的羈絆 · 和選了其中一位的玩家一起玩",
-      "PARTNERS": "夥伴",
-      "{0} bonded": "已有{0}組羈絆",
+      "Team gifts · each shinobi gives something to all his allies, with nothing to press": "團隊贈禮 · 每位忍者都會送所有盟友一份禮物，不必按任何鍵",
+      "GIFTS": "贈禮",
+      "{0} shinobi": "{0}位忍者",
       "Bond coming soon": "羈絆即將推出",
       "Their bond comes in a future update.\n<size=70%><color=#8C8785>A new passive and combined technique for this pair.</color></size>": "他們的羈絆會在之後的更新加入。\n<size=70%><color=#8C8785>這一組將會有新的被動與合體技。</color></size>",
-      "<color=#F2A040><b>PASSIVE</b></color>  <color=#8C8785>· while both of you are alive</color>": "<color=#F2A040><b>被動</b></color>  <color=#8C8785>· 兩人都存活時</color>",
+      "<color=#F2A040><b>GIFTS</b></color>  <color=#8C8785>· what each gives every ally, with nothing to press</color>": "<color=#F2A040><b>贈禮</b></color>  <color=#8C8785>· 每個人送給所有盟友的禮物，不必按任何鍵</color>",
       "<color=#F2A040><b>COMBINED</b></color>  <color=#8C8785>· both press": "<color=#F2A040><b>合體技</b></color>  <color=#8C8785>· 兩人同時按下",
       "together (within 1 s), within 30 m, untransformed; once per stage</color>": "（1秒內），相距30米內且未變身；每個關卡一次</color>",
-      "Coming soon": "即將推出"
+      "Coming soon": "即將推出",
+      "NO GIFTS": "不收贈禮",
+      "RECEIVING GIFTS": "接收贈禮",
+      "'S GIFT": "的贈禮",
+      "YOUR GIFT · you give it to all your allies": "你的贈禮 · 你會送給所有盟友",
+      "Their gift will be revealed when they come out.": "這位角色推出後就會揭曉他的贈禮。",
+      "<b>DOESN'T REACH YOU</b>  you've switched the gifts off (top right).": "<b>你收不到</b>  你已關閉接收贈禮（右上角）。",
+      "<b>REACHES YOU</b>  when someone in your team plays ": "<b>你會收到</b>  當隊伍中有人使用",
+      ".": "時。",
+      "<b>FOR</b>  all your allies, whatever they play (vanilla and other mods' survivors too).": "<b>對象</b>  所有盟友，不論他們使用哪個角色（包括原版與其他模組的倖存者）。",
+      "<color=#F2A040><b>COMBINED TECHNIQUES</b></color> <color=#8C8785>· switched off for now</color>": "<color=#F2A040><b>合體技</b></color> <color=#8C8785>· 目前已停用</color>",
+      "<color=#F2A040><b>TEAM-UPS</b></color> <color=#8C8785>· none for this pair yet</color>": "<color=#F2A040><b>組合技</b></color> <color=#8C8785>· 這一組目前還沒有</color>",
+      "<color=#F2A040><b>COMBINED</b></color> <color=#8C8785>· ": "<color=#F2A040><b>合體技</b></color> <color=#8C8785>· 兩人同時按",
+      " together · to be renewed soon</color>": " · 即將改版</color>",
+      "<color=#F2A040><b>TEAM-UP</b></color> <color=#8C8785>· no key: it happens when your techniques meet</color>": "<color=#F2A040><b>組合技</b></color> <color=#8C8785>· 不用按鍵：你們的技能交會時就會發動</color>",
+      "The pair techniques come back later, new: fewer and far more spectacular.": "合體技之後會以全新面貌回歸：數量更少，但壯觀得多。",
+      "The pair techniques come back bit by bit as team-ups: two techniques meeting in the world and changing. The first: Madara and Hashirama, Zabuza and Haku, Taka and the Sage.": "合體技會以組合技的形式陸續回歸：兩人的技能在場上交會並產生變化。首批：宇智波斑與千手柱間、再不斬與白、鷹佐助與仙人模式鳴人。",
+      "Gift coming soon": "贈禮即將推出",
+      "Your gift · ": "你的贈禮 · "
     },
     "KizunaScroll": {
       "SHINOBI SCROLL": "忍者卷軸",
@@ -320,6 +681,20 @@
       "Naruto and Sasuke clash now and then over the Final Valley's statues. Off, they just stand on them.": "鳴人和佐助不時會在終結之谷的石像上交手。關閉時，他們只會站在石像上。",
       "OFF": "關",
       "ON": "開"
+    },
+    "KizunaReactions": {
+      "Forest Ablaze": "森林大火",
+      "Madara's fire sets Hashirama's forest alight: it burns for a few seconds, scorching everything inside.": "宇智波斑的火點燃千手柱間的森林：森林會燃燒數秒，燒灼其中的一切。",
+      "Ice Dragon": "冰龍",
+      "Zabuza's water dragon freezes as it passes one of Haku's mirrors (or his dome): it hits harder, freezes and bursts into shards.": "再不斬的水龍穿過白的冰鏡（或他的穹頂）時會凍結：威力更強，能凍住敵人，最後爆裂成碎冰。",
+      "Rasen-Shuriken: Enton": "螺旋手裡劍·炎遁",
+      "The Sage's Rasen-Shuriken and Taka's Amaterasu on the same enemy: the sphere starts over, longer, black and stronger.": "仙人模式鳴人的螺旋手裡劍與鷹佐助的天照命中同一個敵人時：球體會重新展開，持續更久、化為黑色，而且更強。"
+    },
+    "TeamUpCard": {
+      "TEAM-UP AVAILABLE": "可發動組合技"
+    },
+    "TeamUpPop": {
+      "TEAM-UP": "組合技"
     }
   }
 }

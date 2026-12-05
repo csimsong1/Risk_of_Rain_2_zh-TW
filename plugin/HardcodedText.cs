@@ -17,7 +17,7 @@ namespace RoR2zhTW
     // 方法裡的字串用 Harmony 改寫，靜態建構式建好的資料則直接改欄位的值。
     // 只有遊戲語言是翻譯表指定的語言時才顯示譯文，切到其他語言會恢復原文；
     // 模組把文字算好後存到別處的，切換時再呼叫翻譯表指定的方法重算。
-    [BepInPlugin(Guid, "RoR2 zh-TW Hardcoded Text", "1.2.0")]
+    [BepInPlugin(Guid, "RoR2 zh-TW Hardcoded Text", "1.2.1")]
     public class HardcodedTextPlugin : BaseUnityPlugin
     {
         public const string Guid = "ror2_zh_tw.hardcodedtext";
@@ -500,7 +500,23 @@ namespace RoR2zhTW
                 }
                 return;
             }
-            if (value == null || depth >= MaxDepth || value.GetType().IsValueType || !visited.Add(value)) return;
+            if (value == null || depth >= MaxDepth) return;
+            var valueType = value.GetType();
+            if (valueType.IsValueType)
+            {
+                // 結構（例如 Kizuna 贈禮的 ValueTuple<Text, Text>）拿到的是複本，改它的字串欄位寫不回原處；
+                // 只往下走它參照的物件，那些物件的欄位改了就會生效
+                if (valueType.IsPrimitive || valueType.IsEnum) return;
+                foreach (var field in valueType.GetFields(InstanceFields))
+                {
+                    var inner = field.GetValue(value);
+                    if (inner == null || inner is string || inner.GetType().IsValueType) continue;
+                    Visit(inner, () => throw new InvalidOperationException("結構裡的字串改不回原處"), map, assembly, seen,
+                        visited, depth + 1, warn);
+                }
+                return;
+            }
+            if (!visited.Add(value)) return;
 
             switch (value)
             {

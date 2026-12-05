@@ -1,0 +1,188 @@
+{
+  "mod": "Zerneas-HashiramaMod",
+  "version": "0.8.0",
+  "loader": "r2api",
+  "notes": [
+    "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
+    "ACHIEVEMENT_ 開頭的是解鎖造型的成就。",
+    "SAGE_ 開頭的是仙人模式（X）的技能；GOLEM_ 開頭的是熟練度20級起改為化身木人時的技能。",
+    "DEFAULT_SKIN（Reanimated）有註冊，但模組的預設造型用的是遊戲本體的 DEFAULT_SKIN，畫面上顯示的是「預設」。",
+    "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
+  ],
+  "strings": {
+    "ZERNEAS_HASHIRAMA_NAME": {
+      "en": "Hashirama",
+      "zh-TW": "千手柱間"
+    },
+    "ZERNEAS_HASHIRAMA_DESCRIPTION": {
+      "en": "Hashirama is the God of Shinobi: his wood heals him, reaches whatever he aims at and grows into forests that bind whole armies.<color=#CCD3E0>\r\n\r\n< ! > Your stakes find the enemy under the crosshair: keep moving and keep aiming.\r\n\r\n< ! > Healing past your full health becomes Sap: the more you heal, the longer the Nativity of a World of Trees.\r\n\r\n< ! > The Catapult Tree flings you away and bursts behind you: leap out of a crowd and leave it the stakes.\r\n\r\n< ! > X: Sage Mode with your two swords. From mastery level 20, the Wood Golem itself.\r\n\r\n< ! > Chakra control: hold Jump against a wall to run on it.\r\n\r\n",
+      "zh-TW": "千手柱間是忍者之神：他的木遁能治療自己、觸及他瞄準的任何目標，還能長成困住整支大軍的森林。<color=#CCD3E0>\r\n\r\n< ! >你的木樁會找上準星下的敵人：持續移動，持續瞄準。\r\n\r\n< ! >超出生命值上限的治療會化為樹液：治療得越多，樹界降誕就越長。\r\n\r\n< ! >彈射樹會把你拋飛，並在你身後爆開：從敵群中躍出，把木樁留給它們。\r\n\r\n< ! >按X鍵：手持雙劍進入仙人模式。熟練度達20級起，改為化身木人。\r\n\r\n< ! >查克拉控制：貼著牆按住跳躍鍵就能在牆上奔跑。\r\n\r\n"
+    },
+    "ZERNEAS_HASHIRAMA_SUBTITLE": {
+      "en": "The God of Shinobi",
+      "zh-TW": "忍者之神"
+    },
+    "ZERNEAS_HASHIRAMA_LORE": {
+      "en": "The First Hokage, founder of the Leaf with Madara Uchiha and the strongest shinobi of his age. His cells mend any wound, his wood tames even the tailed beasts, and in Sage Mode a Buddha of a thousand arms answers his call.",
+      "zh-TW": "初代火影，與宇智波斑一同創立木葉，也是那個時代最強的忍者。他的細胞能治癒任何傷口，他的木遁連尾獸都能馴服；進入仙人模式時，千手巨佛會回應他的召喚。"
+    },
+    "ZERNEAS_HASHIRAMA_OUTRO_FLAVOR": {
+      "en": "..and so Hashirama left, a forest standing where the battle was.",
+      "zh-TW": "……於是千手柱間離開了，戰場所在之處矗立起一片森林。"
+    },
+    "ZERNEAS_HASHIRAMA_OUTRO_FAILURE": {
+      "en": "..and so Hashirama fell, the will of fire passed on.",
+      "zh-TW": "……於是千手柱間倒下了，火之意志由後人傳承下去。"
+    },
+    "ZERNEAS_HASHIRAMA_PASSIVE_NAME": {
+      "en": "Senju Vitality",
+      "zh-TW": "千手的生命力"
+    },
+    "ZERNEAS_HASHIRAMA_PASSIVE_DESCRIPTION": {
+      "en": "Every enemy your attacks hit <style=cIsHealing>heals you 0.6%</style> of your health (up to 4% a second). Healing past your full health grows into <style=cIsHealing>Sap</style> (20s each, <style=cIsHealing>no limit</style>). The <style=cIsDamage>Nativity of a World of Trees</style> spends it all.",
+      "zh-TW": "你的攻擊每命中一個敵人，就會<style=cIsHealing>治療你0.6%</style>的生命值（每秒最多4%）。超出生命值上限的治療會化為<style=cIsHealing>樹液</style>（每點持續20秒，<style=cIsHealing>沒有上限</style>）。<style=cIsDamage>樹界降誕</style>會將其全數消耗。"
+    },
+    "ZERNEAS_HASHIRAMA_PRIMARY_NAME": {
+      "en": "Wood Release Taijutsu",
+      "zh-TW": "木遁體術"
+    },
+    "ZERNEAS_HASHIRAMA_PRIMARY_DESCRIPTION": {
+      "en": "Quick blows on the move (<style=cIsDamage>100%</style>), each calling wood out of the ground at the enemy you aim at, up to 22m away, flying ones too: a <style=cIsDamage>stake</style> for <style=cIsDamage>130%</style>, a <style=cIsDamage>lashing branch</style> for <style=cIsDamage>145%</style>, a <style=cIsDamage>tree</style> bursting up for <style=cIsDamage>160%</style>, then a <style=cIsDamage>cluster of stakes</style> for <style=cIsDamage>280%</style> and spikes round you for <style=cIsDamage>110%</style>. Looking down in the air: <style=cIsDamage>dive</style> for <style=cIsDamage>500%</style> in 7m.",
+      "zh-TW": "邊移動邊快速出擊（<style=cIsDamage>100%</style>），每一擊都會在你瞄準的敵人處（最遠22米，飛行的敵人也行）從地面喚出木頭：一根<style=cIsDamage>木樁</style>造成<style=cIsDamage>130%</style>傷害，一條<style=cIsDamage>抽打的樹枝</style>造成<style=cIsDamage>145%</style>傷害，一棵竄出地面的<style=cIsDamage>大樹</style>造成<style=cIsDamage>160%</style>傷害，接著<style=cIsDamage>成簇的木樁</style>造成<style=cIsDamage>280%</style>傷害，你周圍的尖刺再造成<style=cIsDamage>110%</style>傷害。在空中朝下看時改為<style=cIsDamage>俯衝</style>：在半徑7米內造成<style=cIsDamage>500%</style>傷害。"
+    },
+    "ZERNEAS_HASHIRAMA_SECONDARY_NAME": {
+      "en": "Wood Release: Wood Dragon",
+      "zh-TW": "木遁·木龍之術"
+    },
+    "ZERNEAS_HASHIRAMA_SECONDARY_DESCRIPTION": {
+      "en": "A <style=cIsDamage>wood dragon</style> bursts out of the ground behind you and rushes 40m where you aim (climbing if you aim up): <style=cIsDamage>300%</style> to everything in its way, <style=cIsUtility>binding</style> for 1.5s. It <style=cIsUtility>carries off up to 3 enemies</style>, flying ones too, and <style=cIsDamage>slams them into the ground</style>: <style=cIsDamage>200%</style> in 6m. Bosses stay put but take both. Cast on the move.",
+      "zh-TW": "一條<style=cIsDamage>木龍</style>從你身後的地面竄出，朝瞄準處衝出40米（朝上瞄準時會往上爬升）：對路徑上的一切造成<style=cIsDamage>300%</style>傷害，並<style=cIsUtility>束縛</style>1.5秒。它會<style=cIsUtility>叼走最多3個敵人</style>（飛行的敵人也行），再<style=cIsDamage>將它們砸向地面</style>：在半徑6米內造成<style=cIsDamage>200%</style>傷害。首領不會被叼走，但兩段傷害都會受到。可邊移動邊施放。"
+    },
+    "ZERNEAS_HASHIRAMA_UTILITY_NAME": {
+      "en": "Wood Release: Catapult Tree",
+      "zh-TW": "木遁·彈射樹"
+    },
+    "ZERNEAS_HASHIRAMA_UTILITY_DESCRIPTION": {
+      "en": "A tree bursts out under you and <style=cIsUtility>flings you</style> 20m where you aim. Then it <style=cIsDamage>bursts</style>: <style=cIsDamage>400%</style> in 7m, <style=cIsUtility>binding</style>, and 10 <style=cIsDamage>stakes</style> flung all round for <style=cIsDamage>150%</style> each.",
+      "zh-TW": "一棵大樹從你腳下竄出，把你朝瞄準處<style=cIsUtility>拋出</style>20米。接著大樹<style=cIsDamage>爆開</style>：在半徑7米內造成<style=cIsDamage>400%</style>傷害並<style=cIsUtility>束縛</style>敵人，再向四周射出10根<style=cIsDamage>木樁</style>，每根造成<style=cIsDamage>150%</style>傷害。"
+    },
+    "ZERNEAS_HASHIRAMA_SPECIAL_NAME": {
+      "en": "Nativity of a World of Trees",
+      "zh-TW": "樹界降誕"
+    },
+    "ZERNEAS_HASHIRAMA_SPECIAL_DESCRIPTION": {
+      "en": "A <style=cIsDamage>forest</style> bursts out of the ground in a wave where you aim, 30m long: <style=cIsDamage>900%</style>, <style=cIsUtility>binding</style> everything for 3s and <style=cIsHealing>healing your allies 10%</style>. Each <style=cIsHealing>Sap</style> adds <style=cIsDamage>2%</style> damage and length, all of it spent.",
+      "zh-TW": "一片<style=cIsDamage>森林</style>如浪潮般從瞄準處的地面竄出，長30米：造成<style=cIsDamage>900%</style>傷害，<style=cIsUtility>束縛</style>一切3秒，並<style=cIsHealing>治療你的盟友10%</style>。每點<style=cIsHealing>樹液</style>使傷害與長度增加<style=cIsDamage>2%</style>，並消耗所有樹液。"
+    },
+    "ZERNEAS_HASHIRAMA_DEFAULT_SKIN": {
+      "en": "Reanimated",
+      "zh-TW": "穢土轉生"
+    },
+    "ZERNEAS_HASHIRAMA_ALIVE_SKIN_NAME": {
+      "en": "The First Hokage",
+      "zh-TW": "初代火影"
+    },
+    "ZERNEAS_HASHIRAMA_HOKAGE_SKIN_NAME": {
+      "en": "Hokage",
+      "zh-TW": "火影"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_NAME": {
+      "en": "Sage Mode",
+      "zh-TW": "仙人模式"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_DESCRIPTION": {
+      "en": "Your hits fill the gauge; with a quarter of it, enter <style=cIsDamage>Sage Mode</style> with your two swords (+30 armour): the swords' combo, the Gates of the Great God, the Wood Dome, the Flowering Tree World. From mastery level 20, you become the <style=cIsDamage>Wood Golem</style> instead (+60 armour). Leaving early gives back the rest as Sap; run it dry and <style=cIsHealth>your cells are spent: no Senju Vitality for 6 s</style>.",
+      "zh-TW": "你的攻擊會累積量表；累積到四分之一即可手持雙劍進入<style=cIsDamage>仙人模式</style>（+30護甲）：雙劍連擊、明神門、木錠壁、花樹界降臨。熟練度達20級起，改為化身<style=cIsDamage>木人</style>（+60護甲）。提早解除時，剩餘的量會轉為樹液；若任其耗盡，<style=cIsHealth>你的細胞會力竭：6秒內千手的生命力失效</style>。"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_PRIMARY_NAME": {
+      "en": "Sage Swords",
+      "zh-TW": "仙人雙劍"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_PRIMARY_DESCRIPTION": {
+      "en": "Your <style=cIsDamage>two swords</style>: <style=cIsDamage>320%</style>, <style=cIsDamage>400%</style>, <style=cIsDamage>420%</style> and <style=cIsDamage>580%</style>, cutting twice in the last three. <style=cIsDamage>260%</style> cuts in the air keep you up.",
+      "zh-TW": "揮舞你的<style=cIsDamage>雙劍</style>：<style=cIsDamage>320%</style>、<style=cIsDamage>400%</style>、<style=cIsDamage>420%</style>與<style=cIsDamage>580%</style>，後三擊各斬兩次。在空中的斬擊造成<style=cIsDamage>260%</style>傷害，並讓你停留在空中。"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_SECONDARY_NAME": {
+      "en": "Sage Art: Gates of the Great God",
+      "zh-TW": "仙法·明神門"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_SECONDARY_DESCRIPTION": {
+      "en": "8 <style=cIsDamage>torii</style> crash down one after another on the enemies near your crosshair, taken in turn (a lone enemy takes them all): <style=cIsDamage>260%</style> each, <style=cIsUtility>brought down to the ground</style> (flying ones too), <style=cIsUtility>pinned</style> and <style=cIsUtility>stunned</style> for 2s.",
+      "zh-TW": "8座<style=cIsDamage>鳥居</style>接連砸向準星附近的敵人，依序輪流落下（只有一個敵人時全部砸向它）：每座造成<style=cIsDamage>260%</style>傷害，將敵人<style=cIsUtility>壓到地面</style>（飛行的敵人也一樣），並<style=cIsUtility>釘住</style>與<style=cIsUtility>眩暈</style>2秒。"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_UTILITY_NAME": {
+      "en": "Wood Release: Wood Dome",
+      "zh-TW": "木遁·木錠壁"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_UTILITY_DESCRIPTION": {
+      "en": "A dome of wood closes round you: <style=cIsUtility>nothing gets through</style> for 1.2s (in the air you keep falling inside it until you land). Then its spikes burst out: <style=cIsDamage>400%</style> in 7.5m, <style=cIsUtility>knocking back</style>.",
+      "zh-TW": "木造的穹頂將你包覆：1.2秒內<style=cIsUtility>任何攻擊都無法穿透</style>（在空中時，你會在穹頂中持續下落直到著地）。接著穹頂的尖刺向外爆出：在半徑7.5米內造成<style=cIsDamage>400%</style>傷害並<style=cIsUtility>擊退</style>敵人。"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_SPECIAL_NAME": {
+      "en": "Wood Release: Flowering Tree World",
+      "zh-TW": "木遁·花樹界降臨"
+    },
+    "ZERNEAS_HASHIRAMA_SAGE_SPECIAL_DESCRIPTION": {
+      "en": "Trees and branches burst out round where you aim: <style=cIsDamage>400%</style> in 13m, <style=cIsUtility>binding</style>. Giant <style=cIsDamage>lotuses</style> bloom among them and their <style=cIsUtility>pollen puts enemies to sleep</style> for 5s, <style=cIsDamage>60%</style> every 0.5s.",
+      "zh-TW": "樹木與枝條在瞄準處周圍竄出：在半徑13米內造成<style=cIsDamage>400%</style>傷害並<style=cIsUtility>束縛</style>敵人。巨大的<style=cIsDamage>蓮花</style>在其間綻放，<style=cIsUtility>花粉會讓敵人沉睡</style>5秒，每0.5秒造成<style=cIsDamage>60%</style>傷害。"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_PRIMARY_NAME": {
+      "en": "Wood Golem",
+      "zh-TW": "木人"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_PRIMARY_DESCRIPTION": {
+      "en": "The <style=cIsDamage>Wood Golem's</style> four blows, each calling its own <style=cIsDamage>wood dragon</style>: <style=cIsDamage>600%</style>, <style=cIsDamage>600%</style>, <style=cIsDamage>700%</style> and <style=cIsDamage>1000%</style>.",
+      "zh-TW": "<style=cIsDamage>木人</style>的四連擊，每一擊都會喚出一條<style=cIsDamage>木龍</style>：<style=cIsDamage>600%</style>、<style=cIsDamage>600%</style>、<style=cIsDamage>700%</style>與<style=cIsDamage>1000%</style>。"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_SECONDARY_NAME": {
+      "en": "Wooden Spears",
+      "zh-TW": "木槍"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_SECONDARY_DESCRIPTION": {
+      "en": "Throw 3 <style=cIsDamage>huge spears</style> at the enemies ahead: <style=cIsDamage>550%</style> each in 6m. Also in the air.",
+      "zh-TW": "朝前方的敵人擲出3支<style=cIsDamage>巨大的長槍</style>：每支在半徑6米內造成<style=cIsDamage>550%</style>傷害。在空中也能施放。"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_UTILITY_NAME": {
+      "en": "Golem Charge",
+      "zh-TW": "木人衝鋒"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_UTILITY_DESCRIPTION": {
+      "en": "<style=cIsUtility>Charge</style> 26m where you aim, <style=cIsUtility>unstoppable</style>, trampling everything in your way for <style=cIsDamage>600%</style>; the ground bursts where you stop for <style=cIsDamage>400%</style> in 10m.",
+      "zh-TW": "朝瞄準處<style=cIsUtility>衝鋒</style>26米，期間<style=cIsUtility>無法阻擋</style>，踐踏路徑上的一切，造成<style=cIsDamage>600%</style>傷害；停下時地面爆裂，在半徑10米內造成<style=cIsDamage>400%</style>傷害。"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_SPECIAL_NAME": {
+      "en": "Sage Art: Top Transformation Buddha",
+      "zh-TW": "仙法·頂上化佛"
+    },
+    "ZERNEAS_HASHIRAMA_GOLEM_SPECIAL_DESCRIPTION": {
+      "en": "The <style=cIsDamage>Thousand-Armed Buddha</style> rises beside you: 24 hands rain round where you aim for <style=cIsDamage>280%</style> each, then one comes down on it all for <style=cIsDamage>2500%</style> in 14m.",
+      "zh-TW": "<style=cIsDamage>真數千手</style>在你身旁升起：24隻手掌如雨點般落在瞄準處周圍，每隻造成<style=cIsDamage>280%</style>傷害，最後再以一掌壓下一切，在半徑14米內造成<style=cIsDamage>2500%</style>傷害。"
+    },
+    "ZERNEAS_HASHIRAMA_KEYWORD_BIND": {
+      "en": "<style=cKeywordName>Binding</style><style=cSub>Can't move for a while (it can still attack).</style>",
+      "zh-TW": "<style=cKeywordName>束縛</style><style=cSub>暫時無法移動（仍可攻擊）。</style>"
+    },
+    "ACHIEVEMENT_ZERNEASHASHIRAMACLEARGAMEMONSOON_NAME": {
+      "en": "Hashirama: Mastery",
+      "zh-TW": "千手柱間：精通"
+    },
+    "ACHIEVEMENT_ZERNEASHASHIRAMACLEARGAMEMONSOON_DESCRIPTION": {
+      "en": "As Hashirama, beat the game or obliterate on Monsoon.",
+      "zh-TW": "作為千手柱間，在季風難度下通關遊戲或抹除自己。"
+    },
+    "ACHIEVEMENT_ZERNEASHASHIRAMACLEARMERIDIANEVENT_NAME": {
+      "en": "Hashirama: Hashirama's Cells",
+      "zh-TW": "千手柱間：柱間細胞"
+    },
+    "ACHIEVEMENT_ZERNEASHASHIRAMACLEARMERIDIANEVENT_DESCRIPTION": {
+      "en": "As Hashirama, defeat the False Son.",
+      "zh-TW": "作為千手柱間，打敗虛假子嗣。"
+    }
+  },
+  "assembly": "HashiramaMod",
+  "literals": {
+    "FormMastery": {
+      "<style=cIsUtility>Mastery {0}/{1}</style>: <style=cIsDamage>+{2}% damage</style> in your whole kit, transformed or not, and the gauge fills {3}% faster. It grows with the damage you deal this run.": "<style=cIsUtility>熟練度{0}/{1}</style>：整套技能<style=cIsDamage>+{2}%傷害</style>（不論是否變身），量表累積速度加快{3}%。會隨著你本局造成的傷害成長。"
+    }
+  }
+}

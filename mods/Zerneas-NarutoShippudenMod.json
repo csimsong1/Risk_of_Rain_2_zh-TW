@@ -1,11 +1,13 @@
 {
   "mod": "Zerneas-NarutoShippudenMod",
-  "version": "0.37.0",
+  "version": "0.41.2",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型或技能的成就。",
     "RENDAN 與 TALK 是用成就（永不放棄、我們談談吧）解鎖的隱藏技能。",
+    "KURAMA_ 是變身的另一個選擇九喇嘛查克拉模式（用成就「九喇嘛連結」解鎖），LINK_ 是熟練度20起取代它的九喇嘛連結模式。",
+    "ITEM_ 是模組新增的物品；BOSS_ 是鳴人以頭目身分出現時（Kizuna 羈絆模組的宿敵戰）的名稱與副標題。",
     "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -90,24 +92,24 @@
       "zh-TW": "漩渦鳴人連彈"
     },
     "ZERNEAS_NARUTOSHIPPUDEN_SPECIAL_RENDAN_DESCRIPTION": {
-      "en": "Rush the enemy nearest the crosshair: 4 clones kick it into the air for <style=cIsDamage>150%</style> each (+1 kick per real clone of yours), then your heel comes down for <style=cIsDamage>800%</style> and a <style=cIsDamage>600%</style> shockwave in 8m. Bosses aren't lifted.",
-      "zh-TW": "衝向離準星最近的敵人：4個分身將它踢上空中，每腳造成<style=cIsDamage>150%</style>傷害（你每有一個真正的分身就多踢1腳），接著你以腳跟落下，造成<style=cIsDamage>800%</style>傷害，並在半徑8米內產生<style=cIsDamage>600%</style>的衝擊波。首領不會被踢起。"
+      "en": "Rush the enemy nearest the crosshair: 4 clones kick it into the air for <style=cIsDamage>150%</style> each (+1 kick per real clone of yours), then your heel comes down for <style=cIsDamage>800%</style> and a <style=cIsDamage>600%</style> shockwave in 8m, and you land among <style=cIsUtility>4 new shadow clones</style> (the ones you had hand you what they learned). Bosses aren't lifted.",
+      "zh-TW": "衝向離準星最近的敵人：4個分身將它踢上空中，每腳造成<style=cIsDamage>150%</style>傷害（你每有一個真正的分身就多踢1腳），接著你以腳跟落下，造成<style=cIsDamage>800%</style>傷害，並在半徑8米內產生<style=cIsDamage>600%</style>的衝擊波，落地時身邊會出現<style=cIsUtility>4個新的影分身</style>（原有的分身會把學到的經驗交給你）。首領不會被踢起。"
     },
     "ZERNEAS_NARUTOSHIPPUDEN_UTILITY_TALK_NAME": {
       "en": "Talk no Jutsu",
       "zh-TW": "嘴遁之術"
     },
     "ZERNEAS_NARUTOSHIPPUDEN_UTILITY_TALK_DESCRIPTION": {
-      "en": "Hold out your hand and talk for 3s, <style=cIsUtility>invulnerable</style>: enemies within 40m are <style=cIsUtility>stunned</style>, listening (not bosses). Your clones keep hitting them. Jump or press again to stop; after 0.5s, moving or any skill stops it too.",
-      "zh-TW": "伸出手說話3秒，期間<style=cIsUtility>無敵</style>：40米內的敵人會停下來聽你說話而<style=cIsUtility>眩暈</style>（首領除外）。你的分身會繼續攻擊它們。跳躍或再按一次即可停止；0.5秒後，移動或使用任何技能也會停止。"
+      "en": "Hold out your hand and talk for 3s, <style=cIsUtility>invulnerable</style>: enemies within 50m are <style=cIsUtility>stunned</style>, listening (not bosses). Your clones keep hitting them. Jump or press again to stop; after 0.5s, moving or any skill stops it too.",
+      "zh-TW": "伸出手說話3秒，期間<style=cIsUtility>無敵</style>：50米內的敵人會停下來聽你說話而<style=cIsUtility>眩暈</style>（首領除外）。你的分身會繼續攻擊它們。跳躍或再按一次即可停止；0.5秒後，移動或使用任何技能也會停止。"
     },
     "ZERNEAS_NARUTOSHIPPUDEN_FOURTAILS_NAME": {
       "en": "Four-Tails",
       "zh-TW": "四尾"
     },
     "ZERNEAS_NARUTOSHIPPUDEN_FOURTAILS_DESCRIPTION": {
-      "en": "From <style=cIsUtility>25%</style>: <style=cIsHealth>your clones are gone</style> and the chakra bursts for <style=cIsDamage>300%</style> in 10m. <style=cIsUtility>+25% speed</style> and <style=cIsHealing>+60 armor</style>; the cloak <style=cIsDamage>burns</style> everything within 4m and <style=cIsHealth>you</style> (1.5% health a second), and you <style=cIsHealing>heal 15% of your damage</style>. Turn back with X: what's left becomes experience, and the <style=cIsDamage>Kyuubi's chakra lingers</style>: burning blows, red Rasengans (+50%), <style=cIsDamage>+20% attack speed</style>.",
-      "zh-TW": "累積達<style=cIsUtility>25%</style>即可發動：<style=cIsHealth>你的分身全部消失</style>，查克拉爆發，在半徑10米內造成<style=cIsDamage>300%</style>傷害。<style=cIsUtility>+25%移動速度</style>與<style=cIsHealing>+60護甲</style>；查克拉外衣會<style=cIsDamage>燃燒</style>4米內的一切，也會燃燒<style=cIsHealth>你自己</style>（每秒1.5%生命值），而你會<style=cIsHealing>以造成傷害的15%治療自己</style>。按X鍵解除：剩餘的量會轉為經驗，且<style=cIsDamage>九尾的查克拉會殘留</style>：攻擊帶有燃燒、螺旋丸變紅（+50%）、<style=cIsDamage>+20%攻擊速度</style>。"
+      "en": "From <style=cIsUtility>25%</style>: <style=cIsHealth>your clones are gone</style> and the chakra bursts for <style=cIsDamage>300%</style> in 10m. <style=cIsUtility>+25% speed</style> and <style=cIsHealing>+60 armor</style>; the cloak <style=cIsDamage>burns</style> everything within 4m and <style=cIsHealth>you</style> (1.5% health a second), and you <style=cIsHealing>heal 15% of your damage</style>. Turn back with X: what's left becomes experience, and the <style=cIsDamage>Kyuubi's chakra lingers</style>: burning blows, red Rasengans (+50%), <style=cIsDamage>+20% attack speed</style>. Run dry: no chakra lingers and your skin is raw, <style=cIsHealth>no healing for 6s</style>.",
+      "zh-TW": "累積達<style=cIsUtility>25%</style>即可發動：<style=cIsHealth>你的分身全部消失</style>，查克拉爆發，在半徑10米內造成<style=cIsDamage>300%</style>傷害。<style=cIsUtility>+25%移動速度</style>與<style=cIsHealing>+60護甲</style>；查克拉外衣會<style=cIsDamage>燃燒</style>4米內的一切，也會燃燒<style=cIsHealth>你自己</style>（每秒1.5%生命值），而你會<style=cIsHealing>以造成傷害的15%治療自己</style>。按X鍵解除：剩餘的量會轉為經驗，且<style=cIsDamage>九尾的查克拉會殘留</style>：攻擊帶有燃燒、螺旋丸變紅（+50%）、<style=cIsDamage>+20%攻擊速度</style>。若量表耗盡：不會殘留查克拉，你的皮膚也被灼傷，<style=cIsHealth>6秒內無法受到治療</style>。"
     },
     "ZERNEAS_NARUTOSHIPPUDEN_FOURTAILS_ARMS_NAME": {
       "en": "Chakra Arms",
@@ -141,6 +143,86 @@
       "en": "Roar, <style=cIsUtility>invincible</style>: <style=cIsDamage>3 shockwaves</style> of <style=cIsDamage>300%</style> in 13m, <style=cIsDamage>igniting</style>; the last pushes back.",
       "zh-TW": "咆哮，期間<style=cIsUtility>無敵</style>：發出<style=cIsDamage>3道衝擊波</style>，各在半徑13米內造成<style=cIsDamage>300%</style>傷害並<style=cIsDamage>點燃</style>；最後一道會擊退敵人。"
     },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_NAME": {
+      "en": "Kurama Chakra Mode",
+      "zh-TW": "九喇嘛查克拉模式"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_DESCRIPTION": {
+      "en": "From <style=cIsUtility>25%</style>, filled by your blows and your clones'. Your missing clones come out (up to 4). <style=cIsUtility>+30% speed</style>, <style=cIsHealing>1.5% health a second</style> (allies near you 1%). Your clones wear the <style=cIsDamage>golden cloak</style>: more health and damage, <style=cIsDamage>+40% attack speed</style>, they last longer. Turn back with X: <style=cIsUtility>Shared Chakra</style>, the cloak stays on your clones and allies near you 1s per 5% of the gauge left (full: 20s). Run dry, Kurama withdraws: <style=cIsHealth>your clones burst and none come out for 6s</style>.",
+      "zh-TW": "累積達<style=cIsUtility>25%</style>即可發動，量表由你和分身的攻擊累積。缺少的分身會補齊出現（最多4個）。<style=cIsUtility>+30%移動速度</style>，<style=cIsHealing>每秒回復1.5%生命值</style>（附近的盟友每秒1%）。你的分身會披上<style=cIsDamage>金色查克拉外衣</style>：生命值與傷害提高、<style=cIsDamage>+40%攻擊速度</style>，存在時間也更長。按X鍵解除：<style=cIsUtility>共享查克拉</style>，外衣會留在你的分身與附近的盟友身上，量表每剩5%持續1秒（量表全滿：20秒）。若量表耗盡，九喇嘛會退去：<style=cIsHealth>你的分身全部消散，且6秒內不會再出現分身</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_FLURRY_NAME": {
+      "en": "Kurama's Flurry",
+      "zh-TW": "九喇嘛連擊"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_FLURRY_DESCRIPTION": {
+      "en": "<style=cIsUtility>Agile.</style> Lunge at your target: 4 blows of <style=cIsDamage>130%</style> and the cloak's arm for <style=cIsDamage>300%</style>.",
+      "zh-TW": "<style=cIsUtility>靈巧</style>。撲向目標：4次攻擊，每次造成<style=cIsDamage>130%</style>傷害，再以外衣的查克拉手臂造成<style=cIsDamage>300%</style>傷害。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_RASENRANGAN_NAME": {
+      "en": "Rasenrangan",
+      "zh-TW": "螺旋亂丸"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_RASENRANGAN_DESCRIPTION": {
+      "en": "Equip <style=cIsUtility>5 Rasengan</style> for 15s. The cloak's hand drives them into enemies within 25m: <style=cIsDamage>300%</style> in 4m each. Each hit teaches you a point. Use again to refill.",
+      "zh-TW": "凝聚<style=cIsUtility>5顆螺旋丸</style>，持續15秒。外衣的查克拉手會把它們砸進25米內的敵人：每顆在半徑4米內造成<style=cIsDamage>300%</style>傷害。每次命中給你1點經驗。再次使用可補滿。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_FLASH_NAME": {
+      "en": "Kurama's Flash",
+      "zh-TW": "九喇嘛閃光"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_FLASH_DESCRIPTION": {
+      "en": "<style=cIsUtility>Invulnerable</style> 15m flash where you aim. Run into an enemy and you flash through every enemy in a 15m cone beyond it, <style=cIsDamage>250%</style> each, ending at its end. <style=cIsUtility>2 charges</style>.",
+      "zh-TW": "朝瞄準方向閃現15米，期間<style=cIsUtility>無敵</style>。若撞上敵人，就會閃身穿過它後方15米錐形範圍內的每個敵人，各造成<style=cIsDamage>250%</style>傷害，並停在錐形範圍的盡頭。<style=cIsUtility>2次充能</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_RASENKYUGAN_NAME": {
+      "en": "Rasenkyūgan",
+      "zh-TW": "螺旋吸丸"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_KURAMA_RASENKYUGAN_DESCRIPTION": {
+      "en": "Charge a giant Rasengan while you walk slowly, shielded by the cloak (<style=cIsUtility>+100 armor</style>): its arms grab up to 6 enemies within 16m and drag them in, <style=cIsDamage>stunned</style>. Then it bursts: <style=cIsDamage>900%</style> in 10m, <style=cIsDamage>+120%</style> per clone alive and <style=cIsDamage>+50%</style> per point (spent). Press again to burst it early.",
+      "zh-TW": "一邊緩步前進、一邊凝聚巨大的螺旋丸，並受外衣保護（<style=cIsUtility>+100護甲</style>）：外衣的手臂會抓住16米內最多6個敵人並將它們拖過來，使其<style=cIsDamage>眩暈</style>。接著螺旋丸爆發：在半徑10米內造成<style=cIsDamage>900%</style>傷害，每個存活的分身<style=cIsDamage>+120%</style>，每點經驗<style=cIsDamage>+50%</style>（會消耗）。再按一次可提前引爆。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_NAME": {
+      "en": "Kurama Link Mode",
+      "zh-TW": "九喇嘛連結模式"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_DESCRIPTION": {
+      "en": "From <style=cIsUtility>mastery 20</style> the Kurama Chakra Mode becomes this. Everything the first stage gives, <style=cIsUtility>+20 armor</style>, and your cloak on every ally within 25m (their minions and your clones too): <style=cIsUtility>+30 armor</style> and <style=cIsHealing>1% health a second</style>.",
+      "zh-TW": "<style=cIsUtility>熟練度20</style>起，九喇嘛查克拉模式會變成這個模式。擁有第一階段的所有效果、<style=cIsUtility>+20護甲</style>，並讓25米內的每個盟友（包括他們的召喚物與你的分身）披上你的外衣：<style=cIsUtility>+30護甲</style>，<style=cIsHealing>每秒回復1%生命值</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_COMBO_NAME": {
+      "en": "Kurama Link Combo",
+      "zh-TW": "九喇嘛連結連擊"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_COMBO_DESCRIPTION": {
+      "en": "<style=cIsUtility>Agile.</style> Lunge at your target: 4 blows of <style=cIsDamage>160%</style> and Kurama's arms for <style=cIsDamage>400%</style>, <style=cIsDamage>stunning</style>.",
+      "zh-TW": "<style=cIsUtility>靈巧</style>。撲向目標：4次攻擊，每次造成<style=cIsDamage>160%</style>傷害，再以九喇嘛的手臂造成<style=cIsDamage>400%</style>傷害並<style=cIsDamage>眩暈</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_MINI_NAME": {
+      "en": "Mini Tailed Beast Ball",
+      "zh-TW": "迷你尾獸玉"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_MINI_DESCRIPTION": {
+      "en": "Rush up to 15m with it in your hand, any direction. Where it lands it <style=cIsUtility>collapses</style>, pulling enemies within 10m in, then bursts: <style=cIsDamage>500%</style> in 8m. <style=cIsUtility>2 charges</style>.",
+      "zh-TW": "手持迷你尾獸玉朝任意方向衝刺最多15米。命中處會<style=cIsUtility>向內坍縮</style>，把10米內的敵人吸過去，接著爆發：在半徑8米內造成<style=cIsDamage>500%</style>傷害。<style=cIsUtility>2次充能</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_HEAD_NAME": {
+      "en": "Kurama's Head",
+      "zh-TW": "九喇嘛之首"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_HEAD_DESCRIPTION": {
+      "en": "Kurama's whole head covers you for 1.5s: <style=cIsUtility>block all damage</style>. It shoves what's ahead (<style=cIsDamage>100%</style> each 0.3s) and bites at the end: <style=cIsDamage>400%</style>, <style=cIsDamage>stunning</style>.",
+      "zh-TW": "九喇嘛的整顆頭包覆你1.5秒：<style=cIsUtility>格擋所有傷害</style>。它會推開前方的一切（每0.3秒造成<style=cIsDamage>100%</style>傷害），最後一口咬下：造成<style=cIsDamage>400%</style>傷害並<style=cIsDamage>眩暈</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_BIJUU_NAME": {
+      "en": "Tailed Beast Ball",
+      "zh-TW": "尾獸玉"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_LINK_BIJUU_DESCRIPTION": {
+      "en": "Hold to charge it in Kurama's mouth, <style=cIsUtility>taking half damage</style>. Quick: <style=cIsDamage>800%</style> on the first hit. Charged (2s): it drags everything along its path, then bursts for <style=cIsDamage>2500%</style> in 18m. Used during Kurama's Head (or 1s after): <style=cIsUtility>fully charged at once</style>.",
+      "zh-TW": "按住可在九喇嘛口中蓄力，期間<style=cIsUtility>受到的傷害減半</style>。快速施放：首次命中造成<style=cIsDamage>800%</style>傷害。蓄滿（2秒）：會把路徑上的一切一併拖走，最後爆發，在半徑18米內造成<style=cIsDamage>2500%</style>傷害。在九喇嘛之首期間（或結束後1秒內）使用：<style=cIsUtility>立即蓄滿</style>。"
+    },
     "ACHIEVEMENT_ZERNEASNARUTOSHIPPUDENNEVERGIVEUP_NAME": {
       "en": "Naruto: Never Give Up",
       "zh-TW": "鳴人：永不放棄"
@@ -172,6 +254,82 @@
     "ACHIEVEMENT_ZERNEASNARUTOSHIPPUDENCLEARMERIDIANEVENT_DESCRIPTION": {
       "en": "As Naruto (Shippuden), defeat the False Son.",
       "zh-TW": "作為鳴人（疾風傳），打敗虛假子嗣。"
+    },
+    "ACHIEVEMENT_ZERNEASNARUTOSHIPPUDENKURAMALINK_NAME": {
+      "en": "Naruto: Kurama Link",
+      "zh-TW": "鳴人：九喇嘛連結"
+    },
+    "ACHIEVEMENT_ZERNEASNARUTOSHIPPUDENKURAMALINK_DESCRIPTION": {
+      "en": "As Naruto, defeat Mithrix in a run where your transformation gauge never hits 0. You can transform as much as you want: just turn it off yourself before it empties.",
+      "zh-TW": "作為鳴人，在變身量表從未歸零的一輪遊戲中擊敗米斯歷克斯。你可以盡情變身：只要在量表耗盡前自己解除即可。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_SHAREDCHAKRA_NAME": {
+      "en": "Shared Chakra",
+      "zh-TW": "共享查克拉"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_SHAREDCHAKRA_PICKUP": {
+      "en": "Using your Utility skill covers you and nearby allies in Kurama's golden cloak.",
+      "zh-TW": "使用輔助技能時，你與附近的盟友會披上九喇嘛的金色查克拉外衣。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_SHAREDCHAKRA_DESC": {
+      "en": "Using your <style=cIsUtility>Utility skill</style> covers you and every ally within <style=cIsUtility>25m</style> (drones and turrets too) in the <style=cIsUtility>golden cloak</style> for <style=cIsUtility>5s</style>: <style=cIsUtility>+30 armor</style>, <style=cIsUtility>+20% movement speed</style> and <style=cIsHealing>2% health regenerated</style> per second. Recharges in <style=cIsUtility>10s</style>.\n<style=cStack>Level II:</style> <style=cIsUtility>8s</style> and <style=cIsUtility>+50 armor</style>.\n<style=cStack>Level III:</style> also <style=cIsDamage>+25% damage</style> while it lasts.",
+      "zh-TW": "使用<style=cIsUtility>輔助技能</style>時，你與<style=cIsUtility>25米</style>內的每個盟友（包括無人機與機槍塔）會披上<style=cIsUtility>金色查克拉外衣</style>，持續<style=cIsUtility>5秒</style>：<style=cIsUtility>+30護甲</style>、<style=cIsUtility>+20%移動速度</style>，並每秒<style=cIsHealing>回復2%生命值</style>。<style=cIsUtility>10秒</style>後重新充能。\n<style=cStack>等級II：</style>持續<style=cIsUtility>8秒</style>，且<style=cIsUtility>+50護甲</style>。\n<style=cStack>等級III：</style>持續期間另外<style=cIsDamage>+25%傷害</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_SHAREDCHAKRA_LORE": {
+      "en": "In the war he gave the fox's chakra away by the handful, a golden cloak on every shinobi of the Alliance, and none of them was alone again. Kurama grumbled about it the whole time.",
+      "zh-TW": "大戰中，他把狐狸的查克拉大把大把地分送出去，讓忍者聯軍的每一名忍者都披上金色的外衣，從此沒有人再是孤身一人。九喇嘛為此從頭嘟囔到尾。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_RASENGAN_NAME": {
+      "en": "Rasengan",
+      "zh-TW": "螺旋丸"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_RASENGAN_PICKUP": {
+      "en": "Activating your Primary skill also throws a Rasengan. A second and a third copy make it far greater.",
+      "zh-TW": "發動主要技能時也會擲出一顆螺旋丸。持有第二個、第三個時威力大增。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_RASENGAN_DESC": {
+      "en": "Every <style=cIsUtility>4s</style>, activating your <style=cIsUtility>Primary skill</style> also throws a <style=cIsDamage>Rasengan</style>: <style=cIsDamage>1600%</style> base damage in a <style=cIsDamage>7m</style> radius.\n<style=cStack>Level II:</style> <style=cIsUtility>Big Ball Rasengan</style>: <style=cIsDamage>2400%</style> in <style=cIsDamage>12m</style>, dragging enemies in.\n<style=cStack>Level III:</style> <style=cIsUtility>Rasen-Shuriken</style>: <style=cIsDamage>3600%</style>, and a storm of blades stays for <style=cIsUtility>3s</style>, cutting for <style=cIsDamage>100%</style> every <style=cIsUtility>0.3s</style>.",
+      "zh-TW": "每<style=cIsUtility>4秒</style>，發動<style=cIsUtility>主要技能</style>時也會擲出一顆<style=cIsDamage>螺旋丸</style>：在半徑<style=cIsDamage>7米</style>內造成<style=cIsDamage>1600%</style>基礎傷害。\n<style=cStack>等級II：</style><style=cIsUtility>大玉螺旋丸</style>：在半徑<style=cIsDamage>12米</style>內造成<style=cIsDamage>2400%</style>傷害，並把敵人吸過來。\n<style=cStack>等級III：</style><style=cIsUtility>螺旋手裡劍</style>：造成<style=cIsDamage>3600%</style>傷害，並留下一陣風刃風暴持續<style=cIsUtility>3秒</style>，每<style=cIsUtility>0.3秒</style>切割一次，造成<style=cIsDamage>100%</style>傷害。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_RASENGAN_LORE": {
+      "en": "A ball of chakra spun every way at once and held in the palm: no seals, no element, only control. The Fourth Hokage never finished it; his son made it his own, and it was still turning in his hand at the Valley of the End.",
+      "zh-TW": "一顆在掌心中朝四面八方同時旋轉的查克拉球：不需結印，沒有屬性，只靠控制。第四代火影沒能完成它；他的兒子把它變成了自己的術，直到終結之谷，它仍在他手中轉動。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_REDCLOAK_NAME": {
+      "en": "Red Cloak's Fury",
+      "zh-TW": "紅色外衣之怒"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_REDCLOAK_PICKUP": {
+      "en": "Taking damage and killing fill your fury. Full, the Kyuubi's cloak quickens and heals you.",
+      "zh-TW": "受到傷害與擊敗敵人會累積怒氣。累積滿時，九尾的外衣會讓你加速並治療你。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_REDCLOAK_DESC": {
+      "en": "Losing health (<style=cIsDamage>5%</style> = <style=cIsDamage>10%</style> fury) and kills (<style=cIsDamage>5%</style>) fill your <style=cIsDamage>fury</style>. Full, the <style=cIsDamage>red cloak</style> covers you for <style=cIsUtility>10s</style>: <style=cIsDamage>+40% attack speed</style>, <style=cIsUtility>+40% movement speed</style>, <style=cIsHealing>3% health regenerated</style> per second.\n<style=cStack>Level II:</style> <style=cIsUtility>Four Tails</style>: <style=cIsUtility>14s</style>, burning everything within <style=cIsDamage>8m</style> for <style=cIsDamage>300%</style> per second.\n<style=cStack>Level III:</style> <style=cIsUtility>Kurama</style>: kills add <style=cIsUtility>1s</style>, and <style=cIsHealing>one lethal blow per cloak doesn't kill you</style>.",
+      "zh-TW": "失去生命值（每失去<style=cIsDamage>5%</style>累積<style=cIsDamage>10%</style>怒氣）與擊敗敵人（每次<style=cIsDamage>5%</style>）會累積<style=cIsDamage>怒氣</style>。累積滿時，<style=cIsDamage>紅色外衣</style>會包覆你<style=cIsUtility>10秒</style>：<style=cIsDamage>+40%攻擊速度</style>、<style=cIsUtility>+40%移動速度</style>，每秒<style=cIsHealing>回復3%生命值</style>。\n<style=cStack>等級II：</style><style=cIsUtility>四尾</style>：持續<style=cIsUtility>14秒</style>，每秒對<style=cIsDamage>8米</style>內的一切造成<style=cIsDamage>300%</style>燃燒傷害。\n<style=cStack>等級III：</style><style=cIsUtility>九喇嘛</style>：每擊敗一個敵人延長<style=cIsUtility>1秒</style>，且<style=cIsHealing>每次披上外衣期間都能撐過一次致命傷害</style>。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_ITEM_REDCLOAK_LORE": {
+      "en": "The fox's chakra seeps out when the boy is hurt, and it does not ask. First a red haze, then a cloak that boils on his skin and a tail at his back; the deeper the wound, the faster it comes. Whoever carries this has felt a little of that anger, and it heals them as it burns.",
+      "zh-TW": "少年一受傷，狐狸的查克拉就會滲出來，從不徵求同意。先是一層紅霧，接著是一件在皮膚上沸騰的外衣，背後再長出一條尾巴；傷得越深，來得越快。帶著這東西的人都感受過一絲那股怒火，它一邊灼燒，一邊治癒。"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_BOSS_NAME": {
+      "en": "Naruto Uzumaki",
+      "zh-TW": "漩渦鳴人"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_BOSS_SUBTITLE": {
+      "en": "Number One Unpredictable Ninja",
+      "zh-TW": "意外性第一的忍者"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_BOSS_FOUR_SUBTITLE": {
+      "en": "Four-Tails Cloak",
+      "zh-TW": "四尾查克拉外衣"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_BOSS_KCM_SUBTITLE": {
+      "en": "Kurama Chakra Mode",
+      "zh-TW": "九喇嘛查克拉模式"
+    },
+    "ZERNEAS_NARUTOSHIPPUDEN_BOSS_LINK_SUBTITLE": {
+      "en": "Kurama Link Mode",
+      "zh-TW": "九喇嘛連結模式"
     }
   },
   "assembly": "NarutoShippudenMod",

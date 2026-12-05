@@ -15,6 +15,18 @@ namespace Rec {
         public static void Add(string token, string text) { Log.Add(new string[] { token, text }); }
         public static void Add3(string token, string text, string lang) { Log.Add(new string[] { token, text, lang }); }
 
+        // The BepInEx ConfigFile handed out in place of BaseUnityPlugin.Config (rec.ps1 -Config).
+        // Typed as object so this file does not need BepInEx.dll to compile.
+        public static object Cfg;
+        public static object GetConfig(object plugin) { return Cfg; }
+
+        // Stand-in result for stubbed calls under rec.ps1 -StubObjects: an object whose constructor
+        // never ran (fields are null/zero). Unity methods called on it still need their own stubs.
+        public static object Make(Type t) {
+            if (t == null || t.IsAbstract || t.IsInterface || t.IsArray || t == typeof(string)) return null;
+            try { return FormatterServices.GetUninitializedObject(t); } catch { return null; }
+        }
+
         static string Esc(string s) {
             if (s == null) return "null";
             var b = new StringBuilder("\"");
@@ -88,10 +100,20 @@ namespace Rec {
         }
 
         // Pushes a default value of the given type (after the call's arguments were popped).
-        static List<Instruction> Default(Mono.Cecil.Cil.MethodBody body, ModuleDefinition mod, TypeReference t) {
+        // With make (Rec.R.Make) a class type gets an uninitialized object instead of null, so the
+        // caller can go on storing fields into it (ItemDef/SkillDef set up next to the text).
+        static List<Instruction> Default(Mono.Cecil.Cil.MethodBody body, ModuleDefinition mod, TypeReference t, MethodReference make, MethodReference typeFromHandle) {
             var list = new List<Instruction>();
             string n = t.FullName;
             if (n == "System.Void") return list;
+            if (make != null && !t.IsValueType && !t.IsGenericParameter && !t.IsArray && n != "System.String" && n != "System.Object") {
+                var tr = mod.ImportReference(t);
+                list.Add(Instruction.Create(OpCodes.Ldtoken, tr));
+                list.Add(Instruction.Create(OpCodes.Call, typeFromHandle));
+                list.Add(Instruction.Create(OpCodes.Call, make));
+                list.Add(Instruction.Create(OpCodes.Castclass, tr));
+                return list;
+            }
             if (n == "System.Single") { list.Add(Instruction.Create(OpCodes.Ldc_R4, 0f)); return list; }
             if (n == "System.Double") { list.Add(Instruction.Create(OpCodes.Ldc_R8, 0d)); return list; }
             if (n == "System.Int64" || n == "System.UInt64") { list.Add(Instruction.Create(OpCodes.Ldc_I8, 0L)); return list; }
@@ -109,7 +131,44 @@ namespace Rec {
             return list;
         }
 
+        // A callee's return type with the call site's generic arguments filled in: !!0 of
+        // Instantiate<ItemDef> -> ItemDef, AsyncOperationHandle`1<!!0> of LoadAssetAsync<ItemDef> ->
+        // AsyncOperationHandle`1<ItemDef>, !0 of AsyncOperationHandle`1<ItemDef>::WaitForCompletion -> ItemDef.
+        static TypeReference Resolve(TypeReference t, MethodReference mr) {
+            var gp = t as GenericParameter;
+            if (gp != null) {
+                var gim = mr as GenericInstanceMethod;
+                var git = mr.DeclaringType as GenericInstanceType;
+                if (gp.Type == GenericParameterType.Method && gim != null && gp.Position < gim.GenericArguments.Count) return gim.GenericArguments[gp.Position];
+                if (gp.Type == GenericParameterType.Type && git != null && gp.Position < git.GenericArguments.Count) return git.GenericArguments[gp.Position];
+                return t;
+            }
+            var gi = t as GenericInstanceType;
+            if (gi != null) {
+                var copy = new GenericInstanceType(gi.ElementType);
+                foreach (var a in gi.GenericArguments) copy.GenericArguments.Add(Resolve(a, mr));
+                return copy;
+            }
+            return t;
+        }
+
+        // Number of BaseUnityPlugin.get_Config calls redirected by the last Rewrite(..., true).
+        public static int ConfigCalls;
+
+        static bool IsGetConfig(MethodReference mr) {
+            return mr.Name == "get_Config" && mr.HasThis && mr.Parameters.Count == 0
+                && mr.ReturnType.FullName == "BepInEx.Configuration.ConfigFile";
+        }
+
         public static int Rewrite(string dll, string output, string recordPattern, string stubPattern, string recDll, string[] searchDirs) {
+            return Rewrite(dll, output, recordPattern, stubPattern, recDll, searchDirs, false, false);
+        }
+
+        // config: also turn every BaseUnityPlugin.get_Config call into Rec.R.GetConfig(plugin), so mods
+        // that bind their settings through the plugin's Config get the ConfigFile made by rec.ps1.
+        // objects: stubbed calls that return a class push an uninitialized object (Rec.R.Make) instead of null.
+        public static int Rewrite(string dll, string output, string recordPattern, string stubPattern, string recDll, string[] searchDirs, bool config, bool objects) {
+            ConfigCalls = 0;
             var resolver = new DefaultAssemblyResolver();
             resolver.AddSearchDirectory(Path.GetDirectoryName(dll));
             foreach (var d in searchDirs) foreach (var sub in Directory.GetDirectories(d, "*", SearchOption.AllDirectories).Concat(new[] { d })) resolver.AddSearchDirectory(sub);
@@ -118,6 +177,12 @@ namespace Rec {
             var recType = AssemblyDefinition.ReadAssembly(recDll).MainModule.GetType("Rec.R");
             var add2 = mod.ImportReference(recType.Methods.First(m => m.Name == "Add"));
             var add3 = mod.ImportReference(recType.Methods.First(m => m.Name == "Add3"));
+            var getConfig = mod.ImportReference(recType.Methods.First(m => m.Name == "GetConfig"));
+            MethodReference make = null, typeFromHandle = null;
+            if (objects) {
+                make = mod.ImportReference(recType.Methods.First(m => m.Name == "Make"));
+                typeFromHandle = mod.ImportReference(typeof(Type).GetMethod("GetTypeFromHandle", new[] { typeof(RuntimeTypeHandle) }));
+            }
             var rec = new Regex(recordPattern);
             var stub = new Regex(stubPattern);
             int count = 0;
@@ -136,16 +201,23 @@ namespace Rec {
                             else if (mr.Parameters.Count == 3 && !mr.HasThis) { ins.OpCode = OpCodes.Call; ins.Operand = add3; count++; }
                             continue;
                         }
+                        if (config && ins.OpCode.Code != Code.Newobj && IsGetConfig(mr)) {
+                            // The plugin instance already on the stack becomes GetConfig's argument.
+                            if (!widened) { Widen(body); widened = true; }
+                            ins.OpCode = OpCodes.Call;
+                            ins.Operand = getConfig;
+                            body.GetILProcessor().InsertAfter(ins, Instruction.Create(OpCodes.Castclass, mod.ImportReference(mr.ReturnType)));
+                            ConfigCalls++;
+                            continue;
+                        }
                         if (!stub.IsMatch(full)) continue;
                         if (!widened) { Widen(body); widened = true; }
                         var il = body.GetILProcessor();
                         int pops = mr.Parameters.Count + (mr.HasThis && ins.OpCode.Code != Code.Newobj ? 1 : 0);
                         var seq = new List<Instruction>();
                         for (int k = 0; k < pops; k++) seq.Add(Instruction.Create(OpCodes.Pop));
-                        TypeReference ret = ins.OpCode.Code == Code.Newobj ? mr.DeclaringType : mr.ReturnType;
-                        var gim = mr as GenericInstanceMethod;
-                        if (gim != null && ret.IsGenericParameter) ret = gim.GenericArguments[((GenericParameter)ret).Position];
-                        seq.AddRange(Default(body, mod, ret));
+                        TypeReference ret = ins.OpCode.Code == Code.Newobj ? mr.DeclaringType : Resolve(mr.ReturnType, mr);
+                        seq.AddRange(Default(body, mod, ret, make, typeFromHandle));
                         if (seq.Count == 0) seq.Add(Instruction.Create(OpCodes.Nop));
                         // Keep the original instruction object (branch targets point at it) as the first of the sequence.
                         ins.OpCode = seq[0].OpCode;
@@ -166,7 +238,14 @@ namespace Rec {
             string typeName = spec.Substring(0, sep), methodName = spec.Substring(sep + 2);
             var type = asm.GetType(typeName, true);
             var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly;
-            var method = type.GetMethods(flags).Where(x => x.Name == methodName).OrderBy(x => x.GetParameters().Length).First();
+            var found = type.GetMethods(flags).Where(x => x.Name == methodName).ToList();
+            // Not declared on the type itself: take the nearest base class that declares it (for example a
+            // template method such as BaseWeapon::CreateLang). It still runs on an object of the named type,
+            // so its virtual calls reach that type's overrides.
+            for (var b = type.BaseType; found.Count == 0 && b != null; b = b.BaseType)
+                found = b.GetMethods(flags).Where(x => x.Name == methodName).ToList();
+            if (found.Count == 0) throw new MissingMethodException(typeName, methodName);
+            var method = found.OrderBy(x => x.GetParameters().Length).First();
             object target = method.IsStatic ? null : FormatterServices.GetUninitializedObject(type);
             // Parameters get default values (null for reference types such as sprites).
             var args = method.GetParameters().Select(p => p.ParameterType.IsValueType ? Activator.CreateInstance(p.ParameterType) : null).ToArray();

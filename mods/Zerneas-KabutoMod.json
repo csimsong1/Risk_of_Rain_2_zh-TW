@@ -1,0 +1,132 @@
+{
+  "mod": "Zerneas-KabutoMod",
+  "version": "0.14.1",
+  "loader": "r2api",
+  "notes": [
+    "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
+    "GUARD_NAME 是屍體通靈術留下的暗部屍體的名稱，SKIN_NAME 是蛻皮留下的外皮的名稱。",
+    "SNAKE_ 開頭的是蛇的宿主形態（X）的技能。",
+    "穢土轉生喚出的是火影系列的其他角色（有安裝的話），名稱與忍術用的是那些角色模組自己的文字。",
+    "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
+  ],
+  "strings": {
+    "ZERNEAS_KABUTO_NAME": {
+      "en": "Kabuto",
+      "zh-TW": "藥師兜"
+    },
+    "ZERNEAS_KABUTO_DESCRIPTION": {
+      "en": "Kabuto is a strategist: his snakes mark, his summons fight. Up close, the snake's bearer takes over.<color=#CCD3E0>\r\n\r\n< ! > Every summon of yours goes first for what your snakes of command bit.\r\n\r\n< ! > Bury snakes where the enemies will come, and raise your ANBU guards to hold them off.\r\n\r\n< ! > Enemies dying near you are Sacrifices: the Edo Tensei spends them to make its reanimated stronger.\r\n\r\n< ! > X: the snake's bearer, a brawler with the white snake and the Sage Arts of Ryuchi Cave.\r\n\r\n< ! > Chakra control: hold Jump against a wall to run on it.\r\n\r\n",
+      "zh-TW": "藥師兜是一名策士：他的蛇負責標記，他的召喚物負責戰鬥。到了近身距離，就換蛇的宿主接手。<color=#CCD3E0>\r\n\r\n< ! >你所有的召喚物都會優先攻擊被號令之蛇咬過的目標。\r\n\r\n< ! >在敵人會經過的地方埋下蛇，再喚起暗部護衛把敵人擋下。\r\n\r\n< ! >在你附近死去的敵人會成為祭品：穢土轉生會消耗祭品，讓穢土轉生體更強。\r\n\r\n< ! >按X鍵：化為蛇的宿主，一名帶著白蛇、使用龍地洞仙法的近戰鬥士。\r\n\r\n< ! >查克拉控制：貼著牆按住跳躍鍵就能在牆上奔跑。\r\n\r\n"
+    },
+    "ZERNEAS_KABUTO_SUBTITLE": {
+      "en": "The Snake's Heir",
+      "zh-TW": "蛇的繼承者"
+    },
+    "ZERNEAS_KABUTO_LORE": {
+      "en": "Orochimaru's right hand, spy of a hundred masters and none, a medical ninja who took his teacher's cells into himself. He raised the dead of the whole ninja world with the Edo Tensei and fought a war with them, until he found out who he was.",
+      "zh-TW": "大蛇丸的左右手，替上百個主人當過間諜，卻從不屬於任何一方；身為醫療忍者，他把老師的細胞融入了自己體內。他以穢土轉生喚回整個忍界的亡者，帶著他們發動了一場戰爭，直到他終於明白自己是誰。"
+    },
+    "ZERNEAS_KABUTO_OUTRO_FLAVOR": {
+      "en": "..and so Kabuto left, sure at last of who he was.",
+      "zh-TW": "……於是藥師兜離開了，終於確信了自己是誰。"
+    },
+    "ZERNEAS_KABUTO_OUTRO_FAILURE": {
+      "en": "..and so Kabuto fell, still searching for himself.",
+      "zh-TW": "……於是藥師兜倒下了，仍在尋找自己。"
+    },
+    "ZERNEAS_KABUTO_GUARD_NAME": {
+      "en": "ANBU Corpse",
+      "zh-TW": "暗部屍體"
+    },
+    "ZERNEAS_KABUTO_SKIN_NAME": {
+      "en": "Shed Skin",
+      "zh-TW": "蛻下的外皮"
+    },
+    "ZERNEAS_KABUTO_PASSIVE_NAME": {
+      "en": "Sacrifices",
+      "zh-TW": "祭品"
+    },
+    "ZERNEAS_KABUTO_PASSIVE_DESCRIPTION": {
+      "en": "Every enemy that dies within 30m of you, whoever kills it, is a <style=cIsHealth>Sacrifice</style> (15s each, no limit). The <style=cIsDamage>Edo Tensei</style> spends them all: <style=cIsDamage>+10% damage</style> each for its reanimated.",
+      "zh-TW": "每個在你30米內死去的敵人，無論是誰擊敗的，都會成為<style=cIsHealth>祭品</style>（每個持續15秒，沒有上限）。<style=cIsDamage>穢土轉生</style>會將其全數消耗：每個祭品讓穢土轉生體<style=cIsDamage>+10%傷害</style>。"
+    },
+    "ZERNEAS_KABUTO_PRIMARY_NAME": {
+      "en": "Snakes of Command",
+      "zh-TW": "號令之蛇"
+    },
+    "ZERNEAS_KABUTO_PRIMARY_DESCRIPTION": {
+      "en": "Fling little snakes out of your sleeves, one hand and then the other: <style=cIsDamage>220%</style> each. What they bite is <style=cIsUtility>marked</style> for 4s: <style=cIsUtility>all your summons go for it first</style> and deal it <style=cIsDamage>+20%</style>.",
+      "zh-TW": "從袖中甩出小蛇，左右手輪流：每條造成<style=cIsDamage>220%</style>傷害。被咬中的目標會被<style=cIsUtility>標記</style>4秒：<style=cIsUtility>你所有的召喚物都會優先攻擊它</style>，並對它造成<style=cIsDamage>+20%</style>傷害。"
+    },
+    "ZERNEAS_KABUTO_SECONDARY_NAME": {
+      "en": "Hidden Snakes",
+      "zh-TW": "潛伏之蛇"
+    },
+    "ZERNEAS_KABUTO_SECONDARY_DESCRIPTION": {
+      "en": "Throw a snake that <style=cIsUtility>sticks to any surface</style> (up to 4 at once). An enemy that comes within 6m wakes it: it leaps out, bites for <style=cIsDamage>400%</style> and <style=cIsUtility>holds it</style> 1.5s, then hides again (5s).",
+      "zh-TW": "擲出一條能<style=cIsUtility>附著在任何表面</style>的蛇（同時最多4條）。敵人進入6米內就會驚動牠：蛇會撲出，咬住敵人造成<style=cIsDamage>400%</style>傷害並<style=cIsUtility>纏住</style>1.5秒，之後再次潛伏（5秒）。"
+    },
+    "ZERNEAS_KABUTO_UTILITY_NAME": {
+      "en": "Shikabane Kuchiyose",
+      "zh-TW": "屍體通靈術"
+    },
+    "ZERNEAS_KABUTO_UTILITY_DESCRIPTION": {
+      "en": "<style=cIsUtility>Dash 11m toward the crosshair in a trail of smoke</style> and stay <style=cIsUtility>unhurt</style> for 1s more, leaving <style=cIsUtility>two ANBU corpses</style> where you stood for 8s: they <style=cIsUtility>taunt every enemy within 40m</style> and leap at them, cutting for <style=cIsDamage>150%</style>. You run <style=cIsUtility>+40% faster</style> for 4s.",
+      "zh-TW": "<style=cIsUtility>拖著一道煙霧朝準星方向衝刺11米</style>，之後再<style=cIsUtility>不受傷害</style>1秒，並在原地留下<style=cIsUtility>兩具暗部屍體</style>8秒：它們會<style=cIsUtility>嘲諷40米內的所有敵人</style>並撲向敵人，揮砍造成<style=cIsDamage>150%</style>傷害。你的移動速度<style=cIsUtility>+40%</style>，持續4秒。"
+    },
+    "ZERNEAS_KABUTO_SPECIAL_NAME": {
+      "en": "Kuchiyose: Edo Tensei",
+      "zh-TW": "通靈術·穢土轉生"
+    },
+    "ZERNEAS_KABUTO_SPECIAL_DESCRIPTION": {
+      "en": "Two coffins burst out of the ground before you (<style=cIsDamage>300%</style>) and two of your <style=cIsUtility>reanimated</style> step out, with your items. Each casts one of its own jutsu at a <style=cIsDamage>boss</style>, an <style=cIsDamage>elite</style> or what you marked, fights near you for 5s and crumbles to ash. Spends your <style=cIsHealth>Sacrifices</style>.",
+      "zh-TW": "兩具棺木從你面前的地面竄出（<style=cIsDamage>300%</style>），兩名你的<style=cIsUtility>穢土轉生體</style>帶著你的物品走出來。每名穢土轉生體會對<style=cIsDamage>首領</style>、<style=cIsDamage>精英</style>或你標記的目標施放一招自己的忍術，在你身邊戰鬥5秒後化為塵土。會消耗你的<style=cIsHealth>祭品</style>。"
+    },
+    "ZERNEAS_KABUTO_SNAKE_NAME": {
+      "en": "The Snake's Bearer",
+      "zh-TW": "蛇的宿主"
+    },
+    "ZERNEAS_KABUTO_SNAKE_DESCRIPTION": {
+      "en": "Throw off your cloak and fight with the white snake: new skills and <style=cIsUtility>+20 armor</style>. Its gauge fills with your jutsu and with your and your summons' kills; X from a quarter. Every blow that lands gives you <style=cIsUtility>Ryuchi's energy</style>; your bites <style=cIsHealing>heal 10%</style> of their damage. Turn back early and what's left becomes <style=cIsHealth>Sacrifices</style>; run it dry and the natural energy <style=cIsHealth>turns you to stone: rooted for 3s</style> (you can still attack).",
+      "zh-TW": "甩開斗篷，與白蛇一同戰鬥：換上新技能，並獲得<style=cIsUtility>+20護甲</style>。量表會隨你的忍術，以及你和召喚物擊敗的敵人累積；累積到四分之一即可按X鍵發動。每次命中都會給你<style=cIsUtility>龍地洞之力</style>；你的咬擊會<style=cIsHealing>以造成傷害的10%治療你</style>。提早解除時，剩餘的量會轉為<style=cIsHealth>祭品</style>；若任其耗盡，自然能量會<style=cIsHealth>讓你石化：定身3秒</style>（仍可攻擊）。"
+    },
+    "ZERNEAS_KABUTO_SNAKE_PRIMARY_NAME": {
+      "en": "Snake Whips",
+      "zh-TW": "蛇鞭"
+    },
+    "ZERNEAS_KABUTO_SNAKE_PRIMARY_DESCRIPTION": {
+      "en": "White snakes lash out of your body and bite the enemy in front of you (up to 16m, they find it themselves): <style=cIsDamage>160%</style>, <style=cIsDamage>200%</style>, then <style=cIsDamage>3x100%</style>. In the air, <style=cIsDamage>160%</style>.",
+      "zh-TW": "白蛇從你體內甩出，咬向你面前的敵人（最遠16米，牠們會自己找到目標）：<style=cIsDamage>160%</style>、<style=cIsDamage>200%</style>，接著<style=cIsDamage>3x100%</style>。在空中時造成<style=cIsDamage>160%</style>傷害。"
+    },
+    "ZERNEAS_KABUTO_SNAKE_SECONDARY_NAME": {
+      "en": "Snakes' Nest",
+      "zh-TW": "蛇巢"
+    },
+    "ZERNEAS_KABUTO_SNAKE_SECONDARY_DESCRIPTION": {
+      "en": "Four big white snakes burst out of the ground where you aim (up to 40m) and bite down one after another: <style=cIsDamage>4x125%</style> in 5m, the last <style=cIsUtility>throwing up</style> what it bites. 2 charges.",
+      "zh-TW": "四條巨大的白蛇從瞄準處（最遠40米）的地面竄出，接連咬下：在半徑5米內造成<style=cIsDamage>4x125%</style>傷害，最後一條會把咬中的目標<style=cIsUtility>拋上空中</style>。2次充能。"
+    },
+    "ZERNEAS_KABUTO_SNAKE_UTILITY_NAME": {
+      "en": "Shedding",
+      "zh-TW": "蛻皮"
+    },
+    "ZERNEAS_KABUTO_SNAKE_UTILITY_DESCRIPTION": {
+      "en": "Shed your skin and dash 14m any way you move, out of reach. The empty skin stays, drawing the enemies, and bursts after 3s for <style=cIsDamage>300%</style>.",
+      "zh-TW": "蛻下外皮，朝移動方向衝刺14米，脫離攻擊範圍。空殼會留在原地吸引敵人，3秒後爆開，造成<style=cIsDamage>300%</style>傷害。"
+    },
+    "ZERNEAS_KABUTO_SNAKE_SPECIAL_NAME": {
+      "en": "Sage Art: White Rage",
+      "zh-TW": "仙法·白激之術"
+    },
+    "ZERNEAS_KABUTO_SNAKE_SPECIAL_DESCRIPTION": {
+      "en": "Release 3 red dragons that <style=cIsUtility>seek out the nearest enemies</style> in any direction (up to 60m). Each coils round its purple ball beside its enemy and the ball bursts in blinding light and sound: <style=cIsDamage>250%</style> in 15m and <style=cIsUtility>stuns</style>, <style=cIsDamage>+60%</style> in all per point of <style=cIsUtility>Ryuchi's energy</style> (all spent).",
+      "zh-TW": "放出3條紅龍，<style=cIsUtility>朝任何方向搜尋最近的敵人</style>（最遠60米）。每條紅龍會在目標身旁盤繞住自己的紫色光球，光球隨即爆發出刺眼的光芒與巨響：在半徑15米內造成<style=cIsDamage>250%</style>傷害並<style=cIsUtility>眩暈</style>，每點<style=cIsUtility>龍地洞之力</style>使總傷害<style=cIsDamage>+60%</style>（會全數消耗）。"
+    }
+  },
+  "assembly": "KabutoMod",
+  "literals": {
+    "FormMastery": {
+      "<style=cIsUtility>Mastery {0}/{1}</style>: <style=cIsDamage>+{2}% damage</style> in your whole kit, transformed or not, and the gauge fills {3}% faster. It grows with the damage you deal this run.": "<style=cIsUtility>熟練度{0}/{1}</style>：整套技能<style=cIsDamage>+{2}%傷害</style>（不論是否變身），量表累積速度加快{3}%。會隨著你本局造成的傷害成長。"
+    }
+  }
+}

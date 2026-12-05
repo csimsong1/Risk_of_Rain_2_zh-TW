@@ -1,10 +1,12 @@
 {
   "mod": "Zerneas-SasukeRinneganMod",
-  "version": "0.20.2",
+  "version": "0.22.2",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型或技能的成就。",
+    "PERFECT_ 開頭的是用成就（完全體須佐能乎）解鎖、可以取代奧義的變身。",
+    "ITEM_ 開頭的是模組新增的物品，BOSS_ 開頭的是 Kizuna 宿敵戰首領的名稱與副標題。",
     "literals 是寫死在程式裡、語言檔翻不到的奧義（Ogi）熟練度的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -95,6 +97,98 @@
     "ACHIEVEMENT_ZERNEASSASUKERINNEGANCLEARGAMEMONSOON_DESCRIPTION": {
       "en": "As Sasuke (Rinnegan), beat the game or obliterate on Monsoon.",
       "zh-TW": "作為佐助（輪迴眼），在季風難度下通關遊戲或抹除自己。"
+    },
+    "ACHIEVEMENT_ZERNEASSASUKERINNEGANPERFECT_NAME": {
+      "en": "Sasuke (Rinnegan): Perfect Susanoo",
+      "zh-TW": "佐助（輪迴眼）：完全體須佐能乎"
+    },
+    "ACHIEVEMENT_ZERNEASSASUKERINNEGANPERFECT_DESCRIPTION": {
+      "en": "As Sasuke (Rinnegan), defeat Mithrix in a run where you only cast your Ōgi with the gauge completely full. During the Mithrix fight itself, don't cast it at all.",
+      "zh-TW": "作為佐助（輪迴眼），在只於量表全滿時才施放奧義的一輪遊戲中擊敗米斯歷克斯。與米斯歷克斯交戰期間則完全不能施放。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_NAME": {
+      "en": "Perfect Susanoo",
+      "zh-TW": "完全體須佐能乎"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_DESCRIPTION": {
+      "en": "Instead of the Ōgi. From <style=cIsUtility>25%</style> of the gauge, the winged <style=cIsDamage>Perfect Susanoo</style> forms round you (Storm's own), you set into the gem on its brow: its own four skills, <style=cIsHealing>+60 armor</style>, <style=cIsUtility>+20% speed</style>; hold <style=cIsUtility>jump</style> and it <style=cIsUtility>flies</style>. Your <style=cIsDamage>Manifestations</style> don't run out while it's out and each gives it <style=cIsDamage>+3% damage</style>. The gauge drains <style=cIsUtility>5%</style> a second. Turn back early: what's left becomes <style=cIsDamage>Manifestations</style>. Run dry: no tomoe for 8 s.",
+      "zh-TW": "取代奧義。量表達<style=cIsUtility>25%</style>即可發動：有翼的<style=cIsDamage>完全體須佐能乎</style>在你周圍成形（《終極風暴》中的模樣），你則嵌進它額頭的寶石裡：改用它專屬的四個技能，<style=cIsHealing>+60護甲</style>，<style=cIsUtility>+20%移動速度</style>；按住<style=cIsUtility>跳躍鍵</style>即可<style=cIsUtility>飛行</style>。它現身期間，你的<style=cIsDamage>顯現</style>不會消失，每層使它<style=cIsDamage>+3%傷害</style>。量表每秒減少<style=cIsUtility>5%</style>。提早解除：剩餘的量會轉為<style=cIsDamage>顯現</style>。若量表耗盡：8秒內沒有勾玉。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_PRIMARY_NAME": {
+      "en": "Susanoo's Sword",
+      "zh-TW": "須佐能乎之劍"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_PRIMARY_DESCRIPTION": {
+      "en": "Storm's own blows (flying ones in the air): a cut <style=cIsDamage>340%</style> and a double cut <style=cIsDamage>260%+260%</style>, their blade crackling with black lightning: a <style=cIsDamage>bolt</style> falls on each enemy cut, <style=cIsDamage>90%</style>. The finisher <style=cIsDamage>320%</style> burns with <style=cIsDamage>Amaterasu</style> and looses a wave of its black flames along your aim: <style=cIsDamage>450%</style> to everything it reaches in 40 m, <style=cIsDamage>setting it alight</style>.",
+      "zh-TW": "《終極風暴》中的招式（在空中則是飛行時的招式）：一記斬擊<style=cIsDamage>340%</style>，以及一記雙重斬擊<style=cIsDamage>260%+260%</style>，刀刃上黑色雷電劈啪作響：每個被斬中的敵人都會遭到一道<style=cIsDamage>落雷</style>，造成<style=cIsDamage>90%</style>傷害。終結技<style=cIsDamage>320%</style>燃起<style=cIsDamage>天照</style>，朝瞄準方向放出一波黑炎：對40米內波及的一切造成<style=cIsDamage>450%</style>傷害，並<style=cIsDamage>點燃</style>它們。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_SECONDARY_NAME": {
+      "en": "Takemikazuchi",
+      "zh-TW": "建御雷神"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_SECONDARY_DESCRIPTION": {
+      "en": "The Perfect Susanoo's own <style=cIsDamage>Chidori</style>, black and burning with <style=cIsDamage>Amaterasu</style>: it gathers in its hand (hold to grow it, up to 1.6 s), then the Susanoo hurtles at the enemy under the crosshair (up to 60 m), cutting through everything in its way <style=cIsDamage>300%</style>, and drives it in: <style=cIsDamage>800%</style> to <style=cIsDamage>1600%</style> in 9 to 13 m, <style=cIsUtility>stunning</style>, <style=cIsDamage>setting everything alight</style>. Invulnerable while it rushes.",
+      "zh-TW": "完全體須佐能乎自己的<style=cIsDamage>千鳥</style>，漆黑並燃著<style=cIsDamage>天照</style>：先在它手中凝聚（按住可使其變大，最多1.6秒），接著須佐能乎朝準星對準的敵人猛衝（最遠60米），沿途的一切都會被斬中<style=cIsDamage>300%</style>，最後將千鳥刺入：在半徑9至13米內造成<style=cIsDamage>800%</style>至<style=cIsDamage>1600%</style>傷害，<style=cIsUtility>眩暈</style>並<style=cIsDamage>點燃一切</style>。衝鋒期間無敵。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_UTILITY_NAME": {
+      "en": "Wing Rush",
+      "zh-TW": "羽翼突進"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_UTILITY_DESCRIPTION": {
+      "en": "<style=cIsUtility>2 charges</style>. The Susanoo rushes 28 m along your aim (up or down too) in a trail of <style=cIsDamage>lightning</style>: everything in its way takes <style=cIsDamage>350%</style>, <style=cIsUtility>stunned</style>, and a bolt for <style=cIsDamage>100%</style> more.",
+      "zh-TW": "<style=cIsUtility>2次充能</style>。須佐能乎沿瞄準方向（也可以向上或向下）衝出28米，留下一道<style=cIsDamage>雷電</style>軌跡：沿途的一切受到<style=cIsDamage>350%</style>傷害並<style=cIsUtility>眩暈</style>，再遭一道落雷追加<style=cIsDamage>100%</style>傷害。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_SPECIAL_NAME": {
+      "en": "Planetary Devastation",
+      "zh-TW": "行星毀滅"
+    },
+    "ZERNEAS_SASUKERINNEGAN_PERFECT_SPECIAL_DESCRIPTION": {
+      "en": "Sasuke's Storm technique: the Rinnegan pulls <style=cIsDamage>9</style> great rocks out of the sky, one every 0.5 s, each where the crosshair is when it falls. Each goes for the most important enemy there (<style=cIsDamage>bosses</style> first, then <style=cIsDamage>elites</style>) and follows it: <style=cIsDamage>450%</style> in 11 m. You're free to act while they fall.",
+      "zh-TW": "佐助在《終極風暴》中的招式：輪迴眼從天空拉下<style=cIsDamage>9</style>顆巨岩，每0.5秒一顆，各自落在落下時準星所在之處。每顆巨岩都會鎖定該處最重要的敵人（先是<style=cIsDamage>首領</style>，再來是<style=cIsDamage>精英</style>）並追著它落下：在半徑11米內造成<style=cIsDamage>450%</style>傷害。巨岩落下期間你可以自由行動。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_BOSS_NAME": {
+      "en": "Sasuke Uchiha",
+      "zh-TW": "宇智波佐助"
+    },
+    "ZERNEAS_SASUKERINNEGAN_BOSS_SUBTITLE": {
+      "en": "Rinnegan",
+      "zh-TW": "輪迴眼"
+    },
+    "ZERNEAS_SASUKERINNEGAN_BOSS_SUSANOO_SUBTITLE": {
+      "en": "Perfect Susanoo",
+      "zh-TW": "完全體須佐能乎"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_CHIBAKU_NAME": {
+      "en": "Chibaku Tensei",
+      "zh-TW": "地爆天星"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_CHIBAKU_PICKUP": {
+      "en": "Killing an enemy leaves a core of gravity that pulls enemies in and crushes them.",
+      "zh-TW": "擊敗敵人時留下一個重力核心，把敵人吸進來並壓碎。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_CHIBAKU_DESC": {
+      "en": "Every <style=cIsUtility>5s</style>, killing an enemy leaves a <style=cIsUtility>core of gravity</style> where it died: it pulls enemies within <style=cIsUtility>15m</style> for <style=cIsUtility>2s</style> and crushes them for <style=cIsDamage>800%</style> base damage in <style=cIsDamage>8m</style>.\n<style=cStack>Level II:</style> <style=cIsDamage>1200%</style>, pulling from <style=cIsUtility>20m</style>.\n<style=cStack>Level III:</style> the core lasts <style=cIsUtility>4s</style> and crushes <style=cIsDamage>twice</style>.",
+      "zh-TW": "每<style=cIsUtility>5秒</style>，擊敗敵人時會在它死去的地方留下一個<style=cIsUtility>重力核心</style>：吸引<style=cIsUtility>15米</style>內的敵人<style=cIsUtility>2秒</style>，再於半徑<style=cIsDamage>8米</style>內將它們壓碎，造成<style=cIsDamage>800%</style>基礎傷害。\n<style=cStack>等級II：</style><style=cIsDamage>1200%</style>，吸引範圍擴大到<style=cIsUtility>20米</style>。\n<style=cStack>等級III：</style>核心持續<style=cIsUtility>4秒</style>，並壓碎<style=cIsDamage>兩次</style>。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_CHIBAKU_LORE": {
+      "en": "The Rinnegan's gravity, bound to a single point: everything near is dragged to it and pressed into stone. He used it to make a moon once. Whoever carries this only makes small ones.",
+      "zh-TW": "輪迴眼的引力被束縛在一個點上：附近的一切都會被拖向它，壓成岩石。他曾用它造出一顆月亮。帶著這個的人，只造得出小小的月亮。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_DEVASTATION_NAME": {
+      "en": "Planetary Devastation",
+      "zh-TW": "行星毀滅"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_DEVASTATION_PICKUP": {
+      "en": "Killing an enemy brings a meteor down on the strongest enemy nearby.",
+      "zh-TW": "擊敗敵人時，會在附近最強的敵人頭上降下一顆隕石。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_DEVASTATION_DESC": {
+      "en": "Every <style=cIsUtility>5s</style>, killing an enemy brings a <style=cIsDamage>meteor</style> down on the strongest enemy within <style=cIsUtility>30m</style> (a boss before an elite before anyone): <style=cIsDamage>700%</style> base damage in <style=cIsDamage>11m</style>.\n<style=cStack>Level II:</style> <style=cIsDamage>2 meteors</style>.\n<style=cStack>Level III:</style> <style=cIsDamage>3</style>, the third a huge one: <style=cIsDamage>2500%</style> in <style=cIsDamage>16m</style>, <style=cIsUtility>stunning</style>.",
+      "zh-TW": "每<style=cIsUtility>5秒</style>，擊敗敵人時會在<style=cIsUtility>30米</style>內最強的敵人頭上降下一顆<style=cIsDamage>隕石</style>（首領優先於精英，精英優先於其他敵人）：在半徑<style=cIsDamage>11米</style>內造成<style=cIsDamage>700%</style>基礎傷害。\n<style=cStack>等級II：</style><style=cIsDamage>2顆隕石</style>。\n<style=cStack>等級III：</style><style=cIsDamage>3顆</style>，第三顆是巨大的隕石：在半徑<style=cIsDamage>16米</style>內造成<style=cIsDamage>2500%</style>傷害並<style=cIsUtility>眩暈</style>。"
+    },
+    "ZERNEAS_SASUKERINNEGAN_ITEM_DEVASTATION_LORE": {
+      "en": "The Perfect Susanoo raised its hand and the sky came down in pieces. The rocks that fell into the river at the Valley of the End are still there, steaming.",
+      "zh-TW": "完全體須佐能乎舉起手，天空便碎成片片墜落。落進終結之谷河裡的岩石至今仍在那裡冒著煙。"
     }
   },
   "assembly": "SasukeRinneganMod",

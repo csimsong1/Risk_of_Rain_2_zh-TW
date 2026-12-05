@@ -34,7 +34,9 @@ PowerShell 的設定方式是 `$env:ROR2_PROFILE = 'Purist_v5'`。主控台的�
 | `lg_buffs.py` | LookingGlass 專用：對 `BuffDefinitions::SetupEnglishDefs` 的 IL 做堆疊求值 |
 | `tank/` | Celestial War Tank 專用：`meta.py`（內嵌資源與列舉）、`bundle_dump.py`（用 UnityPy 匯出 prefab）、`interp.py`（IL 直譯器）、`closure.py`（看直譯器還缺哪些外部呼叫） |
 | `lookup.py` | 用英文查遊戲官方的 zh-TW 譯名 |
-| `apply.py` | 把 `patch.json` 套用到 `mods` 檔，保留原本的 CRLF 和排版 |
+| `apply.py` | 把 `patch.json` 套用到 `mods` 檔，保留原本的 CRLF 和排版；也能建立新模組的 `mods` 檔、增刪 `literals` |
+| `literals_check.py` | 確認 `mods` 檔的每條 `literals` 還在新版 DLL 同一個類別的字串裡 |
+| `plugtest.ps1` | 在遊戲外測試寫死文字的外掛：用 32 位元 PowerShell 載入模組和外掛、套用 `*.literals` 翻譯表，`-Eval` 可以檢查替換後的資料 |
 | `check.py` | 檢查譯文的標籤、佔位符、用字和空格 |
 | `simulate.py` | 在 `work\sim` 模擬安裝，不碰真實的設定檔 |
 
@@ -106,12 +108,30 @@ uv run tools/compare.py Zabuza tools/work/rec/zabuza-old.json
   ```
 
   `interp.py` 遇到新版多出來的外部呼叫時會丟出 `NotImplementedError`，用 `closure.py` 看缺了哪些。
-- **讀 BepInEx 設定的模組**（Dancer、Pathfinder、Arsonist、Enforcer、Seamstress 這類範本型角色模組）：要先建立 `ConfigFile` 並執行模組讀取設定的方法，錄製器目前沒有這一步。之前的版本把 `BaseUnityPlugin.get_Config` 改寫成回傳一份全新的 `ConfigFile`（也就是預設值），並先呼叫 `BepInEx.Paths.SetExecutablePath` 指到暫存資料夾；遇到這類模組時要補進 `Rec.cs`／`rec.ps1`。
-- **寫死在程式裡的文字（`literals`）**：模組更新後，每條英文都要在新版同一個類別的 `ldstr` 裡找得到；大小寫差一個字就翻不到（LookingGlass 1.16.4 把「Per」改成「per」）。`walk` 列出的類別例外，它的文字要在整個 DLL 裡找。
+- **讀 BepInEx 設定的模組**（Dancer、Pathfinder、Arsonist、Enforcer、Seamstress 這類範本型角色模組，以及 HUNK）：加 `-Config`，錄製器會在 `work\cfg\<輸出名稱>\` 建一份全新的 `ConfigFile`（所有設定都是預設值），模組裡的 `BaseUnityPlugin.get_Config` 都改成讀它；模組在 `Awake` 把 `Config` 存進靜態欄位的，用 `-ConfigField 類別::欄位`（例如 `HunkMod.Modules.Config::myConfig`）。模組讀設定的方法（例如 `HunkMod.Modules.Config::ReadConfig`）放進 `-Pre`。說明會隨設定改變的，收錄的是預設設定的版本（HUNK 的 Lore Friendly 會把名稱換成 Specialist）。
+- **被 stub 的呼叫之後還要用回傳值的**（例如 `Instantiate` 出來的物件再設 `nameToken`）：加 `-StubObjects`，回傳類別的 stub 會給一個未初始化的物件，不給 null。`-Call` 寫子類別名稱、方法只在父類別宣告的（HUNK 的 `SMG::CreateLang`），會在子類別的物件上執行父類別的方法。
+- **寫死在程式裡的文字（`literals`）**：模組更新後，每條英文都要在新版同一個類別的 `ldstr` 裡找得到；大小寫差一個字就翻不到（LookingGlass 1.16.4 把「Per」改成「per」）。`walk` 列出的類別例外，它的文字要在整個 DLL 裡找。用 `literals_check.py` 檢查，找不到的會列出來：
+
+  ```bash
+  uv run tools/literals_check.py Kizuna "tools/work/il/Zerneas-KizunaMod@<新版>@KizunaMod.dll.il"
+  ```
+
+  分組名稱是最外層類別的簡單名稱（外掛從巢狀類別一路往外找到最外層再比對名稱）。
+
+  文字存在靜態資料裡的（靜態建構式建好的清單、字典），可以用 `plugtest.ps1` 在遊戲外確認外掛換得到。翻譯表用 `simulate.py` 產生的那份，`-Eval` 在套用後執行，用 `Write-Log` 把結果寫進記錄檔：
+
+  ```powershell
+  & "$env:WINDIR\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools\plugtest.ps1 `
+    -ProfileName Purist_v5 -Dll <模組 DLL> `
+    -Table tools\work\sim\profile\BepInEx\plugins\RoR2_zh-TW\Zerneas-KizunaMod.literals `
+    -Eval '. <檢查用的 .ps1>'
+  ```
+
+  Kizuna 0.40.1 的贈禮存在 `Dictionary<string, ValueTuple<Text, Text>>`，外掛 1.2.1 起會往下走結構參照的物件，就是這樣確認的。呼叫 Unity 內部函式的方法在遊戲外改寫失敗（「ECall methods must be packaged into a system module」）是正常的。
 
 ### 3. 翻譯
 
-把要改的內容寫成 `patch.json`（格式見 `apply.py` 開頭的說明）。新的 token 依錄製順序插在前一個已存在的 token 後面，所以要附上 `order`。官方譯名用 `lookup.py` 查：
+把要改的內容寫成 `patch.json`（格式見 `apply.py` 開頭的說明）。新的 token 依錄製順序插在前一個已存在的 token 後面，所以要附上 `order`。新模組用 `create` 建立 `mods` 檔；`literals` 就地換鍵，`literals_add`／`literals_remove` 新增或刪除條目。官方譯名用 `lookup.py` 查：
 
 ```bash
 uv run tools/lookup.py "Teleporter" "Shrine of the Mountain"
@@ -125,6 +145,7 @@ uv run tools/lookup.py "Teleporter" "Shrine of the Mountain"
 uv run tools/check.py patch.json            # 有問題的條目要是 0
 uv run tools/apply.py patch.json --dry      # 只檢查格式
 uv run tools/apply.py patch.json            # 寫進 mods 檔
+uv run tools/literals_check.py <mod> <新版 IL 匯出>   # 有 literals 的模組，找不到要是 0
 uv run tools/simulate.py --profile Purist_v5   # 要看到 ok = True，沒有標籤不一致的訊息
 ```
 

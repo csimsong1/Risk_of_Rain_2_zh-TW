@@ -1,11 +1,12 @@
 {
   "mod": "Zerneas-SasukeShippudenMod",
-  "version": "0.35.3",
+  "version": "0.39.1",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型或技能的成就。",
     "EISO 與 MANDA 是用成就（馴服雷電、大蛇丸之力）解鎖的隱藏技能。",
+    "ITEM_ 開頭的是模組新增的物品，BOSS_ 開頭的是 Kizuna 宿敵戰首領的名稱、副標題、它召喚的灼熱雲，以及戰鬥中的聊天訊息。",
     "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -136,6 +137,62 @@
     "ZERNEAS_SASUKESHIPPUDEN_CURSEDSEAL_PHOENIX_DESCRIPTION": {
       "en": "<style=cIsDamage>6 fire shuriken</style> that seek enemies (up to 40m): <style=cIsDamage>250%</style> each, <style=cIsDamage>igniting</style>.",
       "zh-TW": "射出<style=cIsDamage>6枚火焰手裡劍</style>追蹤敵人（最遠40米）：每枚造成<style=cIsDamage>250%</style>傷害並<style=cIsDamage>點燃</style>。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_SHARINGAN_NAME": {
+      "en": "Sharingan Eye",
+      "zh-TW": "寫輪眼"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_SHARINGAN_PICKUP": {
+      "en": "Periodically read an incoming attack: it misses, and your hits on the attacker are critical. More copies turn it back on them.",
+      "zh-TW": "定期看穿一次襲來的攻擊：使它落空，且你對攻擊者的攻擊必定暴擊。持有更多時會把攻擊還給對方。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_SHARINGAN_DESC": {
+      "en": "Every <style=cIsUtility>6s</style>, the <style=cIsUtility>Sharingan</style> reads the next attack aimed at you: it <style=cIsHealing>misses</style>, and its attacker is <style=cIsDamage>marked</style> for <style=cIsUtility>3s</style>: your hits on it are always <style=cIsDamage>critical</style>.\n<style=cStack>Level II:</style> <style=cIsUtility>Copy</style>: every <style=cIsUtility>4.5s</style>, and the blow goes back for <style=cIsDamage>800%</style> base damage.\n<style=cStack>Level III:</style> <style=cIsUtility>Tsukuyomi</style>: every <style=cIsUtility>4s</style>: the attacker is <style=cIsUtility>stunned 2s</style> (never a boss) and takes <style=cIsDamage>+20% damage</style> from everyone.",
+      "zh-TW": "每<style=cIsUtility>6秒</style>，<style=cIsUtility>寫輪眼</style>會看穿下一次瞄準你的攻擊：使它<style=cIsHealing>落空</style>，並<style=cIsDamage>標記</style>攻擊者<style=cIsUtility>3秒</style>：你對它的攻擊必定<style=cIsDamage>暴擊</style>。\n<style=cStack>等級II：</style><style=cIsUtility>複製</style>：每<style=cIsUtility>4.5秒</style>一次，並把這一擊還給對方，造成<style=cIsDamage>800%</style>基礎傷害。\n<style=cStack>等級III：</style><style=cIsUtility>月讀</style>：每<style=cIsUtility>4秒</style>一次：攻擊者會<style=cIsUtility>眩暈2秒</style>（首領除外），且受到所有人的傷害<style=cIsDamage>+20%</style>。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_SHARINGAN_LORE": {
+      "en": "The red eye of the Uchiha sees a blow before it is thrown: the shoulder that tenses, the chakra that gathers, the step that gives it away. What it sees it never forgets. Taken from the night at the Valley of the End, it still turns its three tomoe when danger comes.",
+      "zh-TW": "宇智波一族的紅色眼睛能在攻擊出手前就看穿它：繃緊的肩膀、凝聚的查克拉、洩漏意圖的腳步。凡是它看過的，永遠不會忘記。這隻眼睛取自終結之谷的那一夜，每當危險來臨，它的三顆勾玉仍會轉動。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_WINGS_NAME": {
+      "en": "Cursed Seal Wings",
+      "zh-TW": "咒印之翼"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_WINGS_PICKUP": {
+      "en": "Two more jumps and faster steps. Hold jump in the air to glide. More copies fly, and dive.",
+      "zh-TW": "多跳兩次，腳步更快。在空中按住跳躍鍵可滑翔。持有更多時可飛行與俯衝。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_WINGS_DESC": {
+      "en": "<style=cIsUtility>+2</style> maximum <style=cIsUtility>jumps</style> and <style=cIsUtility>+25%</style> <style=cIsUtility>movement speed</style>. <style=cIsUtility>Hold jump</style> while falling to <style=cIsUtility>glide</style>.\n<style=cStack>Level II:</style> <style=cIsUtility>Flight</style>: holding jump lifts you for <style=cIsUtility>3s</style>, back when you land.\n<style=cStack>Level III:</style> <style=cIsUtility>5s</style> of flight; <style=cIsUtility>look down</style> while holding jump to <style=cIsDamage>dive</style>: the landing strikes for <style=cIsDamage>2000%</style> in <style=cIsDamage>10m</style>, and you deal <style=cIsDamage>+40% damage</style> for <style=cIsUtility>4s</style>.",
+      "zh-TW": "最大<style=cIsUtility>跳躍次數</style><style=cIsUtility>+2</style>，<style=cIsUtility>移動速度</style><style=cIsUtility>+25%</style>。下落時<style=cIsUtility>按住跳躍鍵</style>即可<style=cIsUtility>滑翔</style>。\n<style=cStack>等級II：</style><style=cIsUtility>飛行</style>：按住跳躍鍵可讓你上升<style=cIsUtility>3秒</style>，落地後恢復。\n<style=cStack>等級III：</style>可飛行<style=cIsUtility>5秒</style>；按住跳躍鍵時<style=cIsUtility>朝下看</style>即可<style=cIsDamage>俯衝</style>：落地時在半徑<style=cIsDamage>10米</style>內造成<style=cIsDamage>2000%</style>傷害，並使你造成的傷害<style=cIsDamage>+40%</style>，持續<style=cIsUtility>4秒</style>。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_ITEM_WINGS_LORE": {
+      "en": "The second state of Orochimaru's seal reshapes the body it eats: grey skin, a dark star on the face, and from the back two great hands that open into wings. They carry their bearer over the gorge as easily as over a puddle, and each flight asks a little more of him in return.",
+      "zh-TW": "大蛇丸咒印的狀態二會重塑它所吞噬的身體：灰色的皮膚、臉上一枚黑色星痕，背後伸出兩隻巨大的手，張開成為翅膀。它們帶著持有者飛越峽谷，就像跨過一灘水窪一樣輕鬆，而每一次飛行，都會向他多索取一點代價。"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_BOSS_NAME": {
+      "en": "Sasuke Uchiha",
+      "zh-TW": "宇智波佐助"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_BOSS_SUBTITLE": {
+      "en": "The Avenger",
+      "zh-TW": "復仇者"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_BOSS_SEAL_SUBTITLE": {
+      "en": "Cursed Seal, Level Two",
+      "zh-TW": "咒印·狀態二"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_BOSS_CLOUD_NAME": {
+      "en": "Heated Cloud",
+      "zh-TW": "灼熱雲"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_BOSS_KIRIN": {
+      "en": "<style=cIsDamage>The storm is gathering...</style>",
+      "zh-TW": "<style=cIsDamage>雷暴正在聚集……</style>"
+    },
+    "ZERNEAS_SASUKESHIPPUDEN_BOSS_SWEEP": {
+      "en": "<style=cIsUtility>The Cursed Seal's wings sweep the pillar: the fight goes down to the river.</style>",
+      "zh-TW": "<style=cIsUtility>咒印之翼橫掃石柱：戰場轉移到河面上。</style>"
     },
     "ACHIEVEMENT_ZERNEASSASUKESHIPPUDENCLEARGAMEMONSOON_NAME": {
       "en": "Sasuke (Shippuden): Mastery",

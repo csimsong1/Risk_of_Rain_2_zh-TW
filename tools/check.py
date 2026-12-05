@@ -44,6 +44,7 @@ def main():
     for mod, p in patch.items():
         rows = [(f"{mod} {k}", e["en"], e["zh-TW"]) for k, e in p.get("strings", {}).items() if "zh-TW" in e]
         rows += [(f"{mod} literals {new[:30]}", new, zh) for _, _, new, zh in p.get("literals", []) if zh]
+        rows += [(f"{mod} literals {en[:30]}", en, zh) for g in p.get("literals_add", {}).values() for en, zh in g.items()]
         for where, en, zh in rows:
             msgs = problems(en, zh)
             if msgs:

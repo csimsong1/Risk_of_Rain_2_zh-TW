@@ -1,11 +1,12 @@
 {
   "mod": "Zerneas-NarutoSageMod",
-  "version": "0.36.1",
+  "version": "0.41.1",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型或技能的成就。",
     "FROGCALL 與 ODAMA 是用成就（六道、妙木山修行）解鎖的隱藏技能。",
+    "ITEM_ 是模組新增的物品；BOSS_ 是鳴人以頭目身分出現時（Kizuna 羈絆模組的宿敵戰）的名稱與副標題。",
     "literals 是寫死在程式裡、語言檔翻不到的形態熟練度（Mastery）的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -78,8 +79,8 @@
       "zh-TW": "仙法·蛙鳴"
     },
     "ZERNEAS_NARUTOSAGE_UTILITY_FROGCALL_DESCRIPTION": {
-      "en": "Fukasaku and Shima croak a sound wave toward the crosshair: <style=cIsDamage>200%</style> in 25m, <style=cIsDamage>stunning</style> for 1.5s. Bosses are <style=cIsUtility>slowed</style> instead.",
-      "zh-TW": "深作與志麻朝準星方向發出一道蛙鳴音波：在25米範圍內造成<style=cIsDamage>200%</style>傷害，並<style=cIsDamage>眩暈</style>1.5秒。首領則改為<style=cIsUtility>減速</style>。"
+      "en": "Summon Fukasaku and Shima ahead of you (you keep moving). They croak <style=cIsDamage>3 times</style>, each at the enemy nearest them: a sound wave for <style=cIsDamage>200%</style> in 25m, <style=cIsDamage>stunning</style> for 1.5s. Bosses are <style=cIsUtility>slowed</style> instead.",
+      "zh-TW": "在前方召喚深作與志麻（你可以繼續移動）。牠們會鳴叫<style=cIsDamage>3次</style>，每次都朝離牠們最近的敵人發出一道蛙鳴音波：在25米範圍內造成<style=cIsDamage>200%</style>傷害，並<style=cIsDamage>眩暈</style>1.5秒。首領則改為<style=cIsUtility>減速</style>。"
     },
     "ZERNEAS_NARUTOSAGE_SPECIAL_RASENSHURIKEN_NAME": {
       "en": "Sage Art: Rasen-Shuriken",
@@ -134,8 +135,8 @@
       "zh-TW": "尾獸玉"
     },
     "ZERNEAS_NARUTOSAGE_SIXTAILS_BIJUUDAMA_DESCRIPTION": {
-      "en": "Explodes for <style=cIsDamage>1500%</style> in 12m. Hold to <style=cIsDamage>pour fury</style> in: <style=cIsDamage>+500%</style> and +3m each, up to 3.",
-      "zh-TW": "爆炸，在半徑12米內造成<style=cIsDamage>1500%</style>傷害。按住可<style=cIsDamage>灌注怒氣</style>：每次<style=cIsDamage>+500%</style>且範圍+3米，最多3次。"
+      "en": "Explodes for <style=cIsDamage>1500%</style> in 12m. Hold to <style=cIsDamage>make it grow</style>: <style=cIsDamage>+500%</style> and +3m each, up to 3.",
+      "zh-TW": "爆炸，在半徑12米內造成<style=cIsDamage>1500%</style>傷害。按住可<style=cIsDamage>讓它變大</style>：每次<style=cIsDamage>+500%</style>且範圍+3米，最多3次。"
     },
     "ACHIEVEMENT_ZERNEASNARUTOSAGECLEARGAMEMONSOON_NAME": {
       "en": "Sage Naruto: Mastery",
@@ -168,6 +169,50 @@
     "ACHIEVEMENT_ZERNEASNARUTOSAGEMYOBOKU_DESCRIPTION": {
       "en": "As Sage Naruto, gather 20 charges of natural energy by meditating in a single run.",
       "zh-TW": "作為仙人模式鳴人，一輪遊戲中靠冥想累積20次自然能量充能。"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_SCROLL_NAME": {
+      "en": "Mount Myoboku Scroll",
+      "zh-TW": "妙木山卷軸"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_SCROLL_PICKUP": {
+      "en": "Standing still gathers natural energy for your next non-Primary skill. More copies turn it into Sage Mode.",
+      "zh-TW": "保持靜止可為下一個非主要技能累積自然能量。持有更多個時會進入仙人模式。"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_SCROLL_DESC": {
+      "en": "Standing still <style=cIsUtility>1s</style> gathers a <style=cIsUtility>charge</style> (up to <style=cIsUtility>3</style>; one more every <style=cIsUtility>10s</style> anyway). Your next <style=cIsUtility>Secondary, Utility or Special</style> spends them all: <style=cIsDamage>+35%</style> damage each.\n<style=cStack>Level II:</style> <style=cIsUtility>0.75s</style> still, <style=cIsDamage>+55%</style> each, and a <style=cIsUtility>kill</style> gathers a charge (once every <style=cIsUtility>3s</style>).\n<style=cStack>Level III:</style> <style=cIsUtility>Sage Mode</style>: spending all <style=cIsUtility>3</style> also lets out (once every <style=cIsUtility>6s</style>) a wave of <style=cIsDamage>2000%</style> in <style=cIsDamage>15m</style> and cuts that skill's <style=cIsUtility>cooldown by half</style>.",
+      "zh-TW": "保持靜止<style=cIsUtility>1秒</style>可累積1次<style=cIsUtility>充能</style>（最多<style=cIsUtility>3</style>次；無論如何每<style=cIsUtility>10秒</style>也會多1次）。下一次<style=cIsUtility>次要、輔助或特殊技能</style>會消耗所有充能：每次<style=cIsDamage>+35%</style>傷害。\n<style=cStack>等級II：</style>靜止<style=cIsUtility>0.75秒</style>即可，每次<style=cIsDamage>+55%</style>，且<style=cIsUtility>擊敗敵人</style>也會累積1次充能（每<style=cIsUtility>3秒</style>最多一次）。\n<style=cStack>等級III：</style><style=cIsUtility>仙人模式</style>：一次消耗全部<style=cIsUtility>3</style>次充能時，還會釋放一道衝擊波（每<style=cIsUtility>6秒</style>最多一次），在<style=cIsDamage>15米</style>內造成<style=cIsDamage>2000%</style>傷害，並使該技能的<style=cIsUtility>冷卻時間減半</style>。"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_SCROLL_LORE": {
+      "en": "The toads of Mount Myoboku teach one thing before all others: to sit still. The energy of the world flows into whoever stops fighting it, and comes out again as the Sage Arts. This scroll was signed in blood by two of their summoners; the third left it at the Valley of the End.",
+      "zh-TW": "妙木山的蛤蟆在教任何事之前，都先教一件事：靜坐不動。世間的能量會流入不再與之抗衡的人體內，再化為仙法釋放出來。這份卷軸上有兩位通靈者用血簽下的名字；第三位則把它留在了終結之谷。"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_CANNON_NAME": {
+      "en": "Six-Tails' Chakra Cannon",
+      "zh-TW": "六尾查克拉炮"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_CANNON_PICKUP": {
+      "en": "Your Secondary skill also fires blasts of chakra. More copies: more of them, and a Tailed Beast Ball.",
+      "zh-TW": "次要技能也會發射查克拉炮彈。持有更多個時：炮彈更多，還會發射尾獸玉。"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_CANNON_DESC": {
+      "en": "Every <style=cIsUtility>4s</style>, activating your <style=cIsUtility>Secondary skill</style> also fires <style=cIsDamage>3</style> blasts of chakra, each dealing <style=cIsDamage>550%</style> base damage.\n<style=cStack>Level II:</style> <style=cIsDamage>5</style> blasts.\n<style=cStack>Level III:</style> Every second use also fires a <style=cIsUtility>Tailed Beast Ball</style> of <style=cIsDamage>5500%</style>.",
+      "zh-TW": "每<style=cIsUtility>4秒</style>，發動<style=cIsUtility>次要技能</style>時也會發射<style=cIsDamage>3</style>發查克拉炮彈，每發造成<style=cIsDamage>550%</style>基礎傷害。\n<style=cStack>等級II：</style><style=cIsDamage>5</style>發。\n<style=cStack>等級III：</style>每使用兩次，還會額外發射一顆造成<style=cIsDamage>5500%</style>傷害的<style=cIsUtility>尾獸玉</style>。"
+    },
+    "ZERNEAS_NARUTOSAGE_ITEM_CANNON_LORE": {
+      "en": "When the six tails of the fox's chakra cover him, the boy is gone and only the beast is left: it doesn't speak, it doesn't plan, it opens its jaws and the chakra pours out in blasts that crater the rock. Something of that hunger stayed in this.",
+      "zh-TW": "當狐狸查克拉的六條尾巴覆蓋全身時，少年就消失了，只剩下野獸：牠不說話，也不盤算，只是張開巨口，查克拉便化為一發發炮彈傾瀉而出，在岩石上轟出坑洞。那股飢渴有一部分留在了這東西裡。"
+    },
+    "ZERNEAS_NARUTOSAGE_BOSS_NAME": {
+      "en": "Naruto Uzumaki",
+      "zh-TW": "漩渦鳴人"
+    },
+    "ZERNEAS_NARUTOSAGE_BOSS_SUBTITLE": {
+      "en": "Sage Mode",
+      "zh-TW": "仙人模式"
+    },
+    "ZERNEAS_NARUTOSAGE_BOSS_SIX_SUBTITLE": {
+      "en": "Six-Tails Cloak",
+      "zh-TW": "六尾查克拉外衣"
     }
   },
   "assembly": "NarutoSageMod",

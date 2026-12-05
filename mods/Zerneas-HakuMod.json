@@ -1,11 +1,11 @@
 {
   "mod": "Zerneas-HakuMod",
-  "version": "0.19.1",
+  "version": "0.23.1",
   "loader": "r2api",
   "notes": [
     "英文是在遊戲外執行模組註冊文字的程式記錄下來的；模組另外內建西班牙文，那部分不收錄。",
     "ACHIEVEMENT_ 開頭的是解鎖造型的成就。",
-    "MIRROR_ 開頭的條目與 DOME_ENTER 是靠近冰鏡或冰鏡穹頂時畫面上的互動提示。",
+    "MIRROR_ 開頭的條目與 DOME_ENTER 是靠近冰鏡或冰鏡穹頂時畫面上的互動提示；MIRROR_GUEST_ENTER 是隊友靠近白的冰鏡時看到的提示。",
     "literals 是寫死在程式裡、語言檔翻不到的魔鏡冰晶（X）熟練度的提示，由專案的外掛 RoR2_zh-TW.HardcodedText 在遊戲裡替換。Kizuna 羈絆模組的介面翻在 Zerneas-KizunaMod 的檔案裡。"
   ],
   "strings": {
@@ -84,6 +84,10 @@
     "ZERNEAS_HAKU_MIRROR_ENTER": {
       "en": "Go into the mirror",
       "zh-TW": "進入冰鏡"
+    },
+    "ZERNEAS_HAKU_MIRROR_GUEST_ENTER": {
+      "en": "Go into Haku's mirror",
+      "zh-TW": "進入白的冰鏡"
     },
     "ZERNEAS_HAKU_MIRROR_WAIT": {
       "en": "The mirror isn't ready yet",

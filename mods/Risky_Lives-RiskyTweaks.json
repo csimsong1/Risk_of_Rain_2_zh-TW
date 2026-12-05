@@ -1,6 +1,6 @@
 {
   "mod": "Risky_Lives-RiskyTweaks",
-  "version": "1.11.2",
+  "version": "1.12.2",
   "loader": "r2api",
   "notes": [
     "模組自帶 language 資料夾，依遊戲的語言名稱載入同名資料夾；沒有 zh-TW，所以另外用 R2API 語言檔補上。這三條是戰鬥神龕、月球柱與深空訊號掉落物品的聊天訊息，每個玩家依自己的語言顯示。"
